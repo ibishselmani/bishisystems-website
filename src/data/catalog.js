@@ -2,7 +2,7 @@ export const BRAND = {
   name: 'BishiSystems',
   domain: 'bishisystems.com',
   founder: 'Ibish Selmani',
-  email: 'ibish.s@live.com',
+  email: 'contact@bishisystems.com',
   whatsappNumber: '4917662916572',
   whatsappDisplay: '+49 176 6291 6572',
   githubUrl: 'https://github.com/ibishselmani',
