@@ -35,36 +35,42 @@
         </span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#catalog" data-switch-tab="apps">Ready Apps</a>
-        <a href="#catalog" data-switch-tab="templates">Custom Orders</a>
-        <a href="#contact">Contact</a>
+      <nav class="desktop-nav" aria-label="Primary navigation" data-i18n-aria="a11y.primaryNav">
+        <a href="#catalog" data-switch-tab="apps" data-i18n="nav.readyApps">Ready Apps</a>
+        <a href="#catalog" data-switch-tab="templates" data-i18n="nav.customOrders">Custom Orders</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="a11y.langSwitcher">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-btn" data-lang="sq" aria-pressed="false">SQ</button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" data-i18n-aria="a11y.toggleTheme">
           <span class="theme-option-dark">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
             </svg>
-            <span class="visually-hidden">Switch to dark theme</span>
+            <span class="visually-hidden" data-i18n="a11y.switchDark">Switch to dark theme</span>
           </span>
           <span class="theme-option-light">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
-            <span class="visually-hidden">Switch to light theme</span>
+            <span class="visually-hidden" data-i18n="a11y.switchLight">Switch to light theme</span>
           </span>
         </button>
 
-        <a href="#contact" class="btn btn-primary btn-sm header-cta">Contact</a>
+        <a href="#contact" class="btn btn-primary btn-sm header-cta" data-i18n="nav.contact">Contact</a>
 
         <button
           type="button"
           id="drawer-open"
           class="icon-btn menu-toggle"
           aria-label="Open menu"
+          data-i18n-aria="a11y.openMenu"
           aria-expanded="false"
           aria-controls="mobile-drawer"
         >
@@ -79,13 +85,13 @@
   <!-- Mobile Navigation Drawer -->
   <dialog class="Drawer" id="mobile-drawer" aria-label="Navigation menu">
     <div class="Drawer-scroller">
-      <nav class="Drawer-sheet" aria-label="Mobile navigation">
+      <nav class="Drawer-sheet" aria-label="Mobile navigation" data-i18n-aria="a11y.mobileNav">
         <div class="Drawer-head">
           <span class="brand-link">
             <img src="/favicon.svg" alt="" class="brand-mark" width="30" height="30">
             <span>BishiSystems</span>
           </span>
-          <button type="button" id="drawer-close" class="icon-btn" aria-label="Close menu" autofocus>
+          <button type="button" id="drawer-close" class="icon-btn" aria-label="Close menu" data-i18n-aria="a11y.closeMenu" autofocus>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"/>
             </svg>
@@ -93,14 +99,13 @@
         </div>
 
         <ul class="Drawer-links">
-          <li><a href="#catalog" data-switch-tab="apps">Ready Apps (4) <span>→</span></a></li>
-          <li><a href="#catalog" data-switch-tab="templates">Custom Orders (4) <span>→</span></a></li>
-          <li><a href="#contact">Contact &amp; Order <span>→</span></a></li>
+          <li><a href="#catalog" data-switch-tab="apps"><span data-i18n="nav.readyAppsCount">Ready Apps (4)</span> <span>→</span></a></li>
+          <li><a href="#catalog" data-switch-tab="templates"><span data-i18n="nav.customOrdersCount">Custom Orders (4)</span> <span>→</span></a></li>
+          <li><a href="#contact"><span data-i18n="nav.contactOrder">Contact &amp; Order</span> <span>→</span></a></li>
         </ul>
 
         <div class="Drawer-footer">
-          <a href="#contact" class="btn btn-primary">Send Order</a>
-          <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp Direct</a>
+          <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="nav.whatsappDirect">WhatsApp Direct</a>
         </div>
       </nav>
     </div>
@@ -113,18 +118,18 @@
         <div>
           <span class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Desktop · Android · Web
+            <span data-i18n="hero.eyebrow">Desktop · Android · Web</span>
           </span>
           <h1 class="hero-title">
-            Apps &amp; Custom Software <span class="gradient-text">Built to Order.</span>
+            <span data-i18n="hero.titleLead">Apps &amp; Custom Software</span> <span class="gradient-text" data-i18n="hero.titleAccent">Built to Order.</span>
           </h1>
-          <p class="hero-copy">
+          <p class="hero-copy" data-i18n="hero.copy">
             Preview our 4 built Desktop &amp; Android apps, or pick a custom layout for your Website, Web App, or Mobile App.
           </p>
 
           <div class="hero-actions">
-            <a href="#catalog" class="btn btn-primary" data-switch-tab="apps">Ready Apps</a>
-            <a href="#catalog" class="btn btn-secondary" data-switch-tab="templates">Custom Orders</a>
+            <a href="#catalog" class="btn btn-primary" data-switch-tab="apps" data-i18n="hero.ctaApps">Ready Apps</a>
+            <a href="#catalog" class="btn btn-secondary" data-switch-tab="templates" data-i18n="hero.ctaOrders">Custom Orders</a>
           </div>
         </div>
 
@@ -132,6 +137,7 @@
           <img
             src="/assets/hero-showcase.jpg"
             alt="BishiSystems software showcase featuring desktop, Android, and web applications"
+            data-i18n-alt="hero.imgAlt"
             width="1280"
             height="800"
             fetchpriority="high"
@@ -145,17 +151,17 @@
       <div class="container">
         <div class="catalog-topbar reveal">
           <div>
-            <h2 class="section-title" style="margin-top:0;">Apps &amp; Custom Orders</h2>
-            <p class="section-lead" style="margin-top:6px;">
+            <h2 class="section-title" style="margin-top:0;" data-i18n="catalog.title">Apps &amp; Custom Orders</h2>
+            <p class="section-lead" style="margin-top:6px;" data-i18n="catalog.lead">
               Switch tabs to inspect real Light &amp; Dark app screenshots or custom order templates.
             </p>
           </div>
 
           <div class="segmented-tabs" role="tablist" aria-label="Catalog view">
-            <button type="button" id="tab-apps" class="seg-tab" role="tab" aria-selected="true" data-tab="apps">
+            <button type="button" id="tab-apps" class="seg-tab" role="tab" aria-selected="true" data-tab="apps" data-i18n="catalog.tabApps">
               Ready Apps (4)
             </button>
-            <button type="button" id="tab-templates" class="seg-tab" role="tab" aria-selected="false" data-tab="templates">
+            <button type="button" id="tab-templates" class="seg-tab" role="tab" aria-selected="false" data-tab="templates" data-i18n="catalog.tabTemplates">
               Custom Orders (4)
             </button>
           </div>
@@ -169,56 +175,56 @@
     <section id="contact" class="section">
       <div class="container contact-grid">
         <div>
-          <span class="eyebrow">Order &amp; Contact</span>
-          <h2 class="section-title">Start your order.</h2>
-          <p class="section-lead" style="margin-bottom:20px;">
+          <span class="eyebrow" data-i18n="contact.eyebrow">Order &amp; Contact</span>
+          <h2 class="section-title" data-i18n="contact.title">Start your order.</h2>
+          <p class="section-lead" style="margin-bottom:20px;" data-i18n="contact.lead">
             Message directly via WhatsApp, Email, or the quick form.
           </p>
 
           <div class="contact-cards">
             <div class="contact-card">
               <div>
-                <div class="contact-label">WhatsApp · Ibish Selmani</div>
+                <div class="contact-label" data-i18n="contact.whatsappLabel">WhatsApp · Ibish Selmani</div>
                 <div class="contact-value">+49 176 6291 6572</div>
               </div>
-              <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Chat</a>
+              <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="contact.chatBtn">Chat</a>
             </div>
 
             <div class="contact-card">
               <div>
-                <div class="contact-label">Email</div>
+                <div class="contact-label" data-i18n="contact.emailLabel">Email</div>
                 <div class="contact-value">contact@bishisystems.com</div>
               </div>
-              <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm">Copy</button>
+              <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm" data-i18n="contact.copyBtn">Copy</button>
             </div>
 
             <div class="contact-card">
               <div>
-                <div class="contact-label">Languages</div>
-                <div class="contact-value">English · Deutsch · Shqip</div>
+                <div class="contact-label" data-i18n="contact.languagesLabel">Languages</div>
+                <div class="contact-value" data-i18n="contact.languagesValue">English · Deutsch · Shqip</div>
               </div>
-              <a href="#quote-form" class="btn btn-secondary btn-sm">Message</a>
+              <a href="#quote-form" class="btn btn-secondary btn-sm" data-i18n="contact.messageBtn">Message</a>
             </div>
           </div>
 
           <div id="selected-item-box" class="quote-summary-box" hidden>
-            <div class="quote-summary-head"><strong>Selected for Your Order</strong></div>
+            <div class="quote-summary-head"><strong data-i18n="contact.selectedTitle">Selected for Your Order</strong></div>
             <div id="selected-item-chip" class="quote-chips"></div>
           </div>
 
           <!-- Compact FAQ tucked cleanly below Contact info -->
           <div class="faq-compact" aria-label="Quick answers">
             <details class="faq-item">
-              <summary>Are the 4 built apps ready now?</summary>
-              <p>Yes — StorePOS, SCleaning, Family Doc Assistant, and PantryOrder are already built and ready to order or customize.</p>
+              <summary data-i18n="faq.q1">Are the 4 built apps ready now?</summary>
+              <p data-i18n="faq.a1">Yes — StorePOS, SCleaning, Family Doc Assistant, and PantryOrder are already built and ready to order or customize.</p>
             </details>
             <details class="faq-item">
-              <summary>How are Android apps delivered?</summary>
-              <p>Directly as clean, signed APK files ready to install on your phones or team devices.</p>
+              <summary data-i18n="faq.q2">How are Android apps delivered?</summary>
+              <p data-i18n="faq.a2">Directly as clean, signed APK files ready to install on your phones or team devices.</p>
             </details>
             <details class="faq-item">
-              <summary>Can custom templates be changed?</summary>
-              <p>Yes — every Website, Web App, Desktop, and Android layout is tailored to your brand and language.</p>
+              <summary data-i18n="faq.q3">Can custom templates be changed?</summary>
+              <p data-i18n="faq.a3">Yes — every Website, Web App, Desktop, and Android layout is tailored to your brand and language.</p>
             </details>
           </div>
         </div>
@@ -227,8 +233,8 @@
           <form id="quote-form" class="form-grid" novalidate>
             <div class="form-row-2">
               <div class="field">
-                <label for="full-name">Your Name</label>
-                <span id="name-hint" class="field-hint">Name or business</span>
+                <label for="full-name" data-i18n="form.nameLabel">Your Name</label>
+                <span id="name-hint" class="field-hint" data-i18n="form.nameHint">Name or business</span>
                 <input
                   type="text"
                   id="full-name"
@@ -238,16 +244,17 @@
                   autocomplete="name"
                   aria-describedby="name-hint"
                   data-error="name-error"
-                  placeholder="e.g. Arben Krasniqi"
+                  placeholder="e.g. Alex Miller"
+                  data-i18n-placeholder="form.namePlaceholder"
                 >
                 <div id="name-error" class="error-msg">
-                  <span role="img" aria-label="Error">❌</span> Please enter at least 2 characters.
+                  <span role="img" aria-label="Error">❌</span> <span data-i18n="form.nameError">Please enter at least 2 characters.</span>
                 </div>
               </div>
 
               <div class="field">
-                <label for="email">Email Address</label>
-                <span id="email-hint" class="field-hint">Format: you@example.com</span>
+                <label for="email" data-i18n="form.emailLabel">Email Address</label>
+                <span id="email-hint" class="field-hint" data-i18n="form.emailHint">Format: you@example.com</span>
                 <input
                   type="email"
                   id="email"
@@ -257,16 +264,17 @@
                   aria-describedby="email-hint"
                   data-error="email-error"
                   placeholder="you@company.com"
+                  data-i18n-placeholder="form.emailPlaceholder"
                 >
                 <div id="email-error" class="error-msg">
-                  <span role="img" aria-label="Error">❌</span> Enter an email like you@example.com.
+                  <span role="img" aria-label="Error">❌</span> <span data-i18n="form.emailError">Enter an email like you@example.com.</span>
                 </div>
               </div>
             </div>
 
             <div class="field">
-              <label for="project-type">What Would You Like to Order?</label>
-              <span id="type-hint" class="field-hint">Built app or custom build</span>
+              <label for="project-type" data-i18n="form.typeLabel">What Would You Like to Order?</label>
+              <span id="type-hint" class="field-hint" data-i18n="form.typeHint">Built app or custom build</span>
               <select
                 id="project-type"
                 name="projectType"
@@ -274,20 +282,20 @@
                 aria-describedby="type-hint"
                 data-error="type-error"
               >
-                <option value="">Select an option...</option>
-                <option value="Built App (StorePOS / SCleaning / Family Doc / PantryOrder)">Built App (StorePOS / SCleaning / Family Doc / PantryOrder)</option>
-                <option value="Business Website">Business Website</option>
-                <option value="Web Application">Web Application</option>
-                <option value="Custom Desktop or Android App">Custom Desktop or Android App</option>
+                <option value="" data-i18n="form.typeSelect">Select an option...</option>
+                <option value="built-app" data-i18n="form.typeOptBuilt">Built App (StorePOS / SCleaning / Family Doc / PantryOrder)</option>
+                <option value="business-website" data-i18n="form.typeOptWeb">Business Website</option>
+                <option value="web-app" data-i18n="form.typeOptWebApp">Web Application</option>
+                <option value="custom-app" data-i18n="form.typeOptCustom">Custom Desktop or Android App</option>
               </select>
               <div id="type-error" class="error-msg">
-                <span role="img" aria-label="Error">❌</span> Please select an option.
+                <span role="img" aria-label="Error">❌</span> <span data-i18n="form.typeError">Please select an option.</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="details">Message</label>
-              <span id="details-hint" class="field-hint">Briefly describe what you need (min. 10 chars)</span>
+              <label for="details" data-i18n="form.detailsLabel">Message</label>
+              <span id="details-hint" class="field-hint" data-i18n="form.detailsHint">Briefly describe what you need (min. 10 chars)</span>
               <textarea
                 id="details"
                 name="details"
@@ -297,26 +305,27 @@
                 aria-describedby="details-hint"
                 data-error="details-error"
                 placeholder="Tell us which app or custom build you want..."
+                data-i18n-placeholder="form.detailsPlaceholder"
               ></textarea>
               <div id="details-error" class="error-msg">
-                <span role="img" aria-label="Error">❌</span> Please enter at least 10 characters.
+                <span role="img" aria-label="Error">❌</span> <span data-i18n="form.detailsError">Please enter at least 10 characters.</span>
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary">Send Order</button>
+            <button type="submit" class="btn btn-primary" data-i18n="form.submitBtn">Send Order</button>
           </form>
 
           <div id="form-confirmation" class="form-confirmation" hidden>
             <div>
-              <strong>Your message is ready!</strong>
-              <p style="margin:4px 0 0; font-size:0.9rem; color:var(--ink-2);">
+              <strong data-i18n="form.readyTitle">Your message is ready!</strong>
+              <p style="margin:4px 0 0; font-size:0.9rem; color:var(--ink-2);" data-i18n="form.readyLead">
                 Send your order directly to BishiSystems:
               </p>
             </div>
             <div class="confirm-actions">
-              <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Send via WhatsApp</a>
-              <a id="confirm-email-btn" href="#" class="btn btn-secondary btn-sm">Open Email App</a>
-              <button type="button" id="confirm-copy-btn" class="btn btn-ghost btn-sm">Copy Summary</button>
+              <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="form.sendWhatsapp">Send via WhatsApp</a>
+              <a id="confirm-email-btn" href="#" class="btn btn-secondary btn-sm" data-i18n="form.openEmail">Open Email App</a>
+              <button type="button" id="confirm-copy-btn" class="btn btn-ghost btn-sm" data-i18n="form.copySummary">Copy Summary</button>
             </div>
           </div>
         </div>
@@ -325,7 +334,7 @@
   </main>
 
   <!-- Floating Back to Top Button -->
-  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" data-i18n-aria="a11y.backToTop" hidden>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
       <path d="m18 15-6-6-6 6"/>
     </svg>
@@ -334,9 +343,9 @@
   <!-- Slim Single-Row Footer -->
   <footer class="site-footer">
     <div class="container footer-bar">
-      <span>© 2026 BishiSystems · bishisystems.com · Ibish Selmani</span>
+      <span data-i18n="footer.copy">© 2026 BishiSystems · bishisystems.com · Ibish Selmani</span>
       <div class="footer-inline-links">
-        <a href="https://wa.me/4917662916572" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" data-i18n="footer.whatsapp">WhatsApp</a>
         <a href="mailto:contact@bishisystems.com">contact@bishisystems.com</a>
       </div>
     </div>
@@ -345,16 +354,16 @@
   <!-- App / Template Details & Screenshot Viewer Modal -->
   <dialog id="product-dialog" class="modal" closedby="any" aria-labelledby="product-dialog-title">
     <div class="modal-header">
-      <h1 id="product-dialog-title" class="modal-title">Details</h1>
+      <h2 id="product-dialog-title" class="modal-title" data-i18n="catalog.detailsTitle">Details</h2>
       <form method="dialog">
-        <button type="submit" class="icon-btn" aria-label="Close details">✕</button>
+        <button type="submit" class="icon-btn" aria-label="Close details" data-i18n-aria="a11y.closeDetails">✕</button>
       </form>
     </div>
     <div id="product-dialog-body" class="modal-body"></div>
     <div class="modal-footer">
       <button type="button" id="product-dialog-order" class="btn btn-primary btn-sm">Order This</button>
       <form method="dialog">
-        <button type="submit" class="btn btn-ghost btn-sm">Close</button>
+        <button type="submit" class="btn btn-ghost btn-sm" data-i18n="catalog.closeBtn">Close</button>
       </form>
     </div>
   </dialog>

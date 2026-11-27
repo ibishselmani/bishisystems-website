@@ -4,6 +4,62 @@ import {
   ORDER_TEMPLATES,
   ALL_CATALOG_ITEMS,
 } from '../data/catalog.js';
+import {
+  UI_STRINGS,
+  getSavedLang,
+  saveLang,
+  localizeItem,
+} from '../data/i18n.js';
+
+// ============================================================================
+// 0. Multi-Language Support (EN · DE · SQ)
+// ============================================================================
+let currentLang = getSavedLang();
+
+function t(key, vars = {}) {
+  const parts = key.split('.');
+  let val = UI_STRINGS[currentLang];
+  for (const p of parts) val = val?.[p];
+  if (typeof val !== 'string') {
+    val = UI_STRINGS.en;
+    for (const p of parts) val = val?.[p];
+  }
+  if (typeof val !== 'string') return key;
+  return val.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+}
+
+function applyLanguage(lang) {
+  currentLang = UI_STRINGS[lang] ? lang : 'en';
+  saveLang(currentLang);
+  document.documentElement.lang = currentLang;
+  document.title = t('meta.title');
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
+  });
+  document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === currentLang));
+  });
+
+  window.dispatchEvent(new CustomEvent('site-lang-change'));
+}
+
+function initLanguageSwitcher() {
+  document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.getAttribute('data-lang'));
+    });
+  });
+}
 
 // ============================================================================
 // 1. Dark / Light Theme Toggle (dark-mode-toggle)
@@ -131,19 +187,18 @@ function initNavigationDrawer() {
 }
 
 function initScrollSpyAndBackToTop() {
-  const catalogSec = document.getElementById('catalog');
   const contactSec = document.getElementById('contact');
-  const contactNavLink = document.querySelector('.desktop-nav a[href="#contact"]');
+  const contactCta = document.querySelector('.header-cta');
 
-  if (catalogSec && contactSec && contactNavLink) {
+  if (contactSec && contactCta) {
     const spy = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.target === contactSec) {
             if (entry.isIntersecting) {
-              contactNavLink.setAttribute('aria-current', 'location');
+              contactCta.setAttribute('aria-current', 'location');
             } else {
-              contactNavLink.removeAttribute('aria-current');
+              contactCta.removeAttribute('aria-current');
             }
           }
         }
@@ -266,14 +321,15 @@ function createStorefront() {
 
     if (quoteScopeSelect) {
       if (BUILT_APPS.some((b) => b.id === item.id)) {
-        quoteScopeSelect.value = 'Built App (StorePOS / SCleaning / Family Doc / PantryOrder)';
+        quoteScopeSelect.value = 'built-app';
       } else if (item.category === 'web-page') {
-        quoteScopeSelect.value = 'Business Website';
+        quoteScopeSelect.value = 'business-website';
       } else if (item.category === 'web-app') {
-        quoteScopeSelect.value = 'Web Application';
+        quoteScopeSelect.value = 'web-app';
       } else {
-        quoteScopeSelect.value = 'Custom Desktop or Android App';
+        quoteScopeSelect.value = 'custom-app';
       }
+      quoteScopeSelect.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
     if (productDialog?.open) {
@@ -291,19 +347,20 @@ function createStorefront() {
   function syncSelectedUI() {
     if (!selectedBox || !selectedChipWrap) return;
     selectedChipWrap.innerHTML = '';
-    const item = selectedItemId ? ALL_CATALOG_ITEMS.find((entry) => entry.id === selectedItemId) : null;
-    if (!item) {
+    const rawItem = selectedItemId ? ALL_CATALOG_ITEMS.find((entry) => entry.id === selectedItemId) : null;
+    if (!rawItem) {
       selectedBox.hidden = true;
       return;
     }
 
+    const item = localizeItem(rawItem, currentLang);
     selectedBox.hidden = false;
     const chip = document.createElement('span');
     chip.className = 'quote-chip';
     chip.textContent = item.title;
     const rm = document.createElement('button');
     rm.type = 'button';
-    rm.setAttribute('aria-label', `Remove ${item.title}`);
+    rm.setAttribute('aria-label', t('contact.removeItem', { title: item.title }));
     rm.textContent = '×';
     rm.addEventListener('click', clearSelectedOrder);
     chip.append(rm);
@@ -311,8 +368,9 @@ function createStorefront() {
   }
 
   function openProductModal(id) {
-    const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
-    if (!item || !productDialog) return;
+    const rawItem = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
+    if (!rawItem || !productDialog) return;
+    const item = localizeItem(rawItem, currentLang);
     activeModalItemId = id;
     galleryStepFn = null;
 
@@ -345,17 +403,17 @@ function createStorefront() {
         const pillSwitch = document.createElement('div');
         pillSwitch.className = 'theme-pill-switch';
         pillSwitch.setAttribute('role', 'group');
-        pillSwitch.setAttribute('aria-label', 'Screenshot theme');
+        pillSwitch.setAttribute('aria-label', t('a11y.screenshotTheme'));
 
         lightBtn = document.createElement('button');
         lightBtn.type = 'button';
         lightBtn.className = 'theme-pill-btn';
-        lightBtn.textContent = '☀ Light';
+        lightBtn.textContent = t('catalog.lightBtn');
 
         darkBtn = document.createElement('button');
         darkBtn.type = 'button';
         darkBtn.className = 'theme-pill-btn';
-        darkBtn.textContent = '🌙 Dark';
+        darkBtn.textContent = t('catalog.darkBtn');
 
         pillSwitch.append(lightBtn, darkBtn);
 
@@ -409,10 +467,10 @@ function createStorefront() {
           darkBtn.setAttribute('aria-pressed', String(previewTheme === 'dark'));
           themeHint.textContent =
             previewTheme === 'dark' && !current.darkSrc
-              ? 'Real Phone Capture (Light)'
+              ? t('catalog.phoneLightNote')
               : previewTheme === 'dark'
-                ? 'Dark Mode'
-                : 'Light Mode';
+                ? t('catalog.darkMode')
+                : t('catalog.lightMode');
         }
       };
 
@@ -433,14 +491,14 @@ function createStorefront() {
         const prevBtn = document.createElement('button');
         prevBtn.type = 'button';
         prevBtn.className = 'gallery-nav gallery-prev';
-        prevBtn.setAttribute('aria-label', 'Previous screenshot');
+        prevBtn.setAttribute('aria-label', t('a11y.prevScreen'));
         prevBtn.textContent = '‹';
         prevBtn.addEventListener('click', () => updateSlide(currentIdx - 1));
 
         const nextBtn = document.createElement('button');
         nextBtn.type = 'button';
         nextBtn.className = 'gallery-nav gallery-next';
-        nextBtn.setAttribute('aria-label', 'Next screenshot');
+        nextBtn.setAttribute('aria-label', t('a11y.nextScreen'));
         nextBtn.textContent = '›';
         nextBtn.addEventListener('click', () => updateSlide(currentIdx + 1));
 
@@ -456,7 +514,7 @@ function createStorefront() {
           const tBtn = document.createElement('button');
           tBtn.type = 'button';
           tBtn.className = `gallery-thumb${screen.portrait ? ' is-portrait' : ''}`;
-          tBtn.setAttribute('aria-label', `View screenshot ${idx + 1}`);
+          tBtn.setAttribute('aria-label', `${t('catalog.previewBtn')} ${idx + 1}`);
           const tImg = document.createElement('img');
           tImg.src = resolveScreenSrc(screen, previewTheme);
           tImg.alt = '';
@@ -517,20 +575,24 @@ function createStorefront() {
     productDialogBody.append(summary, highlights, pills);
 
     if (productDialogOrderBtn) {
-      const isTpl = ORDER_TEMPLATES.some((t) => t.id === item.id);
-      productDialogOrderBtn.textContent = isTpl ? 'Order Custom' : 'Order App';
+      const isTpl = ORDER_TEMPLATES.some((tpl) => tpl.id === item.id);
+      productDialogOrderBtn.textContent = isTpl ? t('catalog.orderCustomBtn') : t('catalog.orderAppBtn');
     }
 
-    productDialog.showModal();
+    if (!productDialog.open) {
+      productDialog.showModal();
+      productDialogBody.scrollTop = 0;
+    }
   }
 
   function renderGrid() {
     if (!catalogGrid) return;
     catalogGrid.innerHTML = '';
     const isTemplate = activeTab === 'templates';
-    const items = isTemplate ? ORDER_TEMPLATES : BUILT_APPS;
+    const rawItems = isTemplate ? ORDER_TEMPLATES : BUILT_APPS;
 
-    for (const item of items) {
+    for (const rawItem of rawItems) {
+      const item = localizeItem(rawItem, currentLang);
       const card = document.createElement('article');
       card.className = 'product-card';
 
@@ -541,10 +603,10 @@ function createStorefront() {
         const thumbBtn = document.createElement('button');
         thumbBtn.type = 'button';
         thumbBtn.className = `product-thumb-btn${item.cardPortrait ? ' is-portrait' : ''}`;
-        thumbBtn.setAttribute('aria-label', `Preview ${item.title}`);
+        thumbBtn.setAttribute('aria-label', `${t('catalog.previewBtn')} ${item.title}`);
         const thumb = document.createElement('img');
         thumb.src = coverSrc;
-        thumb.alt = `${item.title} preview`;
+        thumb.alt = `${item.title} ${t('catalog.previewBadge').toLowerCase()}`;
         thumb.className = 'product-thumb';
         thumb.dataset.itemId = item.id;
         thumb.loading = 'lazy';
@@ -556,9 +618,9 @@ function createStorefront() {
         badgeCount.textContent =
           count > 1
             ? hasDual
-              ? `${count} Screens · Light/Dark`
-              : `${count} Screens`
-            : 'Preview';
+              ? t('catalog.screensDualBadge', { n: count })
+              : t('catalog.screensBadge', { n: count })
+            : t('catalog.previewBadge');
         thumbBtn.append(badgeCount);
         thumbBtn.addEventListener('click', () => openProductModal(item.id));
         top.append(thumbBtn);
@@ -591,13 +653,13 @@ function createStorefront() {
       const detailsBtn = document.createElement('button');
       detailsBtn.type = 'button';
       detailsBtn.className = 'btn btn-ghost btn-sm';
-      detailsBtn.textContent = 'Preview';
+      detailsBtn.textContent = t('catalog.previewBtn');
       detailsBtn.addEventListener('click', () => openProductModal(item.id));
 
       const orderBtn = document.createElement('button');
       orderBtn.type = 'button';
       orderBtn.className = 'btn btn-primary btn-sm';
-      orderBtn.textContent = 'Order';
+      orderBtn.textContent = t('catalog.orderBtn');
       orderBtn.addEventListener('click', () => selectForOrder(item.id));
 
       actions.append(detailsBtn, orderBtn);
@@ -626,13 +688,23 @@ function createStorefront() {
     if (activeModalItemId) selectForOrder(activeModalItemId);
   });
 
+  window.addEventListener('site-lang-change', () => {
+    renderGrid();
+    syncSelectedUI();
+    if (productDialog?.open && activeModalItemId) {
+      openProductModal(activeModalItemId);
+    }
+  });
+
   setActiveTab('apps');
   syncSelectedUI();
 
   return {
     getSelectedItemLabel: () => {
-      const item = selectedItemId ? ALL_CATALOG_ITEMS.find((entry) => entry.id === selectedItemId) : null;
-      return item ? `${item.title} (${item.categoryLabel})` : null;
+      const rawItem = selectedItemId ? ALL_CATALOG_ITEMS.find((entry) => entry.id === selectedItemId) : null;
+      if (!rawItem) return null;
+      const item = localizeItem(rawItem, currentLang);
+      return `${item.title} (${item.categoryLabel})`;
     },
   };
 }
@@ -816,17 +888,19 @@ function initContactForm(storefront) {
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
-    const projectType = String(data.get('projectType') || '').trim();
+    const selectEl = document.getElementById('project-type');
+    const projectType =
+      selectEl?.selectedOptions?.[0]?.textContent?.trim() || String(data.get('projectType') || '').trim();
     const details = String(data.get('details') || '').trim();
     const selectedLabel = storefront.getSelectedItemLabel();
 
     const lines = [
-      `New BishiSystems.com Order`,
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Order Type: ${projectType}`,
-      selectedLabel ? `Selected: ${selectedLabel}` : null,
-      `Message:\n${details}`,
+      t('form.summaryHeading'),
+      `${t('form.summaryName')}: ${name}`,
+      `${t('form.summaryEmail')}: ${email}`,
+      `${t('form.summaryOrderType')}: ${projectType}`,
+      selectedLabel ? `${t('form.summarySelected')}: ${selectedLabel}` : null,
+      `${t('form.summaryMessage')}:\n${details}`,
     ].filter(Boolean);
 
     lastMessageText = lines.join('\n\n');
@@ -835,7 +909,7 @@ function initContactForm(storefront) {
       waBtn.href = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(lastMessageText)}`;
     }
     if (mailBtn) {
-      const subject = `BishiSystems Order — ${projectType} (${name})`;
+      const subject = `${t('form.emailSubjectPrefix')} — ${projectType} (${name})`;
       mailBtn.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastMessageText)}`;
     }
     if (confirmBox) {
@@ -848,9 +922,9 @@ function initContactForm(storefront) {
     if (!lastMessageText) return;
     try {
       await navigator.clipboard.writeText(lastMessageText);
-      copySummaryBtn.textContent = 'Copied ✓';
+      copySummaryBtn.textContent = t('contact.copiedBtn');
       setTimeout(() => {
-        copySummaryBtn.textContent = 'Copy Summary';
+        copySummaryBtn.textContent = t('form.copySummary');
       }, 2200);
     } catch {}
   });
@@ -858,9 +932,9 @@ function initContactForm(storefront) {
   copyMailBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(BRAND.email);
-      copyMailBtn.textContent = 'Copied ✓';
+      copyMailBtn.textContent = t('contact.copiedBtn');
       setTimeout(() => {
-        copyMailBtn.textContent = 'Copy';
+        copyMailBtn.textContent = t('contact.copyBtn');
       }, 2000);
     } catch {}
   });
@@ -899,10 +973,12 @@ function initScrollRevealFallback() {
 }
 
 // Boot
+initLanguageSwitcher();
 initThemeToggle();
 initNavigationDrawer();
 initScrollSpyAndBackToTop();
 initDialogEnhancements();
 const storefront = createStorefront();
 initContactForm(storefront);
+applyLanguage(currentLang);
 initScrollRevealFallback();

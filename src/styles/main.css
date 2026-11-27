@@ -74,6 +74,11 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id],
+form[id] {
+  scroll-margin-top: 76px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -353,6 +358,61 @@ h4 {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  gap: 2px;
+}
+
+.lang-btn {
+  border: 0;
+  border-radius: 7px;
+  height: 30px;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+@media (max-width: 440px) {
+  .brand-tag {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .lang-btn {
+    padding: 0 6px;
+    font-size: 0.68rem;
+  }
 }
 
 .header-cta {
