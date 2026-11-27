@@ -1,6 +1,5 @@
 import {
   BRAND,
-  BUILT_CATEGORIES,
   BUILT_APPS,
   ORDER_TEMPLATES,
   ALL_CATALOG_ITEMS,
@@ -120,35 +119,32 @@ function initNavigationDrawer() {
 }
 
 function initScrollSpyAndBackToTop() {
-  const navLinks = [...document.querySelectorAll('.desktop-nav a[href^="#"]')];
-  const sectionIds = navLinks.map((a) => a.getAttribute('href')?.slice(1)).filter(Boolean);
-  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  const catalogSec = document.getElementById('catalog');
+  const contactSec = document.getElementById('contact');
+  const contactNavLink = document.querySelector('.desktop-nav a[href="#contact"]');
 
-  if (sections.length > 0) {
+  if (catalogSec && contactSec && contactNavLink) {
     const spy = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const activeHref = `#${entry.target.id}`;
-            for (const link of navLinks) {
-              if (link.getAttribute('href') === activeHref) {
-                link.setAttribute('aria-current', 'location');
-              } else {
-                link.removeAttribute('aria-current');
-              }
+          if (entry.target === contactSec) {
+            if (entry.isIntersecting) {
+              contactNavLink.setAttribute('aria-current', 'location');
+            } else {
+              contactNavLink.removeAttribute('aria-current');
             }
           }
         }
       },
-      { rootMargin: '-35% 0px -55% 0px' },
+      { rootMargin: '-35% 0px -45% 0px' },
     );
-    sections.forEach((sec) => spy.observe(sec));
+    spy.observe(contactSec);
   }
 
   const backToTop = document.getElementById('back-to-top');
   if (backToTop) {
     const toggleBackTop = () => {
-      backToTop.hidden = window.scrollY < 480;
+      backToTop.hidden = window.scrollY < 420;
     };
     window.addEventListener('scroll', toggleBackTop, { passive: true });
     toggleBackTop();
@@ -186,15 +182,16 @@ function initDialogEnhancements() {
 }
 
 // ============================================================================
-// 4. Built Apps, Custom Order Templates & Screenshot Viewer Modal
+// 4. Unified 4-Column Tabbed Storefront & Screenshot Viewer Modal
 // ============================================================================
 function createStorefront() {
-  let activeAppCat = 'all';
+  let activeTab = 'apps';
   let selectedItemId = null;
 
-  const appsFilterBar = document.getElementById('apps-filters');
-  const appsGrid = document.getElementById('apps-grid');
-  const templatesGrid = document.getElementById('templates-grid');
+  const tabAppsBtn = document.getElementById('tab-apps');
+  const tabTemplatesBtn = document.getElementById('tab-templates');
+  const catalogGrid = document.getElementById('catalog-grid');
+  const navSwitchLinks = document.querySelectorAll('.desktop-nav [data-switch-tab]');
 
   const selectedBox = document.getElementById('selected-item-box');
   const selectedChipWrap = document.getElementById('selected-item-chip');
@@ -208,6 +205,22 @@ function createStorefront() {
 
   let activeModalItemId = null;
   let galleryStepFn = null;
+
+  function setActiveTab(tab) {
+    activeTab = tab === 'templates' ? 'templates' : 'apps';
+    tabAppsBtn?.setAttribute('aria-selected', String(activeTab === 'apps'));
+    tabTemplatesBtn?.setAttribute('aria-selected', String(activeTab === 'templates'));
+
+    navSwitchLinks.forEach((link) => {
+      if (link.getAttribute('data-switch-tab') === activeTab) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    renderGrid();
+  }
 
   function selectForOrder(id) {
     const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
@@ -410,11 +423,95 @@ function createStorefront() {
 
     if (productDialogOrderBtn) {
       const isTpl = ORDER_TEMPLATES.some((t) => t.id === item.id);
-      productDialogOrderBtn.textContent = isTpl ? 'Order Custom' : 'Order This App';
+      productDialogOrderBtn.textContent = isTpl ? 'Order Custom' : 'Order App';
     }
 
     productDialog.showModal();
   }
+
+  function renderGrid() {
+    if (!catalogGrid) return;
+    catalogGrid.innerHTML = '';
+    const isTemplate = activeTab === 'templates';
+    const items = isTemplate ? ORDER_TEMPLATES : BUILT_APPS;
+
+    for (const item of items) {
+      const card = document.createElement('article');
+      card.className = 'product-card';
+
+      const top = document.createElement('div');
+
+      if (item.image) {
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.className = `product-thumb-btn${item.cardPortrait ? ' is-portrait' : ''}`;
+        thumbBtn.setAttribute('aria-label', `Preview ${item.title}`);
+        const thumb = document.createElement('img');
+        thumb.src = item.image;
+        thumb.alt = `${item.title} preview`;
+        thumb.className = 'product-thumb';
+        thumb.loading = 'lazy';
+        thumbBtn.append(thumb);
+        const count = Array.isArray(item.screenshots) ? item.screenshots.length : 1;
+        const badgeCount = document.createElement('span');
+        badgeCount.className = 'screen-count-badge';
+        badgeCount.textContent = count > 1 ? `${count} Screens` : 'Preview';
+        thumbBtn.append(badgeCount);
+        thumbBtn.addEventListener('click', () => openProductModal(item.id));
+        top.append(thumbBtn);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'product-meta';
+      if (item.image) meta.style.marginTop = '10px';
+      const cat = document.createElement('span');
+      cat.className = 'cat-tag';
+      cat.textContent = item.categoryLabel;
+      const badge = document.createElement('span');
+      badge.className = `badge badge-${item.badgeTone}`;
+      badge.textContent = item.badge;
+      meta.append(cat, badge);
+
+      const title = document.createElement('h3');
+      title.className = 'product-title';
+      title.textContent = item.title;
+
+      const summary = document.createElement('p');
+      summary.className = 'product-summary';
+      summary.textContent = item.summary;
+
+      top.append(meta, title, summary);
+
+      const actions = document.createElement('div');
+      actions.className = 'product-actions';
+
+      const detailsBtn = document.createElement('button');
+      detailsBtn.type = 'button';
+      detailsBtn.className = 'btn btn-ghost btn-sm';
+      detailsBtn.textContent = 'Preview';
+      detailsBtn.addEventListener('click', () => openProductModal(item.id));
+
+      const orderBtn = document.createElement('button');
+      orderBtn.type = 'button';
+      orderBtn.className = 'btn btn-primary btn-sm';
+      orderBtn.textContent = 'Order';
+      orderBtn.addEventListener('click', () => selectForOrder(item.id));
+
+      actions.append(detailsBtn, orderBtn);
+      card.append(top, actions);
+      catalogGrid.append(card);
+    }
+  }
+
+  tabAppsBtn?.addEventListener('click', () => setActiveTab('apps'));
+  tabTemplatesBtn?.addEventListener('click', () => setActiveTab('templates'));
+
+  document.querySelectorAll('[data-switch-tab]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const targetTab = el.getAttribute('data-switch-tab');
+      if (targetTab) setActiveTab(targetTab);
+    });
+  });
 
   productDialog?.addEventListener('keydown', (event) => {
     if (!galleryStepFn) return;
@@ -426,111 +523,7 @@ function createStorefront() {
     if (activeModalItemId) selectForOrder(activeModalItemId);
   });
 
-  function renderFilterRow(container, categories, activeId, onPick) {
-    if (!container) return;
-    container.innerHTML = '';
-    for (const cat of categories) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'filter-tab';
-      btn.textContent = cat.label;
-      btn.setAttribute('aria-pressed', String(activeId === cat.id));
-      btn.addEventListener('click', () => onPick(cat.id));
-      container.append(btn);
-    }
-  }
-
-  function buildCleanCard(item, isTemplate) {
-    const card = document.createElement('article');
-    card.className = 'product-card';
-
-    const top = document.createElement('div');
-
-    if (item.image) {
-      const thumbBtn = document.createElement('button');
-      thumbBtn.type = 'button';
-      thumbBtn.className = `product-thumb-btn${item.cardPortrait ? ' is-portrait' : ''}`;
-      thumbBtn.setAttribute('aria-label', `Preview ${item.title}`);
-      const thumb = document.createElement('img');
-      thumb.src = item.image;
-      thumb.alt = `${item.title} preview`;
-      thumb.className = 'product-thumb';
-      thumb.loading = 'lazy';
-      thumbBtn.append(thumb);
-      const count = Array.isArray(item.screenshots) ? item.screenshots.length : 1;
-      const badgeCount = document.createElement('span');
-      badgeCount.className = 'screen-count-badge';
-      badgeCount.textContent = count > 1 ? `${count} Screens` : 'Preview';
-      thumbBtn.append(badgeCount);
-      thumbBtn.addEventListener('click', () => openProductModal(item.id));
-      top.append(thumbBtn);
-    }
-
-    const meta = document.createElement('div');
-    meta.className = 'product-meta';
-    if (item.image) meta.style.marginTop = '14px';
-    const cat = document.createElement('span');
-    cat.className = 'cat-tag';
-    cat.textContent = item.categoryLabel;
-    const badge = document.createElement('span');
-    badge.className = `badge badge-${item.badgeTone}`;
-    badge.textContent = item.availability;
-    meta.append(cat, badge);
-
-    const title = document.createElement('h3');
-    title.className = 'product-title';
-    title.textContent = item.title;
-
-    const summary = document.createElement('p');
-    summary.className = 'product-summary';
-    summary.textContent = item.summary;
-
-    top.append(meta, title, summary);
-
-    const actions = document.createElement('div');
-    actions.className = 'product-actions';
-
-    const detailsBtn = document.createElement('button');
-    detailsBtn.type = 'button';
-    detailsBtn.className = 'btn btn-ghost btn-sm';
-    detailsBtn.textContent = isTemplate ? 'Preview' : 'Screenshots';
-    detailsBtn.addEventListener('click', () => openProductModal(item.id));
-
-    const orderBtn = document.createElement('button');
-    orderBtn.type = 'button';
-    orderBtn.className = 'btn btn-primary btn-sm';
-    orderBtn.textContent = isTemplate ? 'Order Custom' : 'Order This App';
-    orderBtn.addEventListener('click', () => selectForOrder(item.id));
-
-    actions.append(detailsBtn, orderBtn);
-    card.append(top, actions);
-    return card;
-  }
-
-  function renderApps() {
-    renderFilterRow(appsFilterBar, BUILT_CATEGORIES, activeAppCat, (next) => {
-      activeAppCat = next;
-      renderApps();
-    });
-    if (!appsGrid) return;
-    appsGrid.innerHTML = '';
-    const items =
-      activeAppCat === 'all' ? BUILT_APPS : BUILT_APPS.filter((item) => item.category === activeAppCat);
-    for (const item of items) {
-      appsGrid.append(buildCleanCard(item, false));
-    }
-  }
-
-  function renderTemplates() {
-    if (!templatesGrid) return;
-    templatesGrid.innerHTML = '';
-    for (const item of ORDER_TEMPLATES) {
-      templatesGrid.append(buildCleanCard(item, true));
-    }
-  }
-
-  renderApps();
-  renderTemplates();
+  setActiveTab('apps');
   syncSelectedUI();
 
   return {

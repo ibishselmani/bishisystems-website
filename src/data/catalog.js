@@ -8,25 +8,18 @@ export const BRAND = {
   githubUrl: 'https://github.com/ibishselmani',
 };
 
-export const BUILT_CATEGORIES = [
-  { id: 'all', label: 'All (4)' },
-  { id: 'desktop', label: 'Desktop (1)' },
-  { id: 'android', label: 'Android (3)' },
-];
-
 export const BUILT_APPS = [
   {
     id: 'storepos',
     category: 'desktop',
     categoryLabel: 'Desktop App',
-    badge: 'Built · Desktop App',
+    badge: '30-Day Free Trial',
     badgeTone: 'brand',
-    title: 'StorePOS Retail Suite',
+    title: 'StorePOS Retail',
     availability: 'Ready · 30-Day Free Trial',
     delivery: 'Direct Desktop Installer',
     deliveryNote: 'Direct Windows & Linux Installer · 30-Day Free Trial Included',
-    summary:
-      'Fast retail point of sale, stock control, supplier tracking, staff payroll, and profit analytics built for shops that need 100% offline reliability.',
+    summary: 'Offline retail POS, stock control, barcode scanning, payroll & tax reports.',
     highlights: [
       'Works 100% offline with local SQLite speed',
       'Thermal 58mm/80mm receipt printing & barcode scanners',
@@ -64,14 +57,13 @@ export const BUILT_APPS = [
     id: 'scleaning-suite',
     category: 'android',
     categoryLabel: 'Android + Web',
-    badge: 'Built · Android + Web',
+    badge: 'Direct APK',
     badgeTone: 'brand',
-    title: 'SCleaning Operations & Invoicing',
+    title: 'SCleaning Suite',
     availability: 'Ready · Direct APK',
     delivery: 'Direct Android APK + Web',
     deliveryNote: 'Direct Android APK + Browser Web Manager (Private Distribution)',
-    summary:
-      'Complete cleaning operations platform combining a native Kotlin Android app with a live browser Web Manager — covering building schedules, worker QR setup, eco-photo sync, and PDF + XRechnung 3.0 invoicing.',
+    summary: 'Cleaning team Android app, QR staff setup, PDF + XRechnung invoicing & web portal.',
     highlights: [
       'Worker QR team pairing, short worker codes & building checklists',
       'Eco-Photo compression, automatic delta-sync & encrypted backups',
@@ -104,14 +96,13 @@ export const BUILT_APPS = [
     id: 'family-doc-assistant',
     category: 'android',
     categoryLabel: 'Android App',
-    badge: 'Built · Android App',
+    badge: 'Direct APK',
     badgeTone: 'cyan',
-    title: 'Family Document Assistant',
+    title: 'Family Doc Assistant',
     availability: 'Ready · Direct APK',
     delivery: 'Direct Android APK',
     deliveryNote: 'Direct Android APK · 100% On-Device Storage, No Account Required',
-    summary:
-      'Privacy-first Android organizer (Tasks · Scan · Documents) for scanning letters, organizing household papers, translating official mail, and exporting one-tap PDF application packs.',
+    summary: 'Offline Android document organizer, letter scanner & one-tap PDF pack builder.',
     highlights: [
       'Calm 3-tab layout (Tasks · Scan · Documents) in English, Deutsch & Shqip',
       'Multi-page edge-detection scanner, letter reading & translation handoff',
@@ -147,14 +138,13 @@ export const BUILT_APPS = [
     id: 'pantry-order',
     category: 'android',
     categoryLabel: 'Android App',
-    badge: 'Built · Android App',
+    badge: 'Direct APK',
     badgeTone: 'cyan',
     title: 'PantryOrder',
     availability: 'Ready · Direct APK',
     delivery: 'Direct Android APK',
     deliveryNote: 'Direct Android APK · Private Business Install',
-    summary:
-      'Restaurant and kitchen inventory Android app built to track ingredient stock, flag low items automatically, run barcode stocktakes, check in deliveries, and build clean supplier restock orders.',
+    summary: 'Kitchen stock tracker, barcode stocktakes, low-stock alerts & supplier restock orders.',
     highlights: [
       'Real-time kitchen inventory with barcode scanner & stocktake mode',
       'Automatic low-stock flagging grouped directly by supplier',
@@ -183,14 +173,13 @@ export const ORDER_TEMPLATES = [
     id: 'tpl-web-business',
     category: 'web-page',
     categoryLabel: 'Web Page',
-    badge: 'Example Template',
+    badge: 'Custom Order',
     badgeTone: 'emerald',
     title: 'Business Website',
     availability: 'Custom Order',
     delivery: 'Responsive Web Page',
     deliveryNote: 'Built custom with your brand, services, photos, and WhatsApp/Email contact',
-    summary:
-      'Clean, fast company website or landing page designed for mobile and desktop visitors with direct WhatsApp and email contact.',
+    summary: 'Fast, mobile-first company site with service cards and direct WhatsApp leads.',
     highlights: [
       'Mobile-first responsive layout with dark & light mode',
       'SEO-ready structure & fast loading',
@@ -210,14 +199,13 @@ export const ORDER_TEMPLATES = [
     id: 'tpl-webapp-dashboard',
     category: 'web-app',
     categoryLabel: 'Web Application',
-    badge: 'Example Template',
+    badge: 'Custom Order',
     badgeTone: 'brand',
     title: 'Web Application',
     availability: 'Custom Order',
     delivery: 'Custom Web Application',
     deliveryNote: 'Browser portal for bookings, order tracking, dashboards, and PDF exports',
-    summary:
-      'Interactive online web application — booking portal, client dashboard, or order management board built around your workflow.',
+    summary: 'Interactive browser portal for bookings, dashboards, client orders & PDF reports.',
     highlights: [
       'Sidebar dashboard, live activity, charts & filterable tables',
       'Booking calendars, order tracking & PDF/CSV exports',
@@ -237,14 +225,13 @@ export const ORDER_TEMPLATES = [
     id: 'tpl-app-desktop',
     category: 'custom-app',
     categoryLabel: 'Desktop App',
-    badge: 'Example Template',
+    badge: 'Custom Order',
     badgeTone: 'neutral',
-    title: 'Custom Desktop Software',
+    title: 'Custom Desktop App',
     availability: 'Custom Order',
     delivery: 'Direct Desktop Installer',
     deliveryNote: 'Offline-first Windows, macOS & Linux app with hardware support',
-    summary:
-      'Tailored desktop software for shops, offices, and operations needing local speed, barcode scanners, printers, and backups.',
+    summary: 'Offline desktop software with barcode scanners, thermal printers & local backups.',
     highlights: [
       'Offline-first local SQLite database with one-click backup',
       'Thermal/label printers, barcode scanners & hardware links',
@@ -264,14 +251,13 @@ export const ORDER_TEMPLATES = [
     id: 'tpl-app-android',
     category: 'custom-app',
     categoryLabel: 'Android App',
-    badge: 'Example Template',
+    badge: 'Custom Order',
     badgeTone: 'cyan',
     title: 'Custom Android App',
     availability: 'Custom Order',
     delivery: 'Direct Signed APK',
     deliveryNote: 'Private Kotlin Material 3 Android app delivered directly as a signed APK',
-    summary:
-      'Custom Android app for field teams, daily checklists, barcode or document scanning, and private business tools.',
+    summary: 'Tailored Material 3 Android app for field teams, checklists & camera scanning.',
     highlights: [
       'Modern Material 3 UI with dark & light theme support',
       'Offline database, camera/barcode scan & PDF export',

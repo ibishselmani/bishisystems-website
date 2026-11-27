@@ -9,10 +9,10 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
     } catch {}
   </script>
-  <title>BishiSystems — Desktop Apps, Android Apps &amp; Custom Web Software</title>
-  <meta name="description" content="BishiSystems.com showcases real Desktop and Android apps (StorePOS, SCleaning, Family Document Assistant, PantryOrder) plus custom Web Pages, Web Applications, and Apps you can order.">
+  <title>BishiSystems — Desktop Apps, Android Apps &amp; Web Software</title>
+  <meta name="description" content="BishiSystems.com showcases 4 built Desktop and Android apps plus custom Websites, Web Applications, and Apps you can order.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BishiSystems — Desktop Apps, Android Apps &amp; Custom Web Software">
+  <meta property="og:title" content="BishiSystems — Desktop Apps, Android Apps &amp; Web Software">
   <meta property="og:description" content="Explore our 4 built apps with real screenshots or order a custom Website, Web Application, Desktop App, or Android App.">
   <meta property="og:url" content="https://bishisystems.com/">
   <meta property="og:image" content="https://bishisystems.com/assets/hero-showcase.jpg">
@@ -24,11 +24,11 @@
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
-  <!-- Clean Sticky Header -->
+  <!-- Compact Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-link" aria-label="BishiSystems Home">
-        <img src="/favicon.svg" alt="" class="brand-mark" width="38" height="38">
+        <img src="/favicon.svg" alt="" class="brand-mark" width="34" height="34">
         <span>
           BishiSystems
           <span class="brand-tag">bishisystems.com</span>
@@ -36,9 +36,8 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#apps">Apps</a>
-        <a href="#templates">Custom Orders</a>
-        <a href="#faq">FAQ</a>
+        <a href="#catalog" data-switch-tab="apps">Ready Apps</a>
+        <a href="#catalog" data-switch-tab="templates">Custom Orders</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -83,7 +82,7 @@
       <nav class="Drawer-sheet" aria-label="Mobile navigation">
         <div class="Drawer-head">
           <span class="brand-link">
-            <img src="/favicon.svg" alt="" class="brand-mark" width="32" height="32">
+            <img src="/favicon.svg" alt="" class="brand-mark" width="30" height="30">
             <span>BishiSystems</span>
           </span>
           <button type="button" id="drawer-close" class="icon-btn" aria-label="Close menu" autofocus>
@@ -94,10 +93,9 @@
         </div>
 
         <ul class="Drawer-links">
-          <li><a href="#apps">Ready Apps <span>→</span></a></li>
-          <li><a href="#templates">Custom Websites &amp; Apps <span>→</span></a></li>
-          <li><a href="#faq">FAQ <span>→</span></a></li>
-          <li><a href="#contact">Order &amp; Contact <span>→</span></a></li>
+          <li><a href="#catalog" data-switch-tab="apps">Ready Apps (4) <span>→</span></a></li>
+          <li><a href="#catalog" data-switch-tab="templates">Custom Orders (4) <span>→</span></a></li>
+          <li><a href="#contact">Contact &amp; Order <span>→</span></a></li>
         </ul>
 
         <div class="Drawer-footer">
@@ -109,7 +107,7 @@
   </dialog>
 
   <main id="top">
-    <!-- Calm, Focused Hero -->
+    <!-- Tight Split Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -118,236 +116,207 @@
             Desktop · Android · Web
           </span>
           <h1 class="hero-title">
-            Desktop Apps, Android Apps &amp; <span class="gradient-text">Custom Web Software.</span>
+            Apps &amp; Custom Software <span class="gradient-text">Built to Order.</span>
           </h1>
           <p class="hero-copy">
-            Browse real screenshots of our 4 ready-to-use apps, or choose a style below to order a custom Website, Web Application, or Business App.
+            Preview our 4 built Desktop &amp; Android apps, or pick a custom layout for your Website, Web App, or Mobile App.
           </p>
 
           <div class="hero-actions">
-            <a href="#apps" class="btn btn-primary">See Built Apps</a>
-            <a href="#templates" class="btn btn-secondary">Order Custom</a>
+            <a href="#catalog" class="btn btn-primary" data-switch-tab="apps">Ready Apps</a>
+            <a href="#catalog" class="btn btn-secondary" data-switch-tab="templates">Custom Orders</a>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-frame">
-            <img
-              src="/assets/hero-showcase.jpg"
-              alt="BishiSystems software showcase featuring desktop, Android, and web applications"
-              width="1280"
-              height="800"
-              fetchpriority="high"
-            >
-          </div>
+        <div class="hero-frame">
+          <img
+            src="/assets/hero-showcase.jpg"
+            alt="BishiSystems software showcase featuring desktop, Android, and web applications"
+            width="1280"
+            height="800"
+            fetchpriority="high"
+          >
         </div>
       </div>
     </section>
 
-    <!-- Section 1: Ready Apps -->
-    <section id="apps" class="section">
+    <!-- Unified Compact Showcase (4-Column Tabbed Grid) -->
+    <section id="catalog" class="section section-alt">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Ready Apps</span>
-          <h2 class="section-title">Apps we have already built.</h2>
-          <p class="section-lead">
-            Click any screenshot to inspect more screens and details, or order a copy for your business.
-          </p>
-        </div>
-
-        <div id="apps-filters" class="filter-bar" role="group" aria-label="Filter ready apps by platform"></div>
-        <div id="apps-grid" class="cards-2col"></div>
-      </div>
-    </section>
-
-    <!-- Section 2: Custom Websites & Apps (4 Example Templates) -->
-    <section id="templates" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Custom Orders</span>
-          <h2 class="section-title">Custom Websites &amp; Apps.</h2>
-          <p class="section-lead">
-            Want something built from scratch? Pick one of these 4 example layouts as your starting point.
-          </p>
-        </div>
-
-        <div id="templates-grid" class="cards-2col"></div>
-      </div>
-    </section>
-
-    <!-- Section 3: FAQ -->
-    <section id="faq" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">FAQ</span>
-          <h2 class="section-title">Common questions.</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>Can I order one of your already-built apps right away?</summary>
-            <p>Yes. StorePOS (Desktop), SCleaning, Family Document Assistant, and PantryOrder are already built. You can browse their screenshots and request access or customization directly.</p>
-          </details>
-          <details class="faq-item">
-            <summary>How are the Android apps delivered and installed?</summary>
-            <p>All Android apps are delivered directly as clean, signed APK installers for your phones or team devices — private, simple, and ready to install in seconds.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Can I customize any of the example templates for my business?</summary>
-            <p>Yes. Every Website, Web Application, Desktop, and Android template is tailored to your brand, features, and language (English, German, or Albanian).</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Order & Contact -->
-    <section id="contact" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Contact</span>
-          <h2 class="section-title">Order an app or start a project.</h2>
-          <p class="section-lead">
-            Reach out directly via WhatsApp or Email, or fill in the short form below.
-          </p>
-        </div>
-
-        <div class="contact-grid">
+        <div class="catalog-topbar reveal">
           <div>
-            <div class="contact-cards">
-              <div class="contact-card">
-                <div>
-                  <div class="contact-label">WhatsApp · Ibish Selmani</div>
-                  <div class="contact-value">+49 176 6291 6572</div>
-                </div>
-                <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Chat</a>
-              </div>
+            <h2 class="section-title" style="margin-top:0;">Apps &amp; Custom Orders</h2>
+            <p class="section-lead" style="margin-top:6px;">
+              Switch tabs to view our 4 built apps or 4 custom order templates.
+            </p>
+          </div>
 
-              <div class="contact-card">
-                <div>
-                  <div class="contact-label">Email</div>
-                  <div class="contact-value">contact@bishisystems.com</div>
-                </div>
-                <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm">Copy</button>
-              </div>
+          <div class="segmented-tabs" role="tablist" aria-label="Catalog view">
+            <button type="button" id="tab-apps" class="seg-tab" role="tab" aria-selected="true" data-tab="apps">
+              Ready Apps (4)
+            </button>
+            <button type="button" id="tab-templates" class="seg-tab" role="tab" aria-selected="false" data-tab="templates">
+              Custom Orders (4)
+            </button>
+          </div>
+        </div>
 
-              <div class="contact-card">
-                <div>
-                  <div class="contact-label">GitHub</div>
-                  <div class="contact-value">github.com/ibishselmani</div>
-                </div>
-                <a href="https://github.com/ibishselmani" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open</a>
-              </div>
+        <div id="catalog-grid" class="cards-4col"></div>
+      </div>
+    </section>
 
-              <div class="contact-card">
-                <div>
-                  <div class="contact-label">Languages</div>
-                  <div class="contact-value">English · Deutsch · Shqip</div>
-                </div>
+    <!-- Combined Contact + Compact FAQ -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Order &amp; Contact</span>
+          <h2 class="section-title">Start your order.</h2>
+          <p class="section-lead" style="margin-bottom:20px;">
+            Message directly via WhatsApp, Email, or the quick form.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div>
+                <div class="contact-label">WhatsApp · Ibish Selmani</div>
+                <div class="contact-value">+49 176 6291 6572</div>
               </div>
+              <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Chat</a>
             </div>
 
-            <div id="selected-item-box" class="quote-summary-box" hidden>
-              <div class="quote-summary-head">
-                <strong>Selected for Your Order</strong>
+            <div class="contact-card">
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">contact@bishisystems.com</div>
               </div>
-              <div id="selected-item-chip" class="quote-chips"></div>
+              <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm">Copy</button>
+            </div>
+
+            <div class="contact-card">
+              <div>
+                <div class="contact-label">GitHub &amp; Languages</div>
+                <div class="contact-value">github.com/ibishselmani · EN · DE · SQ</div>
+              </div>
+              <a href="https://github.com/ibishselmani" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open</a>
             </div>
           </div>
 
-          <div class="quote-form-card">
-            <form id="quote-form" class="form-grid" novalidate>
-              <div class="form-row-2">
-                <div class="field">
-                  <label for="full-name">Your Name</label>
-                  <span id="name-hint" class="field-hint">Enter your name or business</span>
-                  <input
-                    type="text"
-                    id="full-name"
-                    name="name"
-                    required
-                    minlength="2"
-                    autocomplete="name"
-                    aria-describedby="name-hint"
-                    data-error="name-error"
-                    placeholder="e.g. Arben Krasniqi"
-                  >
-                  <div id="name-error" class="error-msg">
-                    <span role="img" aria-label="Error">❌</span> Please enter at least 2 characters for your name.
-                  </div>
-                </div>
+          <div id="selected-item-box" class="quote-summary-box" hidden>
+            <div class="quote-summary-head"><strong>Selected for Your Order</strong></div>
+            <div id="selected-item-chip" class="quote-chips"></div>
+          </div>
 
-                <div class="field">
-                  <label for="email">Email Address</label>
-                  <span id="email-hint" class="field-hint">Format: you@example.com</span>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    autocomplete="email"
-                    aria-describedby="email-hint"
-                    data-error="email-error"
-                    placeholder="you@company.com"
-                  >
-                  <div id="email-error" class="error-msg">
-                    <span role="img" aria-label="Error">❌</span> Enter an email address in the format you@example.com.
-                  </div>
-                </div>
-              </div>
+          <!-- Compact FAQ tucked cleanly below Contact info -->
+          <div class="faq-compact" aria-label="Quick answers">
+            <details class="faq-item">
+              <summary>Are the 4 built apps ready now?</summary>
+              <p>Yes — StorePOS, SCleaning, Family Doc Assistant, and PantryOrder are already built and ready to order or customize.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How are Android apps delivered?</summary>
+              <p>Directly as clean, signed APK files ready to install on your phones or team devices.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can custom templates be changed?</summary>
+              <p>Yes — every Website, Web App, Desktop, and Android layout is tailored to your brand and language.</p>
+            </details>
+          </div>
+        </div>
 
+        <div class="quote-form-card">
+          <form id="quote-form" class="form-grid" novalidate>
+            <div class="form-row-2">
               <div class="field">
-                <label for="project-type">What Would You Like to Order?</label>
-                <span id="type-hint" class="field-hint">Choose an existing app or custom build</span>
-                <select
-                  id="project-type"
-                  name="projectType"
+                <label for="full-name">Your Name</label>
+                <span id="name-hint" class="field-hint">Name or business</span>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="name"
                   required
-                  aria-describedby="type-hint"
-                  data-error="type-error"
+                  minlength="2"
+                  autocomplete="name"
+                  aria-describedby="name-hint"
+                  data-error="name-error"
+                  placeholder="e.g. Arben Krasniqi"
                 >
-                  <option value="">Select an option...</option>
-                  <option value="Built App (StorePOS / SCleaning / Family Doc / PantryOrder)">Built App (StorePOS / SCleaning / Family Doc / PantryOrder)</option>
-                  <option value="Business Website">Business Website</option>
-                  <option value="Web Application">Web Application</option>
-                  <option value="Custom Desktop or Android App">Custom Desktop or Android App</option>
-                </select>
-                <div id="type-error" class="error-msg">
-                  <span role="img" aria-label="Error">❌</span> Please select what you would like to order.
+                <div id="name-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Please enter at least 2 characters.
                 </div>
               </div>
 
               <div class="field">
-                <label for="details">Message</label>
-                <span id="details-hint" class="field-hint">Tell us what you need (min. 10 characters)</span>
-                <textarea
-                  id="details"
-                  name="details"
+                <label for="email">Email Address</label>
+                <span id="email-hint" class="field-hint">Format: you@example.com</span>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
                   required
-                  minlength="10"
-                  aria-describedby="details-hint"
-                  data-error="details-error"
-                  placeholder="Tell us which app or custom build you are interested in..."
-                ></textarea>
-                <div id="details-error" class="error-msg">
-                  <span role="img" aria-label="Error">❌</span> Please write at least 10 characters describing your request.
+                  autocomplete="email"
+                  aria-describedby="email-hint"
+                  data-error="email-error"
+                  placeholder="you@company.com"
+                >
+                <div id="email-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Enter an email like you@example.com.
                 </div>
               </div>
+            </div>
 
-              <button type="submit" class="btn btn-primary">Send Order</button>
-            </form>
+            <div class="field">
+              <label for="project-type">What Would You Like to Order?</label>
+              <span id="type-hint" class="field-hint">Built app or custom build</span>
+              <select
+                id="project-type"
+                name="projectType"
+                required
+                aria-describedby="type-hint"
+                data-error="type-error"
+              >
+                <option value="">Select an option...</option>
+                <option value="Built App (StorePOS / SCleaning / Family Doc / PantryOrder)">Built App (StorePOS / SCleaning / Family Doc / PantryOrder)</option>
+                <option value="Business Website">Business Website</option>
+                <option value="Web Application">Web Application</option>
+                <option value="Custom Desktop or Android App">Custom Desktop or Android App</option>
+              </select>
+              <div id="type-error" class="error-msg">
+                <span role="img" aria-label="Error">❌</span> Please select an option.
+              </div>
+            </div>
 
-            <div id="form-confirmation" class="form-confirmation" hidden>
-              <div>
-                <strong>Your message is ready!</strong>
-                <p style="margin:6px 0 0; font-size:0.92rem; color:var(--ink-2);">
-                  Choose how you want to send your order to BishiSystems:
-                </p>
+            <div class="field">
+              <label for="details">Message</label>
+              <span id="details-hint" class="field-hint">Briefly describe what you need (min. 10 chars)</span>
+              <textarea
+                id="details"
+                name="details"
+                rows="3"
+                required
+                minlength="10"
+                aria-describedby="details-hint"
+                data-error="details-error"
+                placeholder="Tell us which app or custom build you want..."
+              ></textarea>
+              <div id="details-error" class="error-msg">
+                <span role="img" aria-label="Error">❌</span> Please enter at least 10 characters.
               </div>
-              <div class="confirm-actions">
-                <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Send via WhatsApp</a>
-                <a id="confirm-email-btn" href="#" class="btn btn-secondary btn-sm">Open Email App</a>
-                <button type="button" id="confirm-copy-btn" class="btn btn-ghost btn-sm">Copy Summary</button>
-              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Order</button>
+          </form>
+
+          <div id="form-confirmation" class="form-confirmation" hidden>
+            <div>
+              <strong>Your message is ready!</strong>
+              <p style="margin:4px 0 0; font-size:0.9rem; color:var(--ink-2);">
+                Send your order directly to BishiSystems:
+              </p>
+            </div>
+            <div class="confirm-actions">
+              <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Send via WhatsApp</a>
+              <a id="confirm-email-btn" href="#" class="btn btn-secondary btn-sm">Open Email App</a>
+              <button type="button" id="confirm-copy-btn" class="btn btn-ghost btn-sm">Copy Summary</button>
             </div>
           </div>
         </div>
@@ -362,42 +331,14 @@
     </svg>
   </button>
 
-  <!-- Clean Compact Footer -->
+  <!-- Slim Single-Row Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#top" class="brand-link">
-            <img src="/favicon.svg" alt="" class="brand-mark" width="32" height="32">
-            <span>BishiSystems</span>
-          </a>
-          <p style="margin:12px 0 0; color:var(--muted); font-size:0.92rem; max-width:34ch;">
-            Desktop Apps, Android Apps, Websites, and Web Applications by Ibish Selmani.
-          </p>
-        </div>
-
-        <div>
-          <h4>Sections</h4>
-          <ul class="footer-links">
-            <li><a href="#apps">Ready Apps</a></li>
-            <li><a href="#templates">Custom Orders</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Connect</h4>
-          <ul class="footer-links">
-            <li><a href="https://wa.me/4917662916572" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:contact@bishisystems.com">contact@bishisystems.com</a></li>
-            <li><a href="https://github.com/ibishselmani" target="_blank" rel="noopener">GitHub</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 BishiSystems · bishisystems.com</span>
+    <div class="container footer-bar">
+      <span>© 2026 BishiSystems · bishisystems.com · Ibish Selmani</span>
+      <div class="footer-inline-links">
+        <a href="https://wa.me/4917662916572" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:contact@bishisystems.com">contact@bishisystems.com</a>
+        <a href="https://github.com/ibishselmani" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
