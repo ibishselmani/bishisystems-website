@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#090e1a"/>
+  <!-- Native Desktop Window -->
+  <rect x="80" y="56" width="1120" height="608" rx="18" fill="#11192d" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="80" y="56" width="1120" height="42" rx="18" fill="#1a2540"/>
+  <rect x="114" y="69" width="160" height="16" rx="8" fill="#94a3b8" fill-opacity="0.6"/>
+  <rect x="1100" y="69" width="20" height="16" rx="4" fill="#94a3b8" fill-opacity="0.4"/>
+  <rect x="1130" y="69" width="20" height="16" rx="4" fill="#94a3b8" fill-opacity="0.4"/>
+  <rect x="1160" y="69" width="20" height="16" rx="4" fill="#ef4444" fill-opacity="0.7"/>
+  <!-- Desktop Left Navigation -->
+  <rect x="80" y="98" width="220" height="566" fill="#0d1424"/>
+  <rect x="104" y="128" width="172" height="40" rx="10" fill="#5b4fe9"/>
+  <rect x="104" y="182" width="172" height="36" rx="10" fill="#16213c"/>
+  <rect x="104" y="230" width="172" height="36" rx="10" fill="#16213c"/>
+  <rect x="104" y="278" width="172" height="36" rx="10" fill="#16213c"/>
+  <rect x="104" y="596" width="172" height="42" rx="10" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-opacity="0.5"/>
+  <!-- Toolbar + Data Grid -->
+  <rect x="330" y="124" width="380" height="40" rx="10" fill="#0b101e" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="890" y="124" width="130" height="40" rx="10" fill="#16213c"/>
+  <rect x="1034" y="124" width="136" height="40" rx="10" fill="#06b6d4"/>
+  <rect x="330" y="188" width="840" height="446" rx="14" fill="#0d1424" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="352" y="210" width="796" height="40" rx="8" fill="#1a2540"/>
+  <rect x="352" y="266" width="796" height="46" rx="8" fill="#131c32"/>
+  <rect x="352" y="324" width="796" height="46" rx="8" fill="#131c32"/>
+  <rect x="352" y="382" width="796" height="46" rx="8" fill="#131c32"/>
+  <rect x="352" y="440" width="796" height="46" rx="8" fill="#131c32"/>
+  <rect x="352" y="498" width="796" height="46" rx="8" fill="#131c32"/>
+  <rect x="352" y="556" width="796" height="46" rx="8" fill="#131c32"/>
+</svg>
