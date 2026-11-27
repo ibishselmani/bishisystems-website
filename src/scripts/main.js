@@ -219,12 +219,87 @@ function createStorefront() {
     productDialogTitle.textContent = item.title;
     productDialogBody.innerHTML = '';
 
-    if (item.image) {
-      const img = document.createElement('img');
-      img.src = item.image;
-      img.alt = item.title;
-      img.className = 'modal-cover';
-      productDialogBody.append(img);
+    const screens =
+      Array.isArray(item.screenshots) && item.screenshots.length > 0
+        ? item.screenshots
+        : item.image
+          ? [{ src: item.image, caption: item.title }]
+          : [];
+
+    if (screens.length > 0) {
+      let currentIdx = 0;
+      const gallery = document.createElement('div');
+      gallery.className = 'gallery';
+
+      const stage = document.createElement('div');
+      stage.className = 'gallery-stage';
+
+      const mainImg = document.createElement('img');
+      mainImg.src = screens[0].src;
+      mainImg.alt = screens[0].caption || item.title;
+      stage.append(mainImg);
+
+      const captionRow = document.createElement('div');
+      captionRow.className = 'gallery-caption';
+      const captionText = document.createElement('span');
+      const counterText = document.createElement('span');
+      counterText.className = 'cat-tag';
+      captionRow.append(captionText, counterText);
+
+      const thumbBtns = [];
+
+      const updateSlide = (idx) => {
+        currentIdx = (idx + screens.length) % screens.length;
+        mainImg.src = screens[currentIdx].src;
+        mainImg.alt = screens[currentIdx].caption || item.title;
+        captionText.textContent = screens[currentIdx].caption || item.title;
+        counterText.textContent = screens.length > 1 ? `${currentIdx + 1} / ${screens.length}` : '';
+        thumbBtns.forEach((btn, i) => {
+          btn.setAttribute('aria-current', i === currentIdx ? 'true' : 'false');
+        });
+      };
+
+      if (screens.length > 1) {
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'gallery-nav gallery-prev';
+        prevBtn.setAttribute('aria-label', 'Previous screenshot');
+        prevBtn.textContent = '‹';
+        prevBtn.addEventListener('click', () => updateSlide(currentIdx - 1));
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'gallery-nav gallery-next';
+        nextBtn.setAttribute('aria-label', 'Next screenshot');
+        nextBtn.textContent = '›';
+        nextBtn.addEventListener('click', () => updateSlide(currentIdx + 1));
+
+        stage.append(prevBtn, nextBtn);
+      }
+
+      gallery.append(stage, captionRow);
+
+      if (screens.length > 1) {
+        const thumbs = document.createElement('div');
+        thumbs.className = 'gallery-thumbs';
+        screens.forEach((screen, idx) => {
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = 'gallery-thumb';
+          tBtn.setAttribute('aria-label', `View screenshot ${idx + 1}`);
+          const tImg = document.createElement('img');
+          tImg.src = screen.src;
+          tImg.alt = '';
+          tBtn.append(tImg);
+          tBtn.addEventListener('click', () => updateSlide(idx));
+          thumbBtns.push(tBtn);
+          thumbs.append(tBtn);
+        });
+        gallery.append(thumbs);
+      }
+
+      updateSlide(0);
+      productDialogBody.append(gallery);
     }
 
     const metaRow = document.createElement('div');
@@ -236,6 +311,15 @@ function createStorefront() {
     price.className = 'product-price';
     price.textContent = item.priceLabel;
     metaRow.append(cat, price);
+
+    productDialogBody.append(metaRow);
+
+    if (item.deliveryNote) {
+      const note = document.createElement('div');
+      note.className = 'delivery-note';
+      note.textContent = item.deliveryNote;
+      productDialogBody.append(note);
+    }
 
     const summary = document.createElement('p');
     summary.textContent = item.summary;
@@ -259,7 +343,7 @@ function createStorefront() {
       pills.append(pill);
     }
 
-    productDialogBody.append(metaRow, summary, highlights, pills);
+    productDialogBody.append(summary, highlights, pills);
 
     if (item.liveUrl) {
       productDialogLive.href = item.liveUrl;
@@ -306,8 +390,31 @@ function createStorefront() {
 
       const top = document.createElement('div');
 
+      if (item.image) {
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.className = 'product-thumb-btn';
+        thumbBtn.setAttribute('aria-label', `View screenshots and details for ${item.title}`);
+        const thumb = document.createElement('img');
+        thumb.src = item.image;
+        thumb.alt = `${item.title} preview`;
+        thumb.className = 'product-thumb';
+        thumb.loading = 'lazy';
+        thumbBtn.append(thumb);
+        const count = Array.isArray(item.screenshots) ? item.screenshots.length : 1;
+        if (count > 1) {
+          const badgeCount = document.createElement('span');
+          badgeCount.className = 'screen-count-badge';
+          badgeCount.textContent = `${count} Screens`;
+          thumbBtn.append(badgeCount);
+        }
+        thumbBtn.addEventListener('click', () => openProductModal(item.id));
+        top.append(thumbBtn);
+      }
+
       const meta = document.createElement('div');
       meta.className = 'product-meta';
+      if (item.image) meta.style.marginTop = '14px';
       const cat = document.createElement('span');
       cat.className = 'cat-tag';
       cat.textContent = item.categoryLabel;
