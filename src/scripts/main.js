@@ -213,7 +213,6 @@ function createStorefront() {
   const productDialogTitle = document.getElementById('product-dialog-title');
   const productDialogBody = document.getElementById('product-dialog-body');
   const productDialogOrderBtn = document.getElementById('product-dialog-order');
-  const productDialogLive = document.getElementById('product-dialog-live');
 
   let activeModalItemId = null;
   let galleryStepFn = null;
@@ -516,14 +515,6 @@ function createStorefront() {
     }
 
     productDialogBody.append(summary, highlights, pills);
-
-    if (item.liveUrl) {
-      productDialogLive.href = item.liveUrl;
-      productDialogLive.textContent = item.liveLabel || 'Live Preview';
-      productDialogLive.hidden = false;
-    } else {
-      productDialogLive.hidden = true;
-    }
 
     if (productDialogOrderBtn) {
       const isTpl = ORDER_TEMPLATES.some((t) => t.id === item.id);
