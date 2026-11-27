@@ -5,7 +5,6 @@ export const BRAND = {
   email: 'contact@bishisystems.com',
   whatsappNumber: '4917662916572',
   whatsappDisplay: '+49 176 6291 6572',
-  githubUrl: 'https://github.com/ibishselmani',
 };
 
 export const BUILT_APPS = [
@@ -129,20 +128,20 @@ export const BUILT_APPS = [
       'Full English, Deutsch & Shqip interface protected by PIN or fingerprint lock',
     ],
     techStack: ['Android / Kotlin', 'On-Device OCR', 'PDF Pack Builder', 'EN · DE · SQ'],
-    lightImage: '/assets/apps/familydoc-tasks-light.png',
-    darkImage: '/assets/apps/familydoc-tasks-dark.png',
+    lightImage: '/assets/apps/familydoc-docs-light.png',
+    darkImage: '/assets/apps/familydoc-docs-dark.png',
     cardPortrait: true,
     screenshots: [
-      {
-        lightSrc: '/assets/apps/familydoc-tasks-light.png',
-        darkSrc: '/assets/apps/familydoc-tasks-dark.png',
-        caption: 'Today & Tasks — quick actions, family deadlines, and checklists offline',
-        portrait: true,
-      },
       {
         lightSrc: '/assets/apps/familydoc-docs-light.png',
         darkSrc: '/assets/apps/familydoc-docs-dark.png',
         caption: 'Documents & Categories — IDs, housing, health, and official letters organized locally',
+        portrait: true,
+      },
+      {
+        lightSrc: '/assets/apps/familydoc-tasks-light.png',
+        darkSrc: '/assets/apps/familydoc-tasks-dark.png',
+        caption: 'Today & Tasks — quick actions, family deadlines, and checklists offline',
         portrait: true,
       },
     ],
