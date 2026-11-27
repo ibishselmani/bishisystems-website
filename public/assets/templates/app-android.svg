@@ -2,23 +2,53 @@
   <rect width="1280" height="720" fill="#070b14"/>
   <circle cx="440" cy="360" r="240" fill="#5b4fe9" fill-opacity="0.18"/>
   <circle cx="840" cy="360" r="240" fill="#06b6d4" fill-opacity="0.16"/>
-  <!-- Left Android Phone (Dark UI) -->
+
+  <!-- Left Phone: Field App -->
   <rect x="292" y="64" width="308" height="592" rx="40" fill="#0f172a" stroke="#7c72ff" stroke-opacity="0.55" stroke-width="3"/>
   <rect x="314" y="88" width="264" height="544" rx="28" fill="#131c33"/>
-  <rect x="334" y="114" width="140" height="20" rx="10" fill="#f8fafc" fill-opacity="0.9"/>
-  <rect x="506" y="112" width="52" height="24" rx="12" fill="#10b981" fill-opacity="0.25"/>
-  <rect x="334" y="156" width="224" height="92" rx="16" fill="#5b4fe9" fill-opacity="0.24" stroke="#7c72ff" stroke-opacity="0.5"/>
-  <rect x="334" y="264" width="224" height="92" rx="16" fill="#1c2745"/>
-  <rect x="334" y="372" width="224" height="92" rx="16" fill="#1c2745"/>
-  <rect x="334" y="480" width="224" height="68" rx="16" fill="#06b6d4"/>
-  <rect x="334" y="570" width="224" height="44" rx="22" fill="#0f172a"/>
-  <!-- Right Android Phone (Scanner & Offline Sync) -->
+  <text x="336" y="132" fill="#f8fafc" font-family="sans-serif" font-size="19" font-weight="800">Field App</text>
+  <rect x="478" y="114" width="80" height="24" rx="12" fill="#10b981" fill-opacity="0.22"/>
+  <text x="518" y="130" fill="#6ee7b7" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">Direct APK</text>
+
+  <rect x="334" y="158" width="224" height="92" rx="16" fill="#5b4fe9" fill-opacity="0.24" stroke="#7c72ff" stroke-opacity="0.5"/>
+  <text x="354" y="192" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="700">Today&apos;s Tasks</text>
+  <text x="354" y="220" fill="#c7d2fe" font-family="sans-serif" font-size="13">8 of 10 completed</text>
+
+  <rect x="334" y="266" width="224" height="84" rx="16" fill="#1c2745"/>
+  <text x="354" y="302" fill="#f8fafc" font-family="sans-serif" font-size="15" font-weight="700">Daily Checklist</text>
+  <text x="354" y="328" fill="#94a3b8" font-family="sans-serif" font-size="13">Photos &amp; notes saved offline</text>
+
+  <rect x="334" y="366" width="224" height="84" rx="16" fill="#1c2745"/>
+  <text x="354" y="402" fill="#f8fafc" font-family="sans-serif" font-size="15" font-weight="700">Offline Sync</text>
+  <text x="354" y="428" fill="#94a3b8" font-family="sans-serif" font-size="13">Works without internet</text>
+
+  <rect x="334" y="472" width="224" height="58" rx="16" fill="#06b6d4"/>
+  <text x="446" y="507" fill="#07101d" font-family="sans-serif" font-size="16" font-weight="800" text-anchor="middle">Export PDF</text>
+
+  <rect x="334" y="564" width="224" height="46" rx="23" fill="#0f172a"/>
+  <text x="378" y="592" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700">Tasks</text>
+  <text x="446" y="592" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">Scan</text>
+  <text x="514" y="592" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">Files</text>
+
+  <!-- Right Phone: Quick Scan -->
   <rect x="680" y="64" width="308" height="592" rx="40" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="3"/>
   <rect x="702" y="88" width="264" height="544" rx="28" fill="#131c33"/>
-  <rect x="722" y="114" width="150" height="20" rx="10" fill="#f8fafc" fill-opacity="0.9"/>
-  <rect x="722" y="160" width="224" height="190" rx="20" fill="#0b1021" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="724" y="132" fill="#f8fafc" font-family="sans-serif" font-size="19" font-weight="800">Quick Scan</text>
+
+  <rect x="722" y="160" width="224" height="190" rx="20" fill="#0b1021" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="10 8"/>
   <rect x="752" y="250" width="164" height="4" rx="2" fill="#06b6d4"/>
+  <text x="834" y="236" fill="#cbd5e1" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">Barcode / Paper</text>
+
   <rect x="722" y="372" width="224" height="74" rx="16" fill="#1c2745"/>
-  <rect x="722" y="462" width="224" height="74" rx="16" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-opacity="0.5"/>
-  <rect x="722" y="570" width="224" height="44" rx="22" fill="#0f172a"/>
+  <text x="742" y="405" fill="#f8fafc" font-family="sans-serif" font-size="15" font-weight="700">Instant Capture</text>
+  <text x="742" y="428" fill="#94a3b8" font-family="sans-serif" font-size="12">Clean camera &amp; OCR flow</text>
+
+  <rect x="722" y="462" width="224" height="74" rx="16" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="742" y="495" fill="#6ee7b7" font-family="sans-serif" font-size="15" font-weight="700">Saved on Device</text>
+  <text x="742" y="518" fill="#cbd5e1" font-family="sans-serif" font-size="12">Private &amp; fast storage</text>
+
+  <rect x="722" y="564" width="224" height="46" rx="23" fill="#0f172a"/>
+  <text x="766" y="592" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="600">Tasks</text>
+  <text x="834" y="592" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Scan</text>
+  <text x="902" y="592" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">Files</text>
 </svg>

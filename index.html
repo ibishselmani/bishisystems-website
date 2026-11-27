@@ -9,11 +9,11 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
     } catch {}
   </script>
-  <title>BishiSystems — Desktop Apps, Android Apps &amp; Web Applications</title>
-  <meta name="description" content="BishiSystems.com showcases real Desktop and Android apps (StorePOS, SCleaning, Family Document Assistant, PantryOrder) plus custom Web Page, Web Application, and App templates you can order.">
+  <title>BishiSystems — Desktop Apps, Android Apps &amp; Custom Web Software</title>
+  <meta name="description" content="BishiSystems.com showcases real Desktop and Android apps (StorePOS, SCleaning, Family Document Assistant, PantryOrder) plus custom Web Pages, Web Applications, and Apps you can order.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BishiSystems — Desktop Apps, Android Apps &amp; Custom Order Templates">
-  <meta property="og:description" content="Inspect real screenshots of our 4 built apps or pick a visual template to order your custom Web Page, Web Application, or Business App.">
+  <meta property="og:title" content="BishiSystems — Desktop Apps, Android Apps &amp; Custom Web Software">
+  <meta property="og:description" content="Explore our 4 built apps with real screenshots or order a custom Website, Web Application, Desktop App, or Android App.">
   <meta property="og:url" content="https://bishisystems.com/">
   <meta property="og:image" content="https://bishisystems.com/assets/hero-showcase.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
-  <!-- Sticky Glass Header with Scrollspy Navigation -->
+  <!-- Clean Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-link" aria-label="BishiSystems Home">
@@ -36,9 +36,8 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#apps">My Apps</a>
-        <a href="#templates">Order Templates</a>
-        <a href="#process">How It Works</a>
+        <a href="#apps">Apps</a>
+        <a href="#templates">Custom Orders</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -60,16 +59,7 @@
           </span>
         </button>
 
-        <button type="button" id="cart-open-btn" class="icon-btn cart-btn" aria-label="Open order list">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-            <path d="M3 6h18"/>
-            <path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
-          <span id="cart-count" class="cart-count">0</span>
-        </button>
-
-        <a href="#contact" class="btn btn-primary btn-sm header-cta">Order Now</a>
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">Contact</a>
 
         <button
           type="button"
@@ -104,15 +94,14 @@
         </div>
 
         <ul class="Drawer-links">
-          <li><a href="#apps">My Built Apps <span>→</span></a></li>
-          <li><a href="#templates">Custom Order Templates <span>→</span></a></li>
-          <li><a href="#process">How It Works <span>→</span></a></li>
+          <li><a href="#apps">Ready Apps <span>→</span></a></li>
+          <li><a href="#templates">Custom Websites &amp; Apps <span>→</span></a></li>
           <li><a href="#faq">FAQ <span>→</span></a></li>
           <li><a href="#contact">Order &amp; Contact <span>→</span></a></li>
         </ul>
 
         <div class="Drawer-footer">
-          <a href="#contact" class="btn btn-primary">Order Now</a>
+          <a href="#contact" class="btn btn-primary">Send Order</a>
           <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp Direct</a>
         </div>
       </nav>
@@ -120,51 +109,24 @@
   </dialog>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Calm, Focused Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            1 Desktop App &amp; 3 Android Apps Built · Custom Orders Open
+            Desktop · Android · Web
           </span>
           <h1 class="hero-title">
-            Software Built for <span class="gradient-text">Desktop, Android &amp; the Modern Web.</span>
+            Desktop Apps, Android Apps &amp; <span class="gradient-text">Custom Web Software.</span>
           </h1>
           <p class="hero-copy">
-            Look around real screenshots of our 4 ready apps, or explore example visual templates to order your own custom Web Page, Web Application, Desktop Software, or Android App.
+            Browse real screenshots of our 4 ready-to-use apps, or choose a style below to order a custom Website, Web Application, or Business App.
           </p>
 
           <div class="hero-actions">
-            <a href="#apps" class="btn btn-primary">Explore Built Apps</a>
-            <a href="#templates" class="btn btn-secondary">Browse Order Templates</a>
-          </div>
-
-          <div class="hero-jump-links" aria-label="Quick section jump">
-            <a href="#apps" class="jump-pill">Desktop POS</a>
-            <a href="#apps" class="jump-pill">Android Apps (3)</a>
-            <a href="#templates" class="jump-pill">Web Page Examples</a>
-            <a href="#templates" class="jump-pill">Web App Examples</a>
-            <a href="#contact" class="jump-pill">Direct Contact</a>
-          </div>
-
-          <div class="hero-metrics">
-            <div>
-              <div class="metric-value">4 Built Apps</div>
-              <div class="metric-label">Real Screenshots Ready</div>
-            </div>
-            <div>
-              <div class="metric-value">8 Templates</div>
-              <div class="metric-label">Web, Web App &amp; Mobile</div>
-            </div>
-            <div>
-              <div class="metric-value">Direct Delivery</div>
-              <div class="metric-label">Installers &amp; Signed APK</div>
-            </div>
-            <div>
-              <div class="metric-value">EN · DE · SQ</div>
-              <div class="metric-label">Direct Support</div>
-            </div>
+            <a href="#apps" class="btn btn-primary">See Built Apps</a>
+            <a href="#templates" class="btn btn-secondary">Order Custom</a>
           </div>
         </div>
 
@@ -172,82 +134,48 @@
           <div class="hero-frame">
             <img
               src="/assets/hero-showcase.jpg"
-              alt="BishiSystems software showcase showing a desktop analytics monitor, Android mobile app, and floating web dashboard"
+              alt="BishiSystems software showcase featuring desktop, Android, and web applications"
               width="1280"
               height="800"
               fetchpriority="high"
             >
           </div>
-          <div class="hero-floating-bar">
-            <span class="spec-pill"><strong>StorePOS</strong> Desktop App</span>
-            <span class="spec-pill"><strong>3 Built</strong> Android Apps</span>
-            <span class="spec-pill"><strong>8 Visual</strong> Order Templates</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 1: Built & Ready Apps (with Real Screenshots) -->
+    <!-- Section 1: Ready Apps -->
     <section id="apps" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Built &amp; Ready Apps</span>
-          <h2 class="section-title">Real apps we have already built.</h2>
+          <span class="eyebrow">Ready Apps</span>
+          <h2 class="section-title">Apps we have already built.</h2>
           <p class="section-lead">
-            Click any app preview to inspect its screenshots and full description, then add it to your order or ask for a tailored version.
+            Click any screenshot to inspect more screens and details, or order a copy for your business.
           </p>
         </div>
 
-        <div id="apps-filters" class="filter-bar" role="group" aria-label="Filter built apps by platform"></div>
-        <div id="apps-grid" class="apps-grid"></div>
+        <div id="apps-filters" class="filter-bar" role="group" aria-label="Filter ready apps by platform"></div>
+        <div id="apps-grid" class="cards-2col"></div>
       </div>
     </section>
 
-    <!-- Section 2: Example Templates for Custom Orders -->
+    <!-- Section 2: Custom Websites & Apps (4 Example Templates) -->
     <section id="templates" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Custom Project Examples</span>
-          <h2 class="section-title">Example templates for Web Pages, Web Apps &amp; Custom Apps.</h2>
+          <span class="eyebrow">Custom Orders</span>
+          <h2 class="section-title">Custom Websites &amp; Apps.</h2>
           <p class="section-lead">
-            Need something new built from scratch? Preview these visual layout styles and pick one as a starting point for your custom order.
+            Want something built from scratch? Pick one of these 4 example layouts as your starting point.
           </p>
         </div>
 
-        <div id="templates-filters" class="filter-bar" role="group" aria-label="Filter custom order templates by category"></div>
-        <div id="templates-grid" class="templates-grid"></div>
+        <div id="templates-grid" class="cards-2col"></div>
       </div>
     </section>
 
-    <!-- How It Works -->
-    <section id="process" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">How It Works</span>
-          <h2 class="section-title">Simple steps from order to delivery.</h2>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-card reveal">
-            <span class="step-num">01</span>
-            <h3>Choose an App or Template</h3>
-            <p>Pick one of our 4 built apps or select an example template for the web page, web application, or custom app you want.</p>
-          </article>
-          <article class="process-card reveal">
-            <span class="step-num">02</span>
-            <h3>Preview &amp; Customize</h3>
-            <p>We adapt the layout, colors, features, and language to match your business and verify everything on real devices.</p>
-          </article>
-          <article class="process-card reveal">
-            <span class="step-num">03</span>
-            <h3>Direct Delivery</h3>
-            <p>Receive your live website, desktop installer, or direct signed Android APK ready to use — with direct support in EN, DE, or SQ.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
+    <!-- Section 3: FAQ -->
     <section id="faq" class="section">
       <div class="container">
         <div class="section-header reveal">
@@ -258,7 +186,7 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>Can I order one of your already-built apps right away?</summary>
-            <p>Yes. StorePOS (Desktop), SCleaning Operations &amp; Invoicing, Family Document Assistant, and PantryOrder are already built. You can preview their screenshots and request access or customization directly.</p>
+            <p>Yes. StorePOS (Desktop), SCleaning, Family Document Assistant, and PantryOrder are already built. You can browse their screenshots and request access or customization directly.</p>
           </details>
           <details class="faq-item">
             <summary>How are the Android apps delivered and installed?</summary>
@@ -266,20 +194,20 @@
           </details>
           <details class="faq-item">
             <summary>Can I customize any of the example templates for my business?</summary>
-            <p>Yes. Every Web Page, Web Application, and Custom App template is a visual starting point — we tailor the branding, text, features, and language (English, German, or Albanian) to fit your exact needs.</p>
+            <p>Yes. Every Website, Web Application, Desktop, and Android template is tailored to your brand, features, and language (English, German, or Albanian).</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Contact & Order Builder -->
-    <section id="contact" class="section">
+    <!-- Section 4: Order & Contact -->
+    <section id="contact" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Order &amp; Contact</span>
-          <h2 class="section-title">Send your order or ask about any app.</h2>
+          <span class="eyebrow">Contact</span>
+          <h2 class="section-title">Order an app or start a project.</h2>
           <p class="section-lead">
-            Fill in your details below and send your request directly via WhatsApp or Email in one click.
+            Reach out directly via WhatsApp or Email, or fill in the short form below.
           </p>
         </div>
 
@@ -288,7 +216,7 @@
             <div class="contact-cards">
               <div class="contact-card">
                 <div>
-                  <div class="contact-label">WhatsApp Direct · Ibish Selmani</div>
+                  <div class="contact-label">WhatsApp · Ibish Selmani</div>
                   <div class="contact-value">+49 176 6291 6572</div>
                 </div>
                 <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Chat</a>
@@ -312,18 +240,17 @@
 
               <div class="contact-card">
                 <div>
-                  <div class="contact-label">Languages &amp; Delivery</div>
+                  <div class="contact-label">Languages</div>
                   <div class="contact-value">English · Deutsch · Shqip</div>
                 </div>
               </div>
             </div>
 
-            <div id="quote-summary-box" class="quote-summary-box" hidden>
+            <div id="selected-item-box" class="quote-summary-box" hidden>
               <div class="quote-summary-head">
-                <strong>Selected Apps &amp; Templates in Your Order</strong>
-                <span class="cat-tag">Included automatically</span>
+                <strong>Selected for Your Order</strong>
               </div>
-              <div id="quote-chips" class="quote-chips"></div>
+              <div id="selected-item-chip" class="quote-chips"></div>
             </div>
           </div>
 
@@ -332,7 +259,7 @@
               <div class="form-row-2">
                 <div class="field">
                   <label for="full-name">Your Name</label>
-                  <span id="name-hint" class="field-hint">Enter your full name or business</span>
+                  <span id="name-hint" class="field-hint">Enter your name or business</span>
                   <input
                     type="text"
                     id="full-name"
@@ -370,7 +297,7 @@
 
               <div class="field">
                 <label for="project-type">What Would You Like to Order?</label>
-                <span id="type-hint" class="field-hint">Choose an existing app or custom template</span>
+                <span id="type-hint" class="field-hint">Choose an existing app or custom build</span>
                 <select
                   id="project-type"
                   name="projectType"
@@ -380,7 +307,7 @@
                 >
                   <option value="">Select an option...</option>
                   <option value="Built App (StorePOS / SCleaning / Family Doc / PantryOrder)">Built App (StorePOS / SCleaning / Family Doc / PantryOrder)</option>
-                  <option value="Web Page / Business Website">Web Page / Business Website</option>
+                  <option value="Business Website">Business Website</option>
                   <option value="Web Application">Web Application</option>
                   <option value="Custom Desktop or Android App">Custom Desktop or Android App</option>
                 </select>
@@ -390,8 +317,8 @@
               </div>
 
               <div class="field">
-                <label for="details">Order Details</label>
-                <span id="details-hint" class="field-hint">Briefly describe the app, web page, or web application you want (min. 10 characters)</span>
+                <label for="details">Message</label>
+                <span id="details-hint" class="field-hint">Tell us what you need (min. 10 characters)</span>
                 <textarea
                   id="details"
                   name="details"
@@ -399,21 +326,21 @@
                   minlength="10"
                   aria-describedby="details-hint"
                   data-error="details-error"
-                  placeholder="Tell us which built app or template style you like and what features you need..."
+                  placeholder="Tell us which app or custom build you are interested in..."
                 ></textarea>
                 <div id="details-error" class="error-msg">
                   <span role="img" aria-label="Error">❌</span> Please write at least 10 characters describing your request.
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary">Prepare &amp; Send Order</button>
+              <button type="submit" class="btn btn-primary">Send Order</button>
             </form>
 
             <div id="form-confirmation" class="form-confirmation" hidden>
               <div>
-                <strong>Your order message is ready!</strong>
+                <strong>Your message is ready!</strong>
                 <p style="margin:6px 0 0; font-size:0.92rem; color:var(--ink-2);">
-                  Choose how you want to send your order request directly to BishiSystems:
+                  Choose how you want to send your order to BishiSystems:
                 </p>
               </div>
               <div class="confirm-actions">
@@ -435,7 +362,7 @@
     </svg>
   </button>
 
-  <!-- Footer -->
+  <!-- Clean Compact Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -445,27 +372,17 @@
             <span>BishiSystems</span>
           </a>
           <p style="margin:12px 0 0; color:var(--muted); font-size:0.92rem; max-width:34ch;">
-            Independent software studio crafting Desktop Apps, Android Apps, Web Pages, and Web Applications.
+            Desktop Apps, Android Apps, Websites, and Web Applications by Ibish Selmani.
           </p>
         </div>
 
         <div>
-          <h4>Built Apps</h4>
+          <h4>Sections</h4>
           <ul class="footer-links">
-            <li><a href="#apps">StorePOS (Desktop)</a></li>
-            <li><a href="#apps">SCleaning (Android + Web)</a></li>
-            <li><a href="#apps">Family Document Assistant</a></li>
-            <li><a href="#apps">PantryOrder (Android)</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Order Templates</h4>
-          <ul class="footer-links">
-            <li><a href="#templates">Web Page Examples</a></li>
-            <li><a href="#templates">Web App Examples</a></li>
-            <li><a href="#templates">Custom Desktop &amp; Android</a></li>
-            <li><a href="#contact">Send Custom Order</a></li>
+            <li><a href="#apps">Ready Apps</a></li>
+            <li><a href="#templates">Custom Orders</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
 
@@ -475,19 +392,17 @@
             <li><a href="https://wa.me/4917662916572" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href="mailto:contact@bishisystems.com">contact@bishisystems.com</a></li>
             <li><a href="https://github.com/ibishselmani" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://ibishselmani.github.io/storepos-website/" target="_blank" rel="noopener">StorePOS</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 BishiSystems · bishisystems.com</span>
-        <span>Crafted by Ibish Selmani</span>
       </div>
     </div>
   </footer>
 
-  <!-- Product / Template Detail Modal Dialog -->
+  <!-- App / Template Details & Screenshot Viewer Modal -->
   <dialog id="product-dialog" class="modal" closedby="any" aria-labelledby="product-dialog-title">
     <div class="modal-header">
       <h1 id="product-dialog-title" class="modal-title">Details</h1>
@@ -498,27 +413,10 @@
     <div id="product-dialog-body" class="modal-body"></div>
     <div class="modal-footer">
       <a id="product-dialog-live" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" hidden>Live Preview</a>
-      <button type="button" id="product-dialog-toggle" class="btn btn-primary btn-sm">Add to Order</button>
+      <button type="button" id="product-dialog-order" class="btn btn-primary btn-sm">Order This</button>
       <form method="dialog">
         <button type="submit" class="btn btn-ghost btn-sm">Close</button>
       </form>
-    </div>
-  </dialog>
-
-  <!-- Order List Modal Dialog -->
-  <dialog id="cart-dialog" class="modal" closedby="any" aria-labelledby="cart-dialog-title">
-    <div class="modal-header">
-      <h1 id="cart-dialog-title" class="modal-title">Your Order List</h1>
-      <form method="dialog">
-        <button type="submit" class="icon-btn" aria-label="Close order list">✕</button>
-      </form>
-    </div>
-    <div class="modal-body">
-      <div id="cart-dialog-list" class="cart-items-list"></div>
-    </div>
-    <div class="modal-footer">
-      <button type="button" id="cart-clear-btn" class="btn btn-ghost btn-sm">Clear List</button>
-      <button type="button" id="cart-proceed-btn" class="btn btn-primary btn-sm">Proceed to Order Form</button>
     </div>
   </dialog>
 

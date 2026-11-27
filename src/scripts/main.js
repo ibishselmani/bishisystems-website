@@ -2,12 +2,9 @@ import {
   BRAND,
   BUILT_CATEGORIES,
   BUILT_APPS,
-  TEMPLATE_CATEGORIES,
   ORDER_TEMPLATES,
   ALL_CATALOG_ITEMS,
 } from '../data/catalog.js';
-
-const STORAGE_CART_KEY = 'bishisystems-quote-cart';
 
 // ============================================================================
 // 1. Dark / Light Theme Toggle (dark-mode-toggle)
@@ -49,7 +46,7 @@ function initThemeToggle() {
 }
 
 // ============================================================================
-// 2. Mobile Navigation Drawer (navigation-drawer) & Better Navigation
+// 2. Mobile Navigation Drawer (navigation-drawer) & Scrollspy / Back-to-Top
 // ============================================================================
 function initNavigationDrawer() {
   const drawer = document.getElementById('mobile-drawer');
@@ -189,88 +186,79 @@ function initDialogEnhancements() {
 }
 
 // ============================================================================
-// 4. Built Apps + Order Templates Storefront & Screenshot Gallery
+// 4. Built Apps, Custom Order Templates & Screenshot Viewer Modal
 // ============================================================================
 function createStorefront() {
   let activeAppCat = 'all';
-  let activeTemplateCat = 'all';
-  let selectedIds = loadCart();
+  let selectedItemId = null;
 
   const appsFilterBar = document.getElementById('apps-filters');
   const appsGrid = document.getElementById('apps-grid');
-  const templatesFilterBar = document.getElementById('templates-filters');
   const templatesGrid = document.getElementById('templates-grid');
 
-  const cartCountBadge = document.getElementById('cart-count');
-  const cartOpenBtn = document.getElementById('cart-open-btn');
-  const quoteSummaryBox = document.getElementById('quote-summary-box');
-  const quoteChips = document.getElementById('quote-chips');
+  const selectedBox = document.getElementById('selected-item-box');
+  const selectedChipWrap = document.getElementById('selected-item-chip');
   const quoteScopeSelect = document.getElementById('project-type');
 
   const productDialog = document.getElementById('product-dialog');
   const productDialogTitle = document.getElementById('product-dialog-title');
   const productDialogBody = document.getElementById('product-dialog-body');
-  const productDialogToggle = document.getElementById('product-dialog-toggle');
+  const productDialogOrderBtn = document.getElementById('product-dialog-order');
   const productDialogLive = document.getElementById('product-dialog-live');
-
-  const cartDialog = document.getElementById('cart-dialog');
-  const cartDialogList = document.getElementById('cart-dialog-list');
-  const cartProceedBtn = document.getElementById('cart-proceed-btn');
-  const cartClearBtn = document.getElementById('cart-clear-btn');
 
   let activeModalItemId = null;
   let galleryStepFn = null;
 
-  function loadCart() {
-    try {
-      const raw = localStorage.getItem(STORAGE_CART_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) {
-        const validIds = new Set(ALL_CATALOG_ITEMS.map((item) => item.id));
-        return parsed.filter((id) => validIds.has(id));
+  function selectForOrder(id) {
+    const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
+    if (!item) return;
+    selectedItemId = id;
+    syncSelectedUI();
+
+    if (quoteScopeSelect) {
+      if (BUILT_APPS.some((b) => b.id === item.id)) {
+        quoteScopeSelect.value = 'Built App (StorePOS / SCleaning / Family Doc / PantryOrder)';
+      } else if (item.category === 'web-page') {
+        quoteScopeSelect.value = 'Business Website';
+      } else if (item.category === 'web-app') {
+        quoteScopeSelect.value = 'Web Application';
+      } else {
+        quoteScopeSelect.value = 'Custom Desktop or Android App';
       }
-    } catch {}
-    return [];
-  }
-
-  function saveCart() {
-    try {
-      localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(selectedIds));
-    } catch {}
-  }
-
-  function addCartItem(id) {
-    if (!selectedIds.includes(id)) {
-      selectedIds = [...selectedIds, id];
-      saveCart();
-      syncCartUI();
-      renderApps();
-      renderTemplates();
-      if (activeModalItemId === id) updateModalToggleLabel(id);
     }
+
+    if (productDialog?.open) {
+      productDialog.close();
+    }
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('full-name')?.focus();
   }
 
-  function toggleCartItem(id) {
-    if (selectedIds.includes(id)) {
-      selectedIds = selectedIds.filter((item) => item !== id);
-    } else {
-      selectedIds = [...selectedIds, id];
-    }
-    saveCart();
-    syncCartUI();
-    renderApps();
-    renderTemplates();
-    if (activeModalItemId === id) {
-      updateModalToggleLabel(id);
-    }
+  function clearSelectedOrder() {
+    selectedItemId = null;
+    syncSelectedUI();
   }
 
-  function updateModalToggleLabel(id) {
-    if (!productDialogToggle) return;
-    const inCart = selectedIds.includes(id);
-    productDialogToggle.textContent = inCart ? 'Added ✓' : 'Add to Order';
-    productDialogToggle.classList.toggle('btn-added', inCart);
-    productDialogToggle.classList.toggle('btn-primary', !inCart);
+  function syncSelectedUI() {
+    if (!selectedBox || !selectedChipWrap) return;
+    selectedChipWrap.innerHTML = '';
+    const item = selectedItemId ? ALL_CATALOG_ITEMS.find((entry) => entry.id === selectedItemId) : null;
+    if (!item) {
+      selectedBox.hidden = true;
+      return;
+    }
+
+    selectedBox.hidden = false;
+    const chip = document.createElement('span');
+    chip.className = 'quote-chip';
+    chip.textContent = item.title;
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.setAttribute('aria-label', `Remove ${item.title}`);
+    rm.textContent = '×';
+    rm.addEventListener('click', clearSelectedOrder);
+    chip.append(rm);
+    selectedChipWrap.append(chip);
   }
 
   function openProductModal(id) {
@@ -374,10 +362,10 @@ function createStorefront() {
     const cat = document.createElement('span');
     cat.className = 'cat-tag';
     cat.textContent = `${item.categoryLabel} · ${item.delivery}`;
-    const avail = document.createElement('span');
-    avail.className = 'product-price';
-    avail.textContent = item.availability;
-    metaRow.append(cat, avail);
+    const badge = document.createElement('span');
+    badge.className = `badge badge-${item.badgeTone}`;
+    badge.textContent = item.availability;
+    metaRow.append(cat, badge);
 
     productDialogBody.append(metaRow);
 
@@ -420,7 +408,11 @@ function createStorefront() {
       productDialogLive.hidden = true;
     }
 
-    updateModalToggleLabel(id);
+    if (productDialogOrderBtn) {
+      const isTpl = ORDER_TEMPLATES.some((t) => t.id === item.id);
+      productDialogOrderBtn.textContent = isTpl ? 'Order Custom' : 'Order This App';
+    }
+
     productDialog.showModal();
   }
 
@@ -428,6 +420,10 @@ function createStorefront() {
     if (!galleryStepFn) return;
     if (event.key === 'ArrowLeft') galleryStepFn(-1);
     if (event.key === 'ArrowRight') galleryStepFn(1);
+  });
+
+  productDialogOrderBtn?.addEventListener('click', () => {
+    if (activeModalItemId) selectForOrder(activeModalItemId);
   });
 
   function renderFilterRow(container, categories, activeId, onPick) {
@@ -444,8 +440,7 @@ function createStorefront() {
     }
   }
 
-  function buildCatalogCard(item, isTemplate) {
-    const inCart = selectedIds.includes(item.id);
+  function buildCleanCard(item, isTemplate) {
     const card = document.createElement('article');
     card.className = 'product-card';
 
@@ -455,7 +450,7 @@ function createStorefront() {
       const thumbBtn = document.createElement('button');
       thumbBtn.type = 'button';
       thumbBtn.className = `product-thumb-btn${item.cardPortrait ? ' is-portrait' : ''}`;
-      thumbBtn.setAttribute('aria-label', `Preview screenshots and details for ${item.title}`);
+      thumbBtn.setAttribute('aria-label', `Preview ${item.title}`);
       const thumb = document.createElement('img');
       thumb.src = item.image;
       thumb.alt = `${item.title} preview`;
@@ -465,7 +460,7 @@ function createStorefront() {
       const count = Array.isArray(item.screenshots) ? item.screenshots.length : 1;
       const badgeCount = document.createElement('span');
       badgeCount.className = 'screen-count-badge';
-      badgeCount.textContent = count > 1 ? `${count} Screens` : isTemplate ? 'Preview Style' : 'View Screen';
+      badgeCount.textContent = count > 1 ? `${count} Screens` : 'Preview';
       thumbBtn.append(badgeCount);
       thumbBtn.addEventListener('click', () => openProductModal(item.id));
       top.append(thumbBtn);
@@ -479,30 +474,18 @@ function createStorefront() {
     cat.textContent = item.categoryLabel;
     const badge = document.createElement('span');
     badge.className = `badge badge-${item.badgeTone}`;
-    badge.textContent = item.badge;
+    badge.textContent = item.availability;
     meta.append(cat, badge);
 
     const title = document.createElement('h3');
     title.className = 'product-title';
     title.textContent = item.title;
 
-    const avail = document.createElement('div');
-    avail.className = 'product-price';
-    avail.textContent = item.availability;
-
     const summary = document.createElement('p');
     summary.className = 'product-summary';
     summary.textContent = item.summary;
 
-    const list = document.createElement('ul');
-    list.className = 'product-list';
-    for (const h of item.highlights) {
-      const li = document.createElement('li');
-      li.textContent = h;
-      list.append(li);
-    }
-
-    top.append(meta, title, avail, summary, list);
+    top.append(meta, title, summary);
 
     const actions = document.createElement('div');
     actions.className = 'product-actions';
@@ -510,24 +493,16 @@ function createStorefront() {
     const detailsBtn = document.createElement('button');
     detailsBtn.type = 'button';
     detailsBtn.className = 'btn btn-ghost btn-sm';
-    detailsBtn.textContent = isTemplate ? 'Preview Template' : 'View Screenshots';
+    detailsBtn.textContent = isTemplate ? 'Preview' : 'Screenshots';
     detailsBtn.addEventListener('click', () => openProductModal(item.id));
 
-    const addBtn = document.createElement('button');
-    addBtn.type = 'button';
-    addBtn.className = `btn btn-sm ${inCart ? 'btn-added' : 'btn-primary'}`;
-    addBtn.textContent = inCart ? 'Added ✓' : isTemplate ? 'Order This Style' : 'Add to Order';
-    addBtn.addEventListener('click', () => {
-      if (isTemplate && !inCart) {
-        addCartItem(item.id);
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('full-name')?.focus();
-      } else {
-        toggleCartItem(item.id);
-      }
-    });
+    const orderBtn = document.createElement('button');
+    orderBtn.type = 'button';
+    orderBtn.className = 'btn btn-primary btn-sm';
+    orderBtn.textContent = isTemplate ? 'Order Custom' : 'Order This App';
+    orderBtn.addEventListener('click', () => selectForOrder(item.id));
 
-    actions.append(detailsBtn, addBtn);
+    actions.append(detailsBtn, orderBtn);
     card.append(top, actions);
     return card;
   }
@@ -542,153 +517,27 @@ function createStorefront() {
     const items =
       activeAppCat === 'all' ? BUILT_APPS : BUILT_APPS.filter((item) => item.category === activeAppCat);
     for (const item of items) {
-      appsGrid.append(buildCatalogCard(item, false));
+      appsGrid.append(buildCleanCard(item, false));
     }
   }
 
   function renderTemplates() {
-    renderFilterRow(templatesFilterBar, TEMPLATE_CATEGORIES, activeTemplateCat, (next) => {
-      activeTemplateCat = next;
-      renderTemplates();
-    });
     if (!templatesGrid) return;
     templatesGrid.innerHTML = '';
-    const items =
-      activeTemplateCat === 'all'
-        ? ORDER_TEMPLATES
-        : ORDER_TEMPLATES.filter((item) => item.category === activeTemplateCat);
-    for (const item of items) {
-      templatesGrid.append(buildCatalogCard(item, true));
+    for (const item of ORDER_TEMPLATES) {
+      templatesGrid.append(buildCleanCard(item, true));
     }
   }
-
-  function renderCartModal() {
-    if (!cartDialogList) return;
-    cartDialogList.innerHTML = '';
-    if (selectedIds.length === 0) {
-      const empty = document.createElement('p');
-      empty.style.color = 'var(--muted)';
-      empty.style.margin = '0';
-      empty.textContent =
-        'Your order list is empty. Add any built app or custom template style to build your request.';
-      cartDialogList.append(empty);
-      if (cartProceedBtn) cartProceedBtn.disabled = true;
-      if (cartClearBtn) cartClearBtn.disabled = true;
-      return;
-    }
-
-    if (cartProceedBtn) cartProceedBtn.disabled = false;
-    if (cartClearBtn) cartClearBtn.disabled = false;
-
-    for (const id of selectedIds) {
-      const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
-      if (!item) continue;
-
-      const row = document.createElement('div');
-      row.className = 'cart-item-row';
-
-      const info = document.createElement('div');
-      const title = document.createElement('div');
-      title.style.fontWeight = '600';
-      title.textContent = item.title;
-      const sub = document.createElement('div');
-      sub.style.fontSize = '0.84rem';
-      sub.style.color = 'var(--muted)';
-      sub.textContent = `${item.categoryLabel} · ${item.availability}`;
-      info.append(title, sub);
-
-      const removeBtn = document.createElement('button');
-      removeBtn.type = 'button';
-      removeBtn.className = 'btn btn-ghost btn-sm';
-      removeBtn.textContent = 'Remove';
-      removeBtn.addEventListener('click', () => {
-        toggleCartItem(id);
-        renderCartModal();
-      });
-
-      row.append(info, removeBtn);
-      cartDialogList.append(row);
-    }
-  }
-
-  function syncCartUI() {
-    if (cartCountBadge) {
-      cartCountBadge.textContent = String(selectedIds.length);
-    }
-
-    if (quoteSummaryBox && quoteChips) {
-      quoteChips.innerHTML = '';
-      if (selectedIds.length === 0) {
-        quoteSummaryBox.hidden = true;
-      } else {
-        quoteSummaryBox.hidden = false;
-        for (const id of selectedIds) {
-          const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
-          if (!item) continue;
-          const chip = document.createElement('span');
-          chip.className = 'quote-chip';
-          chip.textContent = item.title;
-          const rm = document.createElement('button');
-          rm.type = 'button';
-          rm.setAttribute('aria-label', `Remove ${item.title}`);
-          rm.textContent = '×';
-          rm.addEventListener('click', () => toggleCartItem(id));
-          chip.append(rm);
-          quoteChips.append(chip);
-        }
-      }
-    }
-
-    if (quoteScopeSelect && selectedIds.length > 0 && !quoteScopeSelect.value) {
-      const firstItem = ALL_CATALOG_ITEMS.find((entry) => entry.id === selectedIds[0]);
-      if (firstItem) {
-        if (BUILT_APPS.some((b) => b.id === firstItem.id)) {
-          quoteScopeSelect.value = 'Built App (StorePOS / SCleaning / Family Doc / PantryOrder)';
-        } else if (firstItem.category === 'web-page') {
-          quoteScopeSelect.value = 'Web Page / Business Website';
-        } else if (firstItem.category === 'web-app') {
-          quoteScopeSelect.value = 'Web Application';
-        } else {
-          quoteScopeSelect.value = 'Custom Desktop or Android App';
-        }
-      }
-    }
-  }
-
-  productDialogToggle?.addEventListener('click', () => {
-    if (activeModalItemId) toggleCartItem(activeModalItemId);
-  });
-
-  cartOpenBtn?.addEventListener('click', () => {
-    renderCartModal();
-    cartDialog?.showModal();
-  });
-
-  cartClearBtn?.addEventListener('click', () => {
-    selectedIds = [];
-    saveCart();
-    syncCartUI();
-    renderApps();
-    renderTemplates();
-    renderCartModal();
-  });
-
-  cartProceedBtn?.addEventListener('click', () => {
-    cartDialog?.close();
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    document.getElementById('full-name')?.focus();
-  });
 
   renderApps();
   renderTemplates();
-  syncCartUI();
+  syncSelectedUI();
 
   return {
-    getSelectedTitles: () =>
-      selectedIds
-        .map((id) => ALL_CATALOG_ITEMS.find((entry) => entry.id === id))
-        .filter(Boolean)
-        .map((item) => `${item.title} (${item.categoryLabel})`),
+    getSelectedItemLabel: () => {
+      const item = selectedItemId ? ALL_CATALOG_ITEMS.find((entry) => entry.id === selectedItemId) : null;
+      return item ? `${item.title} (${item.categoryLabel})` : null;
+    },
   };
 }
 
@@ -873,15 +722,15 @@ function initContactForm(storefront) {
     const email = String(data.get('email') || '').trim();
     const projectType = String(data.get('projectType') || '').trim();
     const details = String(data.get('details') || '').trim();
-    const selectedItems = storefront.getSelectedTitles();
+    const selectedLabel = storefront.getSelectedItemLabel();
 
     const lines = [
       `New BishiSystems.com Order`,
       `Name: ${name}`,
       `Email: ${email}`,
       `Order Type: ${projectType}`,
-      selectedItems.length ? `Selected Apps / Templates:\n- ${selectedItems.join('\n- ')}` : null,
-      `Order Details:\n${details}`,
+      selectedLabel ? `Selected: ${selectedLabel}` : null,
+      `Message:\n${details}`,
     ].filter(Boolean);
 
     lastMessageText = lines.join('\n\n');
