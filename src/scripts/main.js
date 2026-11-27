@@ -1,4 +1,4 @@
-import { BRAND, CATEGORIES, CATALOG_ITEMS, PRICING_TIERS } from '../data/catalog.js';
+import { BRAND, CATEGORIES, CATALOG_ITEMS } from '../data/catalog.js';
 
 const STORAGE_CART_KEY = 'bishisystems-quote-cart';
 
@@ -143,7 +143,7 @@ function initDialogEnhancements() {
 }
 
 // ============================================================================
-// 4. Storefront State, Filtering, Quote Cart & Modals
+// 4. Storefront State, Filtering, Order Cart & Modals
 // ============================================================================
 function createStorefront() {
   let activeCategory = 'all';
@@ -151,7 +151,6 @@ function createStorefront() {
 
   const filterBar = document.getElementById('catalog-filters');
   const catalogGrid = document.getElementById('catalog-grid');
-  const pricingGrid = document.getElementById('pricing-grid');
   const cartCountBadge = document.getElementById('cart-count');
   const cartOpenBtn = document.getElementById('cart-open-btn');
   const quoteSummaryBox = document.getElementById('quote-summary-box');
@@ -206,7 +205,7 @@ function createStorefront() {
   function updateModalToggleLabel(id) {
     if (!productDialogToggle) return;
     const inCart = selectedIds.includes(id);
-    productDialogToggle.textContent = inCart ? 'Added to Quote ✓' : 'Add to Quote';
+    productDialogToggle.textContent = inCart ? 'Added ✓' : 'Add to Order';
     productDialogToggle.classList.toggle('btn-added', inCart);
     productDialogToggle.classList.toggle('btn-primary', !inCart);
   }
@@ -307,10 +306,10 @@ function createStorefront() {
     const cat = document.createElement('span');
     cat.className = 'cat-tag';
     cat.textContent = `${item.categoryLabel} · ${item.delivery}`;
-    const price = document.createElement('span');
-    price.className = 'product-price';
-    price.textContent = item.priceLabel;
-    metaRow.append(cat, price);
+    const avail = document.createElement('span');
+    avail.className = 'product-price';
+    avail.textContent = item.availability;
+    metaRow.append(cat, avail);
 
     productDialogBody.append(metaRow);
 
@@ -427,9 +426,9 @@ function createStorefront() {
       title.className = 'product-title';
       title.textContent = item.title;
 
-      const price = document.createElement('div');
-      price.className = 'product-price';
-      price.textContent = item.priceLabel;
+      const avail = document.createElement('div');
+      avail.className = 'product-price';
+      avail.textContent = item.availability;
 
       const summary = document.createElement('p');
       summary.className = 'product-summary';
@@ -443,7 +442,7 @@ function createStorefront() {
         list.append(li);
       }
 
-      top.append(meta, title, price, summary, list);
+      top.append(meta, title, avail, summary, list);
 
       const actions = document.createElement('div');
       actions.className = 'product-actions';
@@ -457,76 +456,12 @@ function createStorefront() {
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
       addBtn.className = `btn btn-sm ${inCart ? 'btn-added' : 'btn-primary'}`;
-      addBtn.textContent = inCart ? 'Added ✓' : 'Add to Quote';
+      addBtn.textContent = inCart ? 'Added ✓' : 'Add to Order';
       addBtn.addEventListener('click', () => toggleCartItem(item.id));
 
       actions.append(detailsBtn, addBtn);
       card.append(top, actions);
       catalogGrid.append(card);
-    }
-  }
-
-  function renderPricing() {
-    if (!pricingGrid) return;
-    pricingGrid.innerHTML = '';
-    for (const tier of PRICING_TIERS) {
-      const card = document.createElement('article');
-      card.className = `pricing-card${tier.popular ? ' is-popular' : ''}`;
-
-      const top = document.createElement('div');
-      if (tier.popular) {
-        const pop = document.createElement('span');
-        pop.className = 'badge badge-brand';
-        pop.textContent = 'Most Popular';
-        top.append(pop);
-      }
-
-      const name = document.createElement('h3');
-      name.style.marginTop = tier.popular ? '12px' : '0';
-      name.style.fontSize = '1.35rem';
-      name.textContent = tier.name;
-
-      const priceRow = document.createElement('div');
-      priceRow.className = 'price-row';
-      const amount = document.createElement('span');
-      amount.className = 'price-amount';
-      amount.textContent = tier.price;
-      const cadence = document.createElement('span');
-      cadence.className = 'price-cadence';
-      cadence.textContent = tier.cadence;
-      priceRow.append(amount, cadence);
-
-      const desc = document.createElement('p');
-      desc.className = 'pricing-desc';
-      desc.textContent = tier.description;
-
-      const list = document.createElement('ul');
-      list.className = 'pricing-features';
-      for (const feat of tier.features) {
-        const li = document.createElement('li');
-        li.textContent = feat;
-        list.append(li);
-      }
-
-      top.append(name, priceRow, desc, list);
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `btn ${tier.popular ? 'btn-primary' : 'btn-secondary'}`;
-      btn.textContent = tier.ctaLabel;
-      btn.addEventListener('click', () => {
-        if (!selectedIds.includes(tier.catalogId)) {
-          selectedIds = [...selectedIds, tier.catalogId];
-          saveCart();
-          syncCartUI();
-          renderCatalog();
-        }
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('full-name')?.focus();
-      });
-
-      card.append(top, btn);
-      pricingGrid.append(card);
     }
   }
 
@@ -538,7 +473,7 @@ function createStorefront() {
       empty.style.color = 'var(--muted)';
       empty.style.margin = '0';
       empty.textContent =
-        'Your quote list is empty. Add any desktop app, Android app, or web service from the catalog to build a custom quote.';
+        'Your order list is empty. Add any built app, web page, or web application from the catalog to build your request.';
       cartDialogList.append(empty);
       if (cartProceedBtn) cartProceedBtn.disabled = true;
       if (cartClearBtn) cartClearBtn.disabled = true;
@@ -562,7 +497,7 @@ function createStorefront() {
       const sub = document.createElement('div');
       sub.style.fontSize = '0.84rem';
       sub.style.color = 'var(--muted)';
-      sub.textContent = `${item.categoryLabel} · ${item.priceLabel}`;
+      sub.textContent = `${item.categoryLabel} · ${item.availability}`;
       info.append(title, sub);
 
       const removeBtn = document.createElement('button');
@@ -610,13 +545,15 @@ function createStorefront() {
     if (quoteScopeSelect && selectedIds.length > 0 && !quoteScopeSelect.value) {
       const firstItem = CATALOG_ITEMS.find((entry) => entry.id === selectedIds[0]);
       if (firstItem) {
-        const map = {
-          desktop: 'Desktop App',
-          android: 'Android App',
-          web: 'Web Page / Web Application',
-          other: 'Other / Cloud & Automation',
-        };
-        quoteScopeSelect.value = map[firstItem.category] || '';
+        if (['storepos', 'scleaning-suite', 'family-doc-assistant', 'pantry-order'].includes(firstItem.id)) {
+          quoteScopeSelect.value = 'Built App (StorePOS / SCleaning / Family Doc / PantryOrder)';
+        } else if (firstItem.id === 'business-website') {
+          quoteScopeSelect.value = 'Web Page / Business Website';
+        } else if (firstItem.id === 'custom-web-app') {
+          quoteScopeSelect.value = 'Web Application';
+        } else {
+          quoteScopeSelect.value = 'Custom Desktop or Android App';
+        }
       }
     }
   }
@@ -659,7 +596,6 @@ function createStorefront() {
 
   renderFilters();
   renderCatalog();
-  renderPricing();
   syncCartUI();
 
   return {
@@ -667,7 +603,7 @@ function createStorefront() {
       selectedIds
         .map((id) => CATALOG_ITEMS.find((entry) => entry.id === id))
         .filter(Boolean)
-        .map((item) => `${item.title} (${item.priceLabel})`),
+        .map((item) => `${item.title} (${item.categoryLabel})`),
   };
 }
 
@@ -753,7 +689,6 @@ function initContactForm(storefront) {
     }
   };
 
-  // Fallback for browsers without :user-invalid
   if (!supportsUserInvalid) {
     const dirtyState = new WeakMap();
     const updateFallback = (input) => {
@@ -853,18 +788,16 @@ function initContactForm(storefront) {
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const projectType = String(data.get('projectType') || '').trim();
-    const budget = String(data.get('budget') || 'Not specified').trim();
     const details = String(data.get('details') || '').trim();
     const selectedItems = storefront.getSelectedTitles();
 
     const lines = [
-      `New BishiSystems.com Inquiry`,
+      `New BishiSystems.com Order`,
       `Name: ${name}`,
       `Email: ${email}`,
-      `Project Type: ${projectType}`,
-      `Estimated Budget: ${budget}`,
-      selectedItems.length ? `Selected Catalog Items:\n- ${selectedItems.join('\n- ')}` : null,
-      `Project Details:\n${details}`,
+      `Order Type: ${projectType}`,
+      selectedItems.length ? `Selected Items:\n- ${selectedItems.join('\n- ')}` : null,
+      `Order Details:\n${details}`,
     ].filter(Boolean);
 
     lastMessageText = lines.join('\n\n');
@@ -873,7 +806,7 @@ function initContactForm(storefront) {
       waBtn.href = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(lastMessageText)}`;
     }
     if (mailBtn) {
-      const subject = `BishiSystems Quote Request — ${projectType} (${name})`;
+      const subject = `BishiSystems Order — ${projectType} (${name})`;
       mailBtn.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastMessageText)}`;
     }
     if (confirmBox) {
