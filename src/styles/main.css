@@ -684,7 +684,10 @@ h4 {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, rgba(91, 79, 233, 0.2), #090e1c 75%);
+  background: light-dark(
+    radial-gradient(circle at 50% 35%, rgba(91, 79, 233, 0.12), #e7ecf5 78%),
+    radial-gradient(circle at 50% 35%, rgba(91, 79, 233, 0.2), #090e1c 75%)
+  );
   cursor: pointer;
   aspect-ratio: 16 / 9;
 }
@@ -778,7 +781,7 @@ h4 {
   color: var(--muted);
   font-size: 0.86rem;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1099,12 +1102,66 @@ dialog.modal::backdrop {
   gap: 10px;
 }
 
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.theme-pill-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  gap: 4px;
+}
+
+.theme-pill-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 5px 12px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.theme-pill-btn:hover {
+  color: var(--ink);
+}
+
+.theme-pill-btn[aria-pressed="true"] {
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-theme-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
 .gallery-stage {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
   background: radial-gradient(circle at 50% 35%, rgba(91, 79, 233, 0.18), #070b14 78%);
+}
+
+.gallery-stage.is-light-stage {
+  background: radial-gradient(circle at 50% 35%, rgba(91, 79, 233, 0.08), #edf1f7 78%);
 }
 
 .gallery-stage img {

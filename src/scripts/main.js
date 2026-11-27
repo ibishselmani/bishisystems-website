@@ -8,12 +8,20 @@ import {
 // ============================================================================
 // 1. Dark / Light Theme Toggle (dark-mode-toggle)
 // ============================================================================
+function getRenderedSiteTheme() {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const content = meta?.getAttribute('content') || 'light dark';
+  if (content === 'dark' || content === 'light') return content;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 function initThemeToggle() {
   const meta = document.querySelector('meta[name="color-scheme"]');
   const toggleBtn = document.getElementById('theme-toggle');
   if (!meta || !toggleBtn) return;
 
   const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const notifyThemeChange = () => window.dispatchEvent(new CustomEvent('site-theme-change'));
 
   toggleBtn.addEventListener('click', () => {
     const systemScheme = darkQuery.matches ? 'dark' : 'light';
@@ -35,13 +43,17 @@ function initThemeToggle() {
       } catch {}
       meta.content = target;
     }
+    notifyThemeChange();
   });
 
   window.addEventListener('storage', (event) => {
     if (event.key === 'color-scheme') {
       meta.content = event.newValue ?? 'light dark';
+      notifyThemeChange();
     }
   });
+
+  darkQuery.addEventListener('change', notifyThemeChange);
 }
 
 // ============================================================================
@@ -206,6 +218,31 @@ function createStorefront() {
   let activeModalItemId = null;
   let galleryStepFn = null;
 
+  const resolveItemCover = (item, theme) =>
+    theme === 'dark'
+      ? item.darkImage || item.lightImage || item.image
+      : item.lightImage || item.darkImage || item.image;
+
+  const resolveScreenSrc = (screen, theme) =>
+    theme === 'dark'
+      ? screen.darkSrc || screen.lightSrc || screen.src
+      : screen.lightSrc || screen.darkSrc || screen.src;
+
+  function syncCardThumbThemes() {
+    if (!catalogGrid) return;
+    const theme = getRenderedSiteTheme();
+    catalogGrid.querySelectorAll('img.product-thumb[data-item-id]').forEach((img) => {
+      const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === img.dataset.itemId);
+      if (!item) return;
+      const nextSrc = resolveItemCover(item, theme);
+      if (nextSrc && img.getAttribute('src') !== nextSrc) {
+        img.src = nextSrc;
+      }
+    });
+  }
+
+  window.addEventListener('site-theme-change', syncCardThumbThemes);
+
   function setActiveTab(tab) {
     activeTab = tab === 'templates' ? 'templates' : 'apps';
     tabAppsBtn?.setAttribute('aria-selected', String(activeTab === 'apps'));
@@ -286,20 +323,55 @@ function createStorefront() {
     const screens =
       Array.isArray(item.screenshots) && item.screenshots.length > 0
         ? item.screenshots
-        : item.image
-          ? [{ src: item.image, caption: item.title, portrait: Boolean(item.cardPortrait) }]
+        : resolveItemCover(item, getRenderedSiteTheme())
+          ? [{ src: resolveItemCover(item, getRenderedSiteTheme()), caption: item.title, portrait: Boolean(item.cardPortrait) }]
           : [];
 
     if (screens.length > 0) {
       let currentIdx = 0;
+      let previewTheme = getRenderedSiteTheme();
+      const hasDualTheme = screens.some((s) => s.lightSrc && s.darkSrc);
+
       const gallery = document.createElement('div');
       gallery.className = 'gallery';
+
+      let themeHint = null;
+      let lightBtn = null;
+      let darkBtn = null;
+
+      if (hasDualTheme) {
+        const toolbar = document.createElement('div');
+        toolbar.className = 'gallery-toolbar';
+
+        const pillSwitch = document.createElement('div');
+        pillSwitch.className = 'theme-pill-switch';
+        pillSwitch.setAttribute('role', 'group');
+        pillSwitch.setAttribute('aria-label', 'Screenshot theme');
+
+        lightBtn = document.createElement('button');
+        lightBtn.type = 'button';
+        lightBtn.className = 'theme-pill-btn';
+        lightBtn.textContent = '☀ Light';
+
+        darkBtn = document.createElement('button');
+        darkBtn.type = 'button';
+        darkBtn.className = 'theme-pill-btn';
+        darkBtn.textContent = '🌙 Dark';
+
+        pillSwitch.append(lightBtn, darkBtn);
+
+        themeHint = document.createElement('span');
+        themeHint.className = 'gallery-theme-hint';
+
+        toolbar.append(pillSwitch, themeHint);
+        gallery.append(toolbar);
+      }
 
       const stage = document.createElement('div');
       stage.className = 'gallery-stage';
 
       const mainImg = document.createElement('img');
-      mainImg.src = screens[0].src;
+      mainImg.src = resolveScreenSrc(screens[0], previewTheme);
       mainImg.alt = screens[0].caption || item.title;
       stage.append(mainImg);
 
@@ -311,19 +383,50 @@ function createStorefront() {
       captionRow.append(captionText, counterText);
 
       const thumbBtns = [];
+      const thumbImgs = [];
 
       const updateSlide = (idx) => {
         currentIdx = (idx + screens.length) % screens.length;
         const current = screens[currentIdx];
-        mainImg.src = current.src;
+        const renderedSrc = resolveScreenSrc(current, previewTheme);
+        const isShowingLight = previewTheme === 'light' || !current.darkSrc;
+        mainImg.src = renderedSrc;
         mainImg.alt = current.caption || item.title;
         stage.classList.toggle('is-portrait', Boolean(current.portrait));
+        stage.classList.toggle('is-light-stage', isShowingLight);
         captionText.textContent = current.caption || item.title;
         counterText.textContent = screens.length > 1 ? `${currentIdx + 1} / ${screens.length}` : '';
         thumbBtns.forEach((btn, i) => {
           btn.setAttribute('aria-current', i === currentIdx ? 'true' : 'false');
         });
+        thumbImgs.forEach((img, i) => {
+          const nextThumb = resolveScreenSrc(screens[i], previewTheme);
+          if (nextThumb && img.getAttribute('src') !== nextThumb) {
+            img.src = nextThumb;
+          }
+        });
+        if (hasDualTheme) {
+          lightBtn.setAttribute('aria-pressed', String(previewTheme === 'light'));
+          darkBtn.setAttribute('aria-pressed', String(previewTheme === 'dark'));
+          themeHint.textContent =
+            previewTheme === 'dark' && !current.darkSrc
+              ? 'Real Phone Capture (Light)'
+              : previewTheme === 'dark'
+                ? 'Dark Mode'
+                : 'Light Mode';
+        }
       };
+
+      if (hasDualTheme) {
+        lightBtn.addEventListener('click', () => {
+          previewTheme = 'light';
+          updateSlide(currentIdx);
+        });
+        darkBtn.addEventListener('click', () => {
+          previewTheme = 'dark';
+          updateSlide(currentIdx);
+        });
+      }
 
       if (screens.length > 1) {
         galleryStepFn = (delta) => updateSlide(currentIdx + delta);
@@ -356,11 +459,12 @@ function createStorefront() {
           tBtn.className = `gallery-thumb${screen.portrait ? ' is-portrait' : ''}`;
           tBtn.setAttribute('aria-label', `View screenshot ${idx + 1}`);
           const tImg = document.createElement('img');
-          tImg.src = screen.src;
+          tImg.src = resolveScreenSrc(screen, previewTheme);
           tImg.alt = '';
           tBtn.append(tImg);
           tBtn.addEventListener('click', () => updateSlide(idx));
           thumbBtns.push(tBtn);
+          thumbImgs.push(tImg);
           thumbs.append(tBtn);
         });
         gallery.append(thumbs);
@@ -390,7 +494,7 @@ function createStorefront() {
     }
 
     const summary = document.createElement('p');
-    summary.textContent = item.summary;
+    summary.textContent = item.detailsText || item.summary;
     summary.style.margin = '0';
     summary.style.color = 'var(--ink-2)';
 
@@ -441,21 +545,29 @@ function createStorefront() {
 
       const top = document.createElement('div');
 
-      if (item.image) {
+      const coverSrc = resolveItemCover(item, getRenderedSiteTheme());
+      if (coverSrc) {
         const thumbBtn = document.createElement('button');
         thumbBtn.type = 'button';
         thumbBtn.className = `product-thumb-btn${item.cardPortrait ? ' is-portrait' : ''}`;
         thumbBtn.setAttribute('aria-label', `Preview ${item.title}`);
         const thumb = document.createElement('img');
-        thumb.src = item.image;
+        thumb.src = coverSrc;
         thumb.alt = `${item.title} preview`;
         thumb.className = 'product-thumb';
+        thumb.dataset.itemId = item.id;
         thumb.loading = 'lazy';
         thumbBtn.append(thumb);
         const count = Array.isArray(item.screenshots) ? item.screenshots.length : 1;
+        const hasDual = Array.isArray(item.screenshots) && item.screenshots.some((s) => s.lightSrc && s.darkSrc);
         const badgeCount = document.createElement('span');
         badgeCount.className = 'screen-count-badge';
-        badgeCount.textContent = count > 1 ? `${count} Screens` : 'Preview';
+        badgeCount.textContent =
+          count > 1
+            ? hasDual
+              ? `${count} Screens · Light/Dark`
+              : `${count} Screens`
+            : 'Preview';
         thumbBtn.append(badgeCount);
         thumbBtn.addEventListener('click', () => openProductModal(item.id));
         top.append(thumbBtn);
@@ -463,7 +575,7 @@ function createStorefront() {
 
       const meta = document.createElement('div');
       meta.className = 'product-meta';
-      if (item.image) meta.style.marginTop = '10px';
+      if (coverSrc) meta.style.marginTop = '10px';
       const cat = document.createElement('span');
       cat.className = 'cat-tag';
       cat.textContent = item.categoryLabel;
