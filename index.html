@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>BishiSystems — Desktop Apps, Android Apps &amp; Modern Web Services</title>
+  <meta name="description" content="BishiSystems.com builds and sells production-ready Desktop Apps (StorePOS), Android Apps, Web Pages, Web Applications, and Firebase Cloud Services.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BishiSystems — Software Built for Desktop, Android &amp; the Modern Web">
+  <meta property="og:description" content="Buy ready-to-deploy software like StorePOS or commission custom Desktop, Android, and Web Applications hosted on Firebase.">
+  <meta property="og:url" content="https://bishisystems.com/">
+  <meta property="og:image" content="https://bishisystems.com/assets/hero-showcase.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <!-- Sticky Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="BishiSystems Home">
+        <img src="/favicon.svg" alt="" class="brand-mark" width="38" height="38">
+        <span>
+          BishiSystems
+          <span class="brand-tag">bishisystems.com</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme">
+          <span class="theme-option-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-option-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+
+        <button type="button" id="cart-open-btn" class="icon-btn cart-btn" aria-label="Open quote list">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">Start a Project</a>
+
+        <button
+          type="button"
+          id="drawer-open"
+          class="icon-btn menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog class="Drawer" id="mobile-drawer" aria-label="Navigation menu">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobile navigation">
+        <div class="Drawer-head">
+          <span class="brand-link">
+            <img src="/favicon.svg" alt="" class="brand-mark" width="32" height="32">
+            <span>BishiSystems</span>
+          </span>
+          <button type="button" id="drawer-close" class="icon-btn" aria-label="Close menu" autofocus>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <ul class="Drawer-links">
+          <li><a href="#services">Services <span>→</span></a></li>
+          <li><a href="#products">Products &amp; Catalog <span>→</span></a></li>
+          <li><a href="#process">How We Work <span>→</span></a></li>
+          <li><a href="#pricing">Pricing Packages <span>→</span></a></li>
+          <li><a href="#faq">FAQ <span>→</span></a></li>
+          <li><a href="#contact">Contact &amp; Quote <span>→</span></a></li>
+        </ul>
+
+        <div class="Drawer-footer">
+          <a href="#contact" class="btn btn-primary">Start a Project</a>
+          <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp Direct</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            1 Desktop App &amp; 3 Android Apps Ready · Custom Builds Open
+          </span>
+          <h1 class="hero-title">
+            Software Built for <span class="gradient-text">Desktop, Android &amp; the Modern Web.</span>
+          </h1>
+          <p class="hero-copy">
+            BishiSystems designs, engineers, and delivers high-speed desktop applications, native Android apps, business websites, and full-stack web applications — backed by real shipped products and Firebase cloud infrastructure.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">Explore Catalog</a>
+            <a href="#contact" class="btn btn-secondary">Build a Custom Quote</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-value">4 Built Apps</div>
+              <div class="metric-label">1 Desktop · 3 Android</div>
+            </div>
+            <div>
+              <div class="metric-value">3 Platforms</div>
+              <div class="metric-label">Desktop · Android · Web</div>
+            </div>
+            <div>
+              <div class="metric-value">Firebase</div>
+              <div class="metric-label">Cloud &amp; SSL Ready</div>
+            </div>
+            <div>
+              <div class="metric-value">EN · DE · SQ</div>
+              <div class="metric-label">Direct Founder Support</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="/assets/hero-showcase.jpg"
+              alt="BishiSystems software showcase showing a desktop analytics monitor, Android mobile app, and floating web dashboard"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+            >
+          </div>
+          <div class="hero-floating-bar">
+            <span class="spec-pill"><strong>StorePOS</strong> Offline Retail Engine</span>
+            <span class="spec-pill"><strong>Android</strong> Kotlin &amp; Compose</span>
+            <span class="spec-pill"><strong>Web</strong> Firebase Hosting</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Services Bento Grid -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Core Capabilities</span>
+          <h2 class="section-title">Everything your business needs to launch and scale software.</h2>
+          <p class="section-lead">
+            Choose a ready-to-deploy license from our product suite or commission a custom application tailored to your exact workflow.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <button type="button" class="bento-card reveal" data-filter-jump="desktop">
+            <div class="bento-media">
+              <img src="/assets/desktop-apps.jpg" alt="Desktop software interface running on an aluminum studio display" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="bento-body">
+              <div class="bento-top">
+                <span class="bento-kicker">01 · Desktop Software</span>
+              </div>
+              <h3 class="bento-title">Desktop Apps (Windows, macOS, Linux)</h3>
+              <p class="bento-desc">
+                Offline-first POS systems, inventory software, and custom desktop utilities with thermal printers, barcode hardware, and signed auto-updates.
+              </p>
+              <span class="bento-link">Browse Desktop Apps →</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card reveal" data-filter-jump="android">
+            <div class="bento-media">
+              <img src="/assets/android-apps.jpg" alt="Modern Android smartphone displaying a clean mobile business app" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="bento-body">
+              <div class="bento-top">
+                <span class="bento-kicker">02 · Mobile Engineering</span>
+              </div>
+              <h3 class="bento-title">Android Applications</h3>
+              <p class="bento-desc">
+                Fast, dependable Android apps for field teams, retail operations, customer booking, and personal productivity — synced seamlessly with the cloud.
+              </p>
+              <span class="bento-link">Browse Android Apps →</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card reveal" data-filter-jump="web">
+            <div class="bento-media">
+              <img src="/assets/web-services.jpg" alt="Layered browser windows showing modern web pages and SaaS web applications" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="bento-body">
+              <div class="bento-top">
+                <span class="bento-kicker">03 · Web &amp; SaaS</span>
+              </div>
+              <h3 class="bento-title">Web Pages &amp; Web Applications</h3>
+              <p class="bento-desc">
+                High-converting company websites, online storefronts, booking portals, and real-time SaaS dashboards engineered for speed and SEO.
+              </p>
+              <span class="bento-link">Browse Web Services →</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card reveal" data-filter-jump="other">
+            <div class="bento-media">
+              <div class="bento-vector" aria-hidden="true">
+                <svg width="260" height="140" viewBox="0 0 260 140" fill="none">
+                  <rect x="12" y="18" width="96" height="46" rx="12" fill="rgba(91,79,233,0.22)" stroke="#7c72ff" stroke-width="1.5"/>
+                  <rect x="152" y="18" width="96" height="46" rx="12" fill="rgba(6,182,212,0.18)" stroke="#38bdf8" stroke-width="1.5"/>
+                  <rect x="78" y="80" width="104" height="46" rx="12" fill="rgba(16,185,129,0.18)" stroke="#34d399" stroke-width="1.5"/>
+                  <path d="M108 41h44M60 64v24h18M200 64v24h-18" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <circle cx="36" cy="41" r="7" fill="#7c72ff"/>
+                  <circle cx="176" cy="41" r="7" fill="#38bdf8"/>
+                  <circle cx="102" cy="103" r="7" fill="#34d399"/>
+                  <rect x="52" y="36" width="40" height="10" rx="5" fill="rgba(255,255,255,0.4)"/>
+                  <rect x="192" y="36" width="40" height="10" rx="5" fill="rgba(255,255,255,0.4)"/>
+                  <rect x="118" y="98" width="48" height="10" rx="5" fill="rgba(255,255,255,0.4)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="bento-body">
+              <div class="bento-top">
+                <span class="bento-kicker">04 · Cloud &amp; Growth</span>
+              </div>
+              <h3 class="bento-title">Other Services: Firebase, Automation &amp; Care</h3>
+              <p class="bento-desc">
+                Firebase Hosting &amp; database architecture, custom domain/DNS, GitHub CI/CD workflows, AI/API automation, and ongoing monthly maintenance.
+              </p>
+              <span class="bento-link">Browse Other Services →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products & Services Storefront -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Products &amp; Services Catalog</span>
+          <h2 class="section-title">Buy a ready license or add services to your project quote.</h2>
+          <p class="section-lead">
+            Filter by platform, inspect technical specifications, and build a custom quote in seconds.
+          </p>
+        </div>
+
+        <div id="catalog-filters" class="filter-bar" role="group" aria-label="Filter solutions by category"></div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">How We Build</span>
+          <h2 class="section-title">A clear, transparent workflow from idea to launch.</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <span class="step-num">01</span>
+            <h3>Discovery &amp; Architecture</h3>
+            <p>We map your goals, users, offline or cloud requirements, and define an exact scope, timeline, and fixed price.</p>
+          </article>
+          <article class="process-card reveal">
+            <span class="step-num">02</span>
+            <h3>Modern UI &amp; Prototype</h3>
+            <p>You review clean interactive screens designed for desktop, mobile, and web before heavy engineering begins.</p>
+          </article>
+          <article class="process-card reveal">
+            <span class="step-num">03</span>
+            <h3>Engineering &amp; QA</h3>
+            <p>Clean, tested code with fast local storage or Firebase sync, accessibility compliance, and real-device testing.</p>
+          </article>
+          <article class="process-card reveal">
+            <span class="step-num">04</span>
+            <h3>Deploy &amp; Long-Term Care</h3>
+            <p>Full handoff to your Firebase Hosting, GitHub repo, Google Play Console, or signed desktop installers with ongoing support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Transparent Pricing</span>
+          <h2 class="section-title">Clear starting packages with zero hidden fees.</h2>
+          <p class="section-lead">
+            Every custom project includes source code ownership, clean deployment, and direct communication.
+          </p>
+        </div>
+
+        <div id="pricing-grid" class="pricing-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Band -->
+    <section class="stack-band" aria-label="Core technologies">
+      <div class="container stack-wrap">
+        <span class="stack-chip">Firebase Hosting &amp; Firestore</span>
+        <span class="stack-chip">Android / Kotlin / Compose</span>
+        <span class="stack-chip">Python / PySide6 Desktop</span>
+        <span class="stack-chip">TypeScript &amp; Vite</span>
+        <span class="stack-chip">SQLite Offline-First</span>
+        <span class="stack-chip">GitHub Actions CI/CD</span>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Common Questions</span>
+          <h2 class="section-title">Everything you should know before starting.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I own the source code and GitHub repository?</summary>
+            <p>Yes. For all custom websites, web applications, desktop apps, and Android apps, the full code is delivered to your GitHub repository along with deployment scripts for Firebase Hosting or your target platform.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I buy StorePOS or another ready product without a custom project?</summary>
+            <p>Yes. StorePOS includes a 30-day free trial and can be licensed immediately for your shop. You can also request custom branding or extra features on top of any existing product.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you handle Firebase Hosting, domains, and SSL certificates?</summary>
+            <p>Yes. Every web project is built to deploy cleanly on Firebase Hosting with custom domain DNS configuration, automatic SSL, and optimized asset caching.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What languages do you support for communication and apps?</summary>
+            <p>We work directly in English, German, and Albanian, and can build multi-language interfaces for any target market.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Quote Builder -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Get Started</span>
+          <h2 class="section-title">Request a quote or launch your next product.</h2>
+          <p class="section-lead">
+            Tell us what you are building — send your project brief directly via WhatsApp or Email in one click.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div>
+                  <div class="contact-label">WhatsApp Direct · Ibish Selmani</div>
+                  <div class="contact-value">+49 176 6291 6572</div>
+                </div>
+                <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Chat</a>
+              </div>
+
+              <div class="contact-card">
+                <div>
+                  <div class="contact-label">Email</div>
+                  <div class="contact-value">ibish.s@live.com</div>
+                </div>
+                <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm">Copy</button>
+              </div>
+
+              <div class="contact-card">
+                <div>
+                  <div class="contact-label">GitHub Portfolio</div>
+                  <div class="contact-value">github.com/ibishselmani</div>
+                </div>
+                <a href="https://github.com/ibishselmani" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open</a>
+              </div>
+
+              <div class="contact-card">
+                <div>
+                  <div class="contact-label">Availability &amp; Delivery</div>
+                  <div class="contact-value">Europe (CET) · Worldwide Remote</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="quote-summary-box" class="quote-summary-box" hidden>
+              <div class="quote-summary-head">
+                <strong>Selected Items in Your Quote</strong>
+                <span class="cat-tag">Included automatically</span>
+              </div>
+              <div id="quote-chips" class="quote-chips"></div>
+            </div>
+          </div>
+
+          <div class="quote-form-card">
+            <form id="quote-form" class="form-grid" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="full-name">Your Name</label>
+                  <span id="name-hint" class="field-hint">Enter your full name or company</span>
+                  <input
+                    type="text"
+                    id="full-name"
+                    name="name"
+                    required
+                    minlength="2"
+                    autocomplete="name"
+                    aria-describedby="name-hint"
+                    data-error="name-error"
+                    placeholder="e.g. Arben Krasniqi"
+                  >
+                  <div id="name-error" class="error-msg">
+                    <span role="img" aria-label="Error">❌</span> Please enter at least 2 characters for your name.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email Address</label>
+                  <span id="email-hint" class="field-hint">Format: you@example.com</span>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    aria-describedby="email-hint"
+                    data-error="email-error"
+                    placeholder="you@company.com"
+                  >
+                  <div id="email-error" class="error-msg">
+                    <span role="img" aria-label="Error">❌</span> Enter an email address in the format you@example.com.
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="project-type">Primary Service</label>
+                  <span id="type-hint" class="field-hint">Choose the main platform you need</span>
+                  <select
+                    id="project-type"
+                    name="projectType"
+                    required
+                    aria-describedby="type-hint"
+                    data-error="type-error"
+                  >
+                    <option value="">Select a category...</option>
+                    <option value="Desktop App">Desktop App (StorePOS / Custom)</option>
+                    <option value="Android App">Android App</option>
+                    <option value="Web Page / Web Application">Web Page / Web Application</option>
+                    <option value="Other / Cloud & Automation">Other / Cloud &amp; Automation</option>
+                  </select>
+                  <div id="type-error" class="error-msg">
+                    <span role="img" aria-label="Error">❌</span> Please select a primary service category.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="budget">Estimated Budget</label>
+                  <span id="budget-hint" class="field-hint">Optional — helps tailor the architecture</span>
+                  <select id="budget" name="budget" aria-describedby="budget-hint">
+                    <option value="Under €500">Under €500 (License / Landing Page)</option>
+                    <option value="€500 – €1,500">€500 – €1,500</option>
+                    <option value="€1,500 – €4,000">€1,500 – €4,000</option>
+                    <option value="€4,000+">€4,000+ (Custom Ecosystem)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="details">Project Details</label>
+                <span id="details-hint" class="field-hint">Briefly describe what you want to build or buy (min. 10 characters)</span>
+                <textarea
+                  id="details"
+                  name="details"
+                  required
+                  minlength="10"
+                  aria-describedby="details-hint"
+                  data-error="details-error"
+                  placeholder="Tell us about your business, key features, timeline, or which product license you need..."
+                ></textarea>
+                <div id="details-error" class="error-msg">
+                  <span role="img" aria-label="Error">❌</span> Please write at least 10 characters describing your request.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Prepare &amp; Send Inquiry</button>
+            </form>
+
+            <div id="form-confirmation" class="form-confirmation" hidden>
+              <div>
+                <strong>Your inquiry brief is ready!</strong>
+                <p style="margin:6px 0 0; font-size:0.92rem; color:var(--ink-2);">
+                  Choose how you want to send your pre-filled quote request directly to BishiSystems:
+                </p>
+              </div>
+              <div class="confirm-actions">
+                <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Send via WhatsApp</a>
+                <a id="confirm-email-btn" href="#" class="btn btn-secondary btn-sm">Open Email App</a>
+                <button type="button" id="confirm-copy-btn" class="btn btn-ghost btn-sm">Copy Summary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-link">
+            <img src="/favicon.svg" alt="" class="brand-mark" width="32" height="32">
+            <span>BishiSystems</span>
+          </a>
+          <p style="margin:12px 0 0; color:var(--muted); font-size:0.92rem; max-width:34ch;">
+            Independent software studio building reliable Desktop Apps, Android Apps, Web Pages, Web Applications, and Cloud Systems.
+          </p>
+        </div>
+
+        <div>
+          <h4>Solutions</h4>
+          <ul class="footer-links">
+            <li><a href="#products">Desktop Software</a></li>
+            <li><a href="#products">Android Applications</a></li>
+            <li><a href="#products">Web Pages &amp; SaaS</a></li>
+            <li><a href="#products">Firebase &amp; Automation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#process">How We Work</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Request a Quote</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/4917662916572" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:ibish.s@live.com">ibish.s@live.com</a></li>
+            <li><a href="https://github.com/ibishselmani" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://ibishselmani.github.io/storepos-website/" target="_blank" rel="noopener">StorePOS</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 BishiSystems · bishisystems.com · Built for Firebase Hosting</span>
+        <span>Crafted by Ibish Selmani</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal Dialog -->
+  <dialog id="product-dialog" class="modal" closedby="any" aria-labelledby="product-dialog-title">
+    <div class="modal-header">
+      <h1 id="product-dialog-title" class="modal-title">Product Details</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Close details">✕</button>
+      </form>
+    </div>
+    <div id="product-dialog-body" class="modal-body"></div>
+    <div class="modal-footer">
+      <a id="product-dialog-live" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" hidden>Live Preview</a>
+      <button type="button" id="product-dialog-toggle" class="btn btn-primary btn-sm">Add to Quote</button>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-sm">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Quote Cart Modal Dialog -->
+  <dialog id="cart-dialog" class="modal" closedby="any" aria-labelledby="cart-dialog-title">
+    <div class="modal-header">
+      <h1 id="cart-dialog-title" class="modal-title">Your Project Quote List</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Close quote list">✕</button>
+      </form>
+    </div>
+    <div class="modal-body">
+      <div id="cart-dialog-list" class="cart-items-list"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="cart-clear-btn" class="btn btn-ghost btn-sm">Clear List</button>
+      <button type="button" id="cart-proceed-btn" class="btn btn-primary btn-sm">Proceed to Quote Form</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/scripts/main.js"></script>
+</body>
+</html>

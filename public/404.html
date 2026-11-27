@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>Page Not Found — BishiSystems</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <style>
+    :root {
+      color-scheme: light dark;
+      &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+      &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+      --bg: light-dark(#f6f8fc, #070b14);
+      --surface: light-dark(#ffffff, #0e1424);
+      --border: light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.1));
+      --ink: light-dark(#0f172a, #f8fafc);
+      --muted: light-dark(#475569, #94a3b8);
+      --brand: #5b4fe9;
+      --accent: #06b6d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(680px 380px at 50% 10%, rgba(91, 79, 233, 0.18), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      max-width: 480px;
+      width: 100%;
+      padding: 40px 32px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.35);
+    }
+    .code {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      background: rgba(91, 79, 233, 0.14);
+      color: #8b83ff;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      line-height: 1.15;
+    }
+    p {
+      margin: 0 0 28px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), #473bd6);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    a.btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(91, 79, 233, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="code">ERROR 404</span>
+    <h1>This page isn&rsquo;t on the server.</h1>
+    <p>The link may have moved or been removed. Head back to BishiSystems to explore our desktop apps, Android apps, and web services.</p>
+    <a class="btn" href="/">Back to BishiSystems.com</a>
+  </main>
+</body>
+</html>
