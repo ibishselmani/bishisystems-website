@@ -1,0 +1,43 @@
+# Builds the site on every push to main and deploys it to Firebase Hosting (bishisystems.com).
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT_BISHISYSTEMS_COM
+# (created automatically by `npx firebase-tools init hosting:github`).
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE_SECRET: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BISHISYSTEMS_COM != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Deploy to Firebase Hosting (live)
+        if: env.HAS_FIREBASE_SECRET == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BISHISYSTEMS_COM }}
+          channelId: live
+          projectId: bishisystems-com
+
+      - name: Deploy skipped
+        if: env.HAS_FIREBASE_SECRET != 'true'
+        run: echo "::warning::FIREBASE_SERVICE_ACCOUNT_BISHISYSTEMS_COM secret is missing - built the site but did not deploy."

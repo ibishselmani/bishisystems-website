@@ -56,34 +56,18 @@ npm run preview
    npm run build && firebase deploy --only hosting
    ```
 
-## Automatic GitHub Actions Deployment (Optional)
+## Automatic Deployment from GitHub
 
-To deploy automatically whenever you push to `main`:
-1. Run `firebase init hosting:github` (which creates the GitHub Actions workflow and `FIREBASE_SERVICE_ACCOUNT` secret automatically), **or**
-2. Add a `FIREBASE_SERVICE_ACCOUNT` repository secret in GitHub (**Settings -> Secrets and variables -> Actions**) and create `.github/workflows/firebase-hosting.yml`:
+Every push to `main` builds the site and deploys it to Firebase Hosting via
+`.github/workflows/firebase-hosting.yml`.
 
-```yaml
-name: Deploy to Firebase Hosting
+One-time setup (creates the `FIREBASE_SERVICE_ACCOUNT_BISHISYSTEMS_COM` repository secret):
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-jobs:
-  build_and_deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci && npm run build
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          channelId: live
-          projectId: bishisystems-com
+```bash
+npx firebase-tools login
+npx firebase-tools init hosting:github
 ```
+
+When asked, choose the repository `ibishselmani/bishisystems-website`, and answer **No** to
+overwriting the existing workflow files. Until the secret exists, the workflow only builds
+and skips the deploy with a warning.
