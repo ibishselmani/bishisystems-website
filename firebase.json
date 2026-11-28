@@ -56,13 +56,13 @@
         ]
       },
       {
-        "regex": "^/(?!assets/|img/).*",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "no-cache"
           }
-        ]
+        ],
+        "source": "{/,/de,/de/**,/sq,/sq/**,/impressum,/datenschutz,**/*.html}"
       }
     ],
     "redirects": [

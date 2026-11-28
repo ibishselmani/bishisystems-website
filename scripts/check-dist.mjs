@@ -1,7 +1,8 @@
 // Sanity checks for the built site in dist/ — run after `npm run build` (also runs in CI before deploy).
 //  1. Every local link, script, stylesheet and image in the HTML pages points to an existing file.
 //  2. Every image path in the catalog data exists, including its 640px thumbnail.
-//  3. Every inline <script> is allowed by the Content-Security-Policy hash list in firebase.json
+//  3. firebase.json header patterns are accepted by Firebase (no regex lookarounds).
+//  4. Every inline <script> is allowed by the Content-Security-Policy hash list in firebase.json
 //     (otherwise browsers would silently block it on the live site).
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -54,7 +55,14 @@ for (const item of ALL_CATALOG_ITEMS) {
   }
 }
 
-// 3. Inline scripts vs. CSP
+// 3. firebase.json patterns: Firebase uses RE2, which has no lookaheads/lookbehinds.
+for (const rule of JSON.parse(readFileSync('firebase.json', 'utf-8')).hosting.headers) {
+  if (rule.regex && /\(\?[=!<]/.test(rule.regex)) {
+    errors.push(`firebase.json: regex "${rule.regex}" uses a lookaround, which Firebase rejects`);
+  }
+}
+
+// 4. Inline scripts vs. CSP
 const csp = JSON.parse(readFileSync('firebase.json', 'utf-8'))
   .hosting.headers.flatMap((rule) => rule.headers)
   .find((h) => h.key === 'Content-Security-Policy')?.value;
