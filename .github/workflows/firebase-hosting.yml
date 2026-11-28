@@ -29,6 +29,9 @@ jobs:
 
       - run: npm run build
 
+      - name: Check built site
+        run: npm run check
+
       - name: Deploy to Firebase Hosting (live)
         if: env.HAS_FIREBASE_SECRET == 'true'
         uses: FirebaseExtended/action-hosting-deploy@v0

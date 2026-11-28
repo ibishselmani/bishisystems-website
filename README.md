@@ -2,12 +2,24 @@
 
 Official storefront and service portal for **BishiSystems** (`bishisystems.com`) — Desktop Apps, Android Apps, Web Pages, Web Applications, and Cloud/Automation Services.
 
-## Before Going Live
+## Official Launch Checklist
 
-- **Impressum & Datenschutz:** fill in the highlighted placeholders (address, VAT status) in `impressum.html` and `datenschutz.html`.
-- **Contact form delivery (optional):** set `BRAND.form` in `src/data/catalog.js` (Web3Forms or Formspree). Empty = WhatsApp / email-app flow only.
-- **Analytics (optional):** set `BRAND.analytics.plausibleDomain` in `src/data/catalog.js`. Empty = no tracking.
-- **Prices (optional):** add `priceFrom: '€499'` to any catalog item to show a "From" price.
+The site currently runs in **preview mode** (`src/data/site.js` → `previewMode: true`):
+test-site banner, hidden from search engines, no Impressum/Datenschutz pages.
+
+To launch officially:
+
+1. Fill in the highlighted placeholders (address, VAT status) in `impressum.html` and `datenschutz.html`.
+2. Set `previewMode: false` in `src/data/site.js`. This removes the banner and `noindex`,
+   builds and links the legal pages, and adds the sitemap to `robots.txt`.
+3. Review the wording in `src/data/i18n.js` and `src/data/catalog.js` (it currently says
+   "test site", "In Testing", "Concept").
+4. Optional, in `src/data/catalog.js`:
+   - `BRAND.form` — send the contact form via Web3Forms or Formspree.
+   - `BRAND.analytics` — cookieless Plausible statistics.
+   - `priceFrom: '€499'` on any item — shows a "From" price.
+   - `TESTIMONIALS` — real customer quotes (the section appears automatically).
+   Whatever you enable, add it to the privacy policy (`datenschutz.html`).
 
 ## Pages & Languages
 
@@ -15,15 +27,24 @@ The build pre-renders `/` (English), `/de/` and `/sq/` with translated text, can
 a static catalog and JSON-LD (see `scripts/seo-plugin.js`). `impressum.html` and `datenschutz.html`
 are served as `/impressum` and `/datenschutz`.
 
+## Checks
+
+`npm run check` (after `npm run build`) verifies links, images, thumbnails and that every
+inline script is allowed by the Content-Security-Policy in `firebase.json`. GitHub runs it
+before every deploy. If you change the small inline script in the HTML `<head>`, update its
+`sha256-…` hash in `firebase.json` — the check prints the new value.
+
+Dependabot opens weekly pull requests for package and GitHub Action updates; each gets a preview link.
+
 ## Images
 
-Screenshots are WebP. To convert new PNG/JPG files in `public/assets`:
+Screenshots are WebP with a small `-640.webp` copy for cards. To convert new PNG/JPG files in `public/img` and create the small copies:
 
 ```bash
-node scripts/optimize-images.mjs --delete-originals
+npm run optimize-images
 ```
 
-Use a new file name when replacing an image: `/assets/**` is cached for one year.
+Images in `/img/` are cached for one day, so replaced files show up by the next day.
 
 ## Local Development
 

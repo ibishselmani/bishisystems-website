@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <!-- Preview phase: keep search engines out. Remove this line (and the dev banner) at launch. -->
-  <meta name="robots" content="noindex, nofollow">
+  <!--preview-only--><meta name="robots" content="noindex, nofollow"><!--/preview-only-->
   <script>
     try {
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
@@ -17,7 +16,9 @@
   <meta property="og:title" content="BishiSystems — Desktop Apps, Android Apps &amp; Web Software">
   <meta property="og:description" content="Explore our 4 built apps with real screenshots or order a custom Website, Web Application, Desktop App, or Android App.">
   <meta property="og:url" content="https://bishisystems.com/">
-  <meta property="og:image" content="https://bishisystems.com/assets/hero-showcase.jpg">
+  <meta property="og:image" content="https://bishisystems.com/img/hero-showcase.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="670">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <!--seo-head--><!--/seo-head-->
@@ -84,11 +85,11 @@
     </div>
   </header>
 
-  <!-- Preview phase banner — remove at launch -->
-  <div class="dev-banner" role="note">
+  <!-- Test-site banner: shown only while SITE.previewMode is true (src/data/site.js) -->
+  <!--preview-only--><div class="dev-banner" role="note">
     <span aria-hidden="true">🚧</span>
     <span data-i18n="dev.banner">Preview — this website is still in development. Products are not for sale yet.</span>
-  </div>
+  </div><!--/preview-only-->
 
   <!-- Mobile Navigation Drawer -->
   <dialog class="Drawer" id="mobile-drawer" aria-label="Navigation menu">
@@ -143,7 +144,9 @@
 
         <div class="hero-frame">
           <img
-            src="/assets/hero-showcase.webp"
+            src="/img/hero-showcase.webp"
+            srcset="/img/hero-showcase-640.webp 640w, /img/hero-showcase.webp 1376w"
+            sizes="(max-width: 900px) 100vw, 600px"
             alt="BishiSystems software showcase featuring desktop, Android, and web applications"
             data-i18n-alt="hero.imgAlt"
             width="1376"
@@ -177,6 +180,15 @@
         </div>
 
         <div id="catalog-grid" class="cards-4col"><!--seo-catalog--><!--/seo-catalog--></div>
+      </div>
+    </section>
+
+    <!-- Testimonials: rendered from TESTIMONIALS in src/data/catalog.js, hidden while empty -->
+    <section id="testimonials" class="section section-alt" aria-labelledby="testimonials-title" hidden>
+      <div class="container">
+        <span class="eyebrow" data-i18n="testimonials.eyebrow">Feedback</span>
+        <h2 id="testimonials-title" class="section-title" data-i18n="testimonials.title">What testers say.</h2>
+        <div id="testimonials-grid" class="testimonials-grid"></div>
       </div>
     </section>
 
@@ -389,6 +401,8 @@
       <div class="footer-inline-links">
         <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" data-i18n="footer.whatsapp">WhatsApp</a>
         <a href="mailto:contact@bishisystems.com">contact@bishisystems.com</a>
+        <!--launch-only--><a href="/impressum" data-i18n="footer.imprint">Legal Notice</a>
+        <a href="/datenschutz" data-i18n="footer.privacy">Privacy</a><!--/launch-only-->
       </div>
     </div>
   </footer>

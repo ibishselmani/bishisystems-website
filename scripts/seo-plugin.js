@@ -7,6 +7,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { BRAND, BUILT_APPS, ORDER_TEMPLATES } from '../src/data/catalog.js';
 import { UI_STRINGS, SUPPORTED_LANGS, localizeItem, langPath } from '../src/data/i18n.js';
+import { SITE } from '../src/data/site.js';
 
 const ORIGIN = `https://${BRAND.domain}`;
 const OG_LOCALE = { en: 'en_US', de: 'de_DE', sq: 'sq_AL' };
@@ -82,6 +83,15 @@ function staticCatalog(lang) {
   return [...BUILT_APPS, ...ORDER_TEMPLATES].map(card).join('');
 }
 
+/** Keeps <!--preview-only--> or <!--launch-only--> blocks depending on SITE.previewMode. */
+export function applySiteMode(html) {
+  const drop = SITE.previewMode ? 'launch-only' : 'preview-only';
+  const keep = SITE.previewMode ? 'preview-only' : 'launch-only';
+  return html
+    .replace(new RegExp(`<!--${drop}-->[\\s\\S]*?<!--/${drop}-->`, 'g'), '')
+    .replace(new RegExp(`<!--/?${keep}-->`, 'g'), '');
+}
+
 export function renderLang(html, lang) {
   const t = (key) => lookup(lang, key);
   const url = ORIGIN + langPath(lang);
@@ -138,10 +148,16 @@ export function seoPages() {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
-        return /(^|[\\/])index\.html$/.test(ctx.filename) ? renderLang(html, 'en') : html;
+        return /(^|[\\/])index\.html$/.test(ctx.filename) ? renderLang(applySiteMode(html), 'en') : html;
       },
     },
     async closeBundle() {
+      if (!SITE.previewMode) {
+        await writeFile(
+          join(outDir, 'robots.txt'),
+          `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,
+        );
+      }
       const base = await readFile(join(outDir, 'index.html'), 'utf-8');
       for (const lang of SUPPORTED_LANGS.filter((l) => l !== 'en')) {
         await mkdir(join(outDir, lang), { recursive: true });

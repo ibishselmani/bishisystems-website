@@ -1,13 +1,13 @@
-/* Self-hosted fonts (no requests to Google servers — GDPR friendly) */
-@import '@fontsource/plus-jakarta-sans/400.css';
-@import '@fontsource/plus-jakarta-sans/500.css';
-@import '@fontsource/plus-jakarta-sans/600.css';
-@import '@fontsource/plus-jakarta-sans/700.css';
-@import '@fontsource/space-grotesk/600.css';
-@import '@fontsource/space-grotesk/700.css';
-@import '@fontsource/jetbrains-mono/500.css';
-@import '@fontsource/jetbrains-mono/600.css';
-@import '@fontsource/jetbrains-mono/700.css';
+/* Self-hosted fonts, Latin only — covers English, German and Albanian (no requests to Google — GDPR friendly) */
+@import '@fontsource/plus-jakarta-sans/latin-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-500.css';
+@import '@fontsource/plus-jakarta-sans/latin-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-700.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-600.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
 
 /* ==========================================================================
    BishiSystems.com — Compact, Unified Design System
@@ -1571,4 +1571,43 @@ dialog.modal::backdrop {
   font-size: 0.86rem;
   font-weight: 600;
   text-align: center;
+}
+
+/* ==========================================================================
+   Testimonials
+   ========================================================================== */
+.testimonials-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.testimonial {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial blockquote {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.testimonial blockquote::before {
+  content: '“';
+}
+
+.testimonial blockquote::after {
+  content: '”';
+}
+
+.testimonial figcaption {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
 }

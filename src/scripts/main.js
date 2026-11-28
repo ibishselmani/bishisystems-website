@@ -3,6 +3,7 @@ import {
   BUILT_APPS,
   ORDER_TEMPLATES,
   ALL_CATALOG_ITEMS,
+  TESTIMONIALS,
 } from '../data/catalog.js';
 import {
   UI_STRINGS,
@@ -312,13 +313,16 @@ function createStorefront() {
       ? screen.darkSrc || screen.lightSrc || screen.src
       : screen.lightSrc || screen.darkSrc || screen.src;
 
+  // Cards and gallery thumbnails use the small 640px copy (name-640.webp) of a screenshot.
+  const thumbOf = (src) => (src && src.endsWith('.webp') ? src.replace(/\.webp$/, '-640.webp') : src);
+
   function syncCardThumbThemes() {
     if (!catalogGrid) return;
     const theme = getRenderedSiteTheme();
     catalogGrid.querySelectorAll('img.product-thumb[data-item-id]').forEach((img) => {
       const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === img.dataset.itemId);
       if (!item) return;
-      const nextSrc = resolveItemCover(item, theme);
+      const nextSrc = thumbOf(resolveItemCover(item, theme));
       if (nextSrc && img.getAttribute('src') !== nextSrc) {
         img.src = nextSrc;
       }
@@ -490,7 +494,7 @@ function createStorefront() {
           btn.setAttribute('aria-current', i === currentIdx ? 'true' : 'false');
         });
         thumbImgs.forEach((img, i) => {
-          const nextThumb = resolveScreenSrc(screens[i], previewTheme);
+          const nextThumb = thumbOf(resolveScreenSrc(screens[i], previewTheme));
           if (nextThumb && img.getAttribute('src') !== nextThumb) {
             img.src = nextThumb;
           }
@@ -551,7 +555,7 @@ function createStorefront() {
           const tImg = document.createElement('img');
           tImg.loading = 'lazy';
           tImg.decoding = 'async';
-          tImg.src = resolveScreenSrc(screen, previewTheme);
+          tImg.src = thumbOf(resolveScreenSrc(screen, previewTheme));
           tImg.alt = '';
           tBtn.append(tImg);
           tBtn.addEventListener('click', () => updateSlide(idx));
@@ -643,9 +647,8 @@ function createStorefront() {
         const thumbBtn = document.createElement('button');
         thumbBtn.type = 'button';
         thumbBtn.className = `product-thumb-btn${item.cardPortrait ? ' is-portrait' : ''}`;
-        thumbBtn.setAttribute('aria-label', `${t('catalog.previewBtn')} ${item.title}`);
         const thumb = document.createElement('img');
-        thumb.src = coverSrc;
+        thumb.src = thumbOf(coverSrc);
         thumb.alt = `${item.title} ${t('catalog.previewBadge').toLowerCase()}`;
         thumb.className = 'product-thumb';
         thumb.dataset.itemId = item.id;
@@ -663,6 +666,8 @@ function createStorefront() {
               : t('catalog.screensBadge', { n: count })
             : t('catalog.previewBadge');
         thumbBtn.append(badgeCount);
+        // The accessible name starts with the visible badge text (WCAG "label in name").
+        thumbBtn.setAttribute('aria-label', `${badgeCount.textContent} – ${t('catalog.previewBtn')} ${item.title}`);
         thumbBtn.addEventListener('click', () => openProductModal(item.id));
         top.append(thumbBtn);
       }
@@ -1089,6 +1094,39 @@ function initScrollRevealFallback() {
   }
 }
 
+// ============================================================================
+// 7. Testimonials (hidden until TESTIMONIALS in catalog.js has entries)
+// ============================================================================
+function initTestimonials() {
+  const section = document.getElementById('testimonials');
+  const grid = document.getElementById('testimonials-grid');
+  if (!section || !grid || TESTIMONIALS.length === 0) return;
+
+  const pick = (value) => (typeof value === 'string' ? value : value?.[currentLang] || value?.en || '');
+  const render = () => {
+    grid.replaceChildren(
+      ...TESTIMONIALS.map((entry) => {
+        const figure = document.createElement('figure');
+        figure.className = 'testimonial';
+        const quote = document.createElement('blockquote');
+        quote.textContent = pick(entry.quote);
+        const caption = document.createElement('figcaption');
+        const name = document.createElement('strong');
+        name.textContent = entry.name;
+        caption.append(name);
+        const role = pick(entry.role);
+        if (role) caption.append(` · ${role}`);
+        figure.append(quote, caption);
+        return figure;
+      }),
+    );
+  };
+
+  section.hidden = false;
+  render();
+  window.addEventListener('site-lang-change', render);
+}
+
 // Boot
 initAnalytics();
 initLanguageSwitcher();
@@ -1098,5 +1136,6 @@ initScrollSpyAndBackToTop();
 initDialogEnhancements();
 const storefront = createStorefront();
 initContactForm(storefront);
+initTestimonials();
 applyLanguage(currentLang);
 initScrollRevealFallback();

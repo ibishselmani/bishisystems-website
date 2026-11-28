@@ -1,0 +1,19 @@
+# Weekly update pull requests for npm packages and GitHub Actions.
+# Each pull request gets a Firebase preview link, so you can check it before merging.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

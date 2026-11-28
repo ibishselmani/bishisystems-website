@@ -48,25 +48,25 @@ export const BUILT_APPS = [
       'Direct Windows & Linux installer',
     ],
     techStack: ['PySide6', 'SQLite', 'Windows & Linux', 'Offline-First'],
-    lightImage: '/assets/apps/storepos-dashboard-light.webp',
-    darkImage: '/assets/apps/storepos-dashboard-dark.webp',
+    lightImage: '/img/apps/storepos-dashboard-light.webp',
+    darkImage: '/img/apps/storepos-dashboard-dark.webp',
     cardPortrait: false,
     screenshots: [
       {
-        lightSrc: '/assets/apps/storepos-dashboard-light.webp',
-        darkSrc: '/assets/apps/storepos-dashboard-dark.webp',
+        lightSrc: '/img/apps/storepos-dashboard-light.webp',
+        darkSrc: '/img/apps/storepos-dashboard-dark.webp',
         caption: 'StorePOS Dashboard — live daily sales, inventory alerts, and quick actions',
         portrait: false,
       },
       {
-        lightSrc: '/assets/apps/storepos-till-light.webp',
-        darkSrc: '/assets/apps/storepos-till-dark.webp',
+        lightSrc: '/img/apps/storepos-till-light.webp',
+        darkSrc: '/img/apps/storepos-till-dark.webp',
         caption: 'Fast Checkout Till — instant barcode scanning, cart totals, and receipt printing',
         portrait: false,
       },
       {
-        lightSrc: '/assets/apps/storepos-products-light.webp',
-        darkSrc: '/assets/apps/storepos-products-dark.webp',
+        lightSrc: '/img/apps/storepos-products-light.webp',
+        darkSrc: '/img/apps/storepos-products-dark.webp',
         caption: 'Inventory & Products — stock levels, pricing, suppliers, and low-stock flags',
         portrait: false,
       },
@@ -94,30 +94,30 @@ export const BUILT_APPS = [
       'Private direct Android APK delivery ready to install across team phones',
     ],
     techStack: ['Android / Kotlin', 'XRechnung 3.0 XML', 'Web Manager', 'Cloud Sync'],
-    lightImage: '/assets/apps/scleaning-web-light.webp',
-    darkImage: '/assets/apps/scleaning-web-dark.webp',
+    lightImage: '/img/apps/scleaning-web-light.webp',
+    darkImage: '/img/apps/scleaning-web-dark.webp',
     cardPortrait: false,
     screenshots: [
       {
-        lightSrc: '/assets/apps/scleaning-web-light.webp',
-        darkSrc: '/assets/apps/scleaning-web-dark.webp',
+        lightSrc: '/img/apps/scleaning-web-light.webp',
+        darkSrc: '/img/apps/scleaning-web-dark.webp',
         caption: 'SCleaning Web Manager — live overview of buildings, workers, and reports',
         portrait: false,
       },
       {
-        lightSrc: '/assets/apps/scleaning-web-invoices-light.webp',
-        darkSrc: '/assets/apps/scleaning-web-invoices-dark.webp',
+        lightSrc: '/img/apps/scleaning-web-invoices-light.webp',
+        darkSrc: '/img/apps/scleaning-web-invoices-dark.webp',
         caption: 'Monthly Invoices — automated PDF & XRechnung 3.0 XML billing book',
         portrait: false,
       },
       {
-        lightSrc: '/assets/apps/scleaning-real-team.webp',
+        lightSrc: '/img/apps/scleaning-real-team.webp',
         darkSrc: null,
         caption: 'Real Phone Screen — Worker QR Team Setup & Short Worker Codes',
         portrait: true,
       },
       {
-        lightSrc: '/assets/apps/scleaning-real-sync.webp',
+        lightSrc: '/img/apps/scleaning-real-sync.webp',
         darkSrc: null,
         caption: 'Real Phone Screen — Eco-Photo Compression, Delta-Sync & Backups',
         portrait: true,
@@ -146,19 +146,19 @@ export const BUILT_APPS = [
       'Full English, Deutsch & Shqip interface protected by PIN or fingerprint lock',
     ],
     techStack: ['Android / Kotlin', 'On-Device OCR', 'PDF Pack Builder', 'EN · DE · SQ'],
-    lightImage: '/assets/apps/familydoc-docs-light.webp',
-    darkImage: '/assets/apps/familydoc-docs-dark.webp',
+    lightImage: '/img/apps/familydoc-docs-light.webp',
+    darkImage: '/img/apps/familydoc-docs-dark.webp',
     cardPortrait: true,
     screenshots: [
       {
-        lightSrc: '/assets/apps/familydoc-docs-light.webp',
-        darkSrc: '/assets/apps/familydoc-docs-dark.webp',
+        lightSrc: '/img/apps/familydoc-docs-light.webp',
+        darkSrc: '/img/apps/familydoc-docs-dark.webp',
         caption: 'Documents & Categories — IDs, housing, health, and official letters organized locally',
         portrait: true,
       },
       {
-        lightSrc: '/assets/apps/familydoc-tasks-light.webp',
-        darkSrc: '/assets/apps/familydoc-tasks-dark.webp',
+        lightSrc: '/img/apps/familydoc-tasks-light.webp',
+        darkSrc: '/img/apps/familydoc-tasks-dark.webp',
         caption: 'Today & Tasks — quick actions, family deadlines, and checklists offline',
         portrait: true,
       },
@@ -186,19 +186,19 @@ export const BUILT_APPS = [
       'Offline Room SQLite storage with Light & Dark Material 3 themes',
     ],
     techStack: ['Android / Kotlin', 'Jetpack Compose', 'Barcode Scanner', 'Room SQLite'],
-    lightImage: '/assets/apps/pantryorder-inventory-light.webp',
-    darkImage: '/assets/apps/pantryorder-inventory-dark.webp',
+    lightImage: '/img/apps/pantryorder-inventory-light.webp',
+    darkImage: '/img/apps/pantryorder-inventory-dark.webp',
     cardPortrait: true,
     screenshots: [
       {
-        lightSrc: '/assets/apps/pantryorder-inventory-light.webp',
-        darkSrc: '/assets/apps/pantryorder-inventory-dark.webp',
+        lightSrc: '/img/apps/pantryorder-inventory-light.webp',
+        darkSrc: '/img/apps/pantryorder-inventory-dark.webp',
         caption: 'Kitchen Inventory & Stocktake — quick counts, par levels, and barcode scanning',
         portrait: true,
       },
       {
-        lightSrc: '/assets/apps/pantryorder-orders-light.webp',
-        darkSrc: '/assets/apps/pantryorder-orders-dark.webp',
+        lightSrc: '/img/apps/pantryorder-orders-light.webp',
+        darkSrc: '/img/apps/pantryorder-orders-dark.webp',
         caption: 'Supplier Restock Orders — automatic supplier grouping and delivery check-in',
         portrait: true,
       },
@@ -224,10 +224,10 @@ export const ORDER_TEMPLATES = [
       'Direct WhatsApp, phone & email inquiry buttons',
     ],
     techStack: ['Responsive Web', 'Dark/Light Mode', 'SEO Ready'],
-    image: '/assets/templates/web-business.svg',
+    image: '/img/templates/web-business.svg',
     screenshots: [
       {
-        src: '/assets/templates/web-business.svg',
+        src: '/img/templates/web-business.svg',
         caption: 'Business Website Template — hero, service cards, and direct WhatsApp CTA',
         portrait: false,
       },
@@ -250,10 +250,10 @@ export const ORDER_TEMPLATES = [
       'Role login & clean experience across desktop and mobile browsers',
     ],
     techStack: ['Web App', 'Role Access', 'Live Data', 'PDF Export'],
-    image: '/assets/templates/webapp-dashboard.svg',
+    image: '/img/templates/webapp-dashboard.svg',
     screenshots: [
       {
-        src: '/assets/templates/webapp-dashboard.svg',
+        src: '/img/templates/webapp-dashboard.svg',
         caption: 'Web Application Template — dashboard overview, charts, live activity & export',
         portrait: false,
       },
@@ -276,10 +276,10 @@ export const ORDER_TEMPLATES = [
       'Standalone Windows, macOS, or Linux installer',
     ],
     techStack: ['PySide6 / Electron', 'SQLite', 'Hardware Links'],
-    image: '/assets/templates/app-desktop.svg',
+    image: '/img/templates/app-desktop.svg',
     screenshots: [
       {
-        src: '/assets/templates/app-desktop.svg',
+        src: '/img/templates/app-desktop.svg',
         caption: 'Custom Desktop Template — sidebar navigation, barcode search & data grid',
         portrait: false,
       },
@@ -302,10 +302,10 @@ export const ORDER_TEMPLATES = [
       'Delivered privately as a ready-to-install signed APK',
     ],
     techStack: ['Kotlin / Compose', 'Barcode / Camera', 'Direct APK'],
-    image: '/assets/templates/app-android.svg',
+    image: '/img/templates/app-android.svg',
     screenshots: [
       {
-        src: '/assets/templates/app-android.svg',
+        src: '/img/templates/app-android.svg',
         caption: 'Custom Android Template — field checklist & quick camera/barcode scanner',
         portrait: false,
       },
@@ -314,3 +314,13 @@ export const ORDER_TEMPLATES = [
 ];
 
 export const ALL_CATALOG_ITEMS = [...BUILT_APPS, ...ORDER_TEMPLATES];
+
+// Real feedback from testers or customers. The section stays hidden while this list is empty.
+// Only add quotes people actually gave you, with their permission.
+// Example:
+//   {
+//     name: 'Arben K.',
+//     role: { en: 'Shop owner, Munich', de: 'Ladeninhaber, München', sq: 'Pronar dyqani, Mynih' },
+//     quote: { en: '…', de: '…', sq: '…' },
+//   },
+export const TESTIMONIALS = [];

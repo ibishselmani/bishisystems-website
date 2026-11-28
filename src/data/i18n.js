@@ -160,6 +160,10 @@ export const UI_STRINGS = {
     dev: {
       banner: 'Test site — BishiSystems is in preparation and not an official business yet. Nothing is sold here.',
     },
+    testimonials: {
+      eyebrow: 'Feedback',
+      title: 'What testers say.',
+    },
     process: {
       eyebrow: 'Planned Process',
       title: 'How it is planned to work once we launch.',
@@ -306,6 +310,10 @@ export const UI_STRINGS = {
     dev: {
       banner: 'Testseite — BishiSystems ist in Vorbereitung und noch kein offizielles Unternehmen. Hier wird nichts verkauft.',
     },
+    testimonials: {
+      eyebrow: 'Feedback',
+      title: 'Das sagen Tester.',
+    },
     process: {
       eyebrow: 'Geplanter Ablauf',
       title: 'So soll es nach dem Start funktionieren.',
@@ -451,6 +459,10 @@ export const UI_STRINGS = {
     },
     dev: {
       banner: 'Faqe testimi — BishiSystems është në përgatitje dhe ende jo biznes zyrtar. Këtu nuk shitet asgjë.',
+    },
+    testimonials: {
+      eyebrow: 'Komente',
+      title: 'Çfarë thonë testuesit.',
     },
     process: {
       eyebrow: 'Procesi i Planifikuar',
