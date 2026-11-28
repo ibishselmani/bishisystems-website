@@ -56,13 +56,30 @@
         ]
       },
       {
-        "source": "**/*.html",
+        "regex": "^/(?!assets/|img/).*",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "no-cache"
           }
         ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/assets/apps/:file",
+        "destination": "/img/apps/:file",
+        "type": 301
+      },
+      {
+        "source": "/assets/templates/:file",
+        "destination": "/img/templates/:file",
+        "type": 301
+      },
+      {
+        "source": "/assets/hero-showcase.:ext",
+        "destination": "/img/hero-showcase.:ext",
+        "type": 301
       }
     ]
   }
