@@ -1558,3 +1558,17 @@ dialog.modal::backdrop {
   font-family: var(--font-mono);
   font-weight: 700;
 }
+
+/* Preview phase banner — remove at launch */
+.dev-banner {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: light-dark(#fef3c7, rgba(245, 158, 11, 0.18));
+  color: light-dark(#92400e, #fcd34d);
+  border-bottom: 1px solid light-dark(rgba(146, 64, 14, 0.2), rgba(252, 211, 77, 0.25));
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+}

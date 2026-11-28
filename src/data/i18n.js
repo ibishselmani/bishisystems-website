@@ -157,6 +157,9 @@ export const UI_STRINGS = {
       summaryMessage: 'Message',
       emailSubjectPrefix: 'BishiSystems Order',
     },
+    dev: {
+      banner: 'Preview — this website is still in development. Products are not for sale yet.',
+    },
     process: {
       eyebrow: 'How It Works',
       title: 'From idea to delivery in 4 steps.',
@@ -300,6 +303,9 @@ export const UI_STRINGS = {
       summaryMessage: 'Nachricht',
       emailSubjectPrefix: 'BishiSystems Bestellung',
     },
+    dev: {
+      banner: 'Vorschau — diese Website befindet sich noch im Aufbau. Es wird noch nichts verkauft.',
+    },
     process: {
       eyebrow: 'So funktioniert es',
       title: 'Von der Idee zur Lieferung in 4 Schritten.',
@@ -442,6 +448,9 @@ export const UI_STRINGS = {
       summarySelected: 'Zgjedhur',
       summaryMessage: 'Mesazhi',
       emailSubjectPrefix: 'Porosi BishiSystems',
+    },
+    dev: {
+      banner: 'Parapamje — kjo faqe është ende në zhvillim. Produktet nuk shiten ende.',
     },
     process: {
       eyebrow: 'Si funksionon',

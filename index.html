@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <!-- Preview phase: keep search engines out. Remove this line (and the dev banner) at launch. -->
+  <meta name="robots" content="noindex, nofollow">
   <script>
     try {
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
@@ -81,6 +83,12 @@
       </div>
     </div>
   </header>
+
+  <!-- Preview phase banner — remove at launch -->
+  <div class="dev-banner" role="note">
+    <span aria-hidden="true">🚧</span>
+    <span data-i18n="dev.banner">Preview — this website is still in development. Products are not for sale yet.</span>
+  </div>
 
   <!-- Mobile Navigation Drawer -->
   <dialog class="Drawer" id="mobile-drawer" aria-label="Navigation menu">
