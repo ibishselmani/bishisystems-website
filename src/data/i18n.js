@@ -6,7 +6,30 @@ export function getSavedLang() {
     const stored = localStorage.getItem(LANG_STORAGE_KEY);
     if (SUPPORTED_LANGS.includes(stored)) return stored;
   } catch {}
-  return 'en';
+  return null;
+}
+
+/** Language from the URL path (/de/, /sq/), or null for the English root. */
+export function getPathLang(pathname = location.pathname) {
+  const match = pathname.match(/^\/(de|sq)(\/|$)/);
+  return match ? match[1] : null;
+}
+
+/** Path for a language's page: '/' for English, '/de/' and '/sq/' otherwise. */
+export function langPath(lang) {
+  return lang === 'en' ? '/' : `/${lang}/`;
+}
+
+/** URL path wins, then a saved choice, then the browser language, then English. */
+export function detectInitialLang() {
+  const fromPath = getPathLang();
+  if (fromPath) return fromPath;
+  const saved = getSavedLang();
+  if (saved) return saved;
+  const browser = (navigator.languages || [navigator.language])
+    .map((l) => String(l || '').slice(0, 2).toLowerCase())
+    .find((l) => SUPPORTED_LANGS.includes(l));
+  return browser || 'en';
 }
 
 export function saveLang(lang) {
@@ -20,6 +43,7 @@ export const UI_STRINGS = {
   en: {
     meta: {
       title: 'BishiSystems — Desktop Apps, Android Apps & Web Software',
+      description: 'Ready-made Desktop & Android apps (StorePOS, SCleaning, Family Doc, PantryOrder) plus custom Websites, Web Apps and mobile apps built to order by BishiSystems.',
     },
     nav: {
       readyApps: 'Ready Apps',
@@ -133,14 +157,36 @@ export const UI_STRINGS = {
       summaryMessage: 'Message',
       emailSubjectPrefix: 'BishiSystems Order',
     },
+    process: {
+      eyebrow: 'How It Works',
+      title: 'From idea to delivery in 4 steps.',
+      s1t: 'Choose',
+      s1d: 'Pick one of the ready apps or the type of custom build you need.',
+      s2t: 'Send your request',
+      s2d: 'Use the form, WhatsApp, or email — in English, German, or Albanian.',
+      s3t: 'Get a quote',
+      s3d: 'You receive a clear scope, price, and timeline before any work starts.',
+      s4t: 'Delivery',
+      s4d: 'Desktop installer, signed Android APK, or a live website — plus support after launch.',
+    },
+    order: {
+      sending: 'Sending…',
+      sentTitle: 'Thank you — your request was sent!',
+      sentLead: 'You will get a reply by email. Prefer a faster chat? Use WhatsApp:',
+      sendError: 'Sending failed. Please send your request via WhatsApp or email instead:',
+      priceFrom: 'From {price}',
+    },
     footer: {
       copy: '© 2026 BishiSystems · bishisystems.com · Ibish Selmani',
       whatsapp: 'WhatsApp',
+      imprint: 'Legal Notice',
+      privacy: 'Privacy',
     },
   },
   de: {
     meta: {
       title: 'BishiSystems — Desktop-Apps, Android-Apps & Web-Software',
+      description: 'Fertige Desktop- & Android-Apps (StorePOS, SCleaning, Family Doc, PantryOrder) sowie individuelle Websites, Web-Apps und Mobile Apps nach Maß von BishiSystems.',
     },
     nav: {
       readyApps: 'Fertige Apps',
@@ -254,14 +300,36 @@ export const UI_STRINGS = {
       summaryMessage: 'Nachricht',
       emailSubjectPrefix: 'BishiSystems Bestellung',
     },
+    process: {
+      eyebrow: 'So funktioniert es',
+      title: 'Von der Idee zur Lieferung in 4 Schritten.',
+      s1t: 'Auswählen',
+      s1d: 'Wählen Sie eine fertige App oder die Art der individuellen Entwicklung.',
+      s2t: 'Anfrage senden',
+      s2d: 'Per Formular, WhatsApp oder E-Mail — auf Deutsch, Englisch oder Albanisch.',
+      s3t: 'Angebot erhalten',
+      s3d: 'Sie erhalten Umfang, Preis und Zeitplan, bevor die Arbeit beginnt.',
+      s4t: 'Lieferung',
+      s4d: 'Desktop-Installer, signierte Android-APK oder fertige Website — inklusive Support nach dem Start.',
+    },
+    order: {
+      sending: 'Wird gesendet…',
+      sentTitle: 'Danke — Ihre Anfrage wurde gesendet!',
+      sentLead: 'Sie erhalten eine Antwort per E-Mail. Lieber direkt chatten? Per WhatsApp:',
+      sendError: 'Senden fehlgeschlagen. Bitte senden Sie Ihre Anfrage per WhatsApp oder E-Mail:',
+      priceFrom: 'Ab {price}',
+    },
     footer: {
       copy: '© 2026 BishiSystems · bishisystems.com · Ibish Selmani',
       whatsapp: 'WhatsApp',
+      imprint: 'Impressum',
+      privacy: 'Datenschutz',
     },
   },
   sq: {
     meta: {
       title: 'BishiSystems — Aplikacione Desktop, Android & Softuer Web',
+      description: 'Aplikacione të gatshme Desktop & Android (StorePOS, SCleaning, Family Doc, PantryOrder) si dhe faqe interneti, aplikacione web dhe celulare me porosi nga BishiSystems.',
     },
     nav: {
       readyApps: 'Aplikacione Gati',
@@ -375,9 +443,30 @@ export const UI_STRINGS = {
       summaryMessage: 'Mesazhi',
       emailSubjectPrefix: 'Porosi BishiSystems',
     },
+    process: {
+      eyebrow: 'Si funksionon',
+      title: 'Nga ideja te dorëzimi në 4 hapa.',
+      s1t: 'Zgjidhni',
+      s1d: 'Zgjidhni një aplikacion të gatshëm ose llojin e zhvillimit me porosi.',
+      s2t: 'Dërgoni kërkesën',
+      s2d: 'Me formular, WhatsApp ose email — në shqip, gjermanisht ose anglisht.',
+      s3t: 'Merrni ofertën',
+      s3d: 'Merrni qartë fushën, çmimin dhe afatin para se të fillojë puna.',
+      s4t: 'Dorëzimi',
+      s4d: 'Instalues desktop, APK Android e nënshkruar ose faqe interneti e gatshme — me mbështetje pas lansimit.',
+    },
+    order: {
+      sending: 'Po dërgohet…',
+      sentTitle: 'Faleminderit — kërkesa juaj u dërgua!',
+      sentLead: 'Do të merrni përgjigje me email. Dëshironi bisedë më të shpejtë? Përdorni WhatsApp:',
+      sendError: 'Dërgimi dështoi. Ju lutemi dërgoni kërkesën me WhatsApp ose email:',
+      priceFrom: 'Nga {price}',
+    },
     footer: {
       copy: '© 2026 BishiSystems · bishisystems.com · Ibish Selmani',
       whatsapp: 'WhatsApp',
+      imprint: 'Njoftim ligjor',
+      privacy: 'Privatësia',
     },
   },
 };

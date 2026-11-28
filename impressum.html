@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>Impressum — BishiSystems</title>
+  <meta name="description" content="Impressum und Anbieterkennzeichnung von BishiSystems (bishisystems.com).">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://bishisystems.com/impressum">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="BishiSystems Startseite">
+        <img src="/favicon.svg" alt="" class="brand-mark" width="34" height="34">
+        <span>BishiSystems <span class="brand-tag">bishisystems.com</span></span>
+      </a>
+      <a href="/" class="btn btn-secondary btn-sm">← Zur Startseite</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <article class="container legal">
+      <span class="eyebrow">Legal Notice</span>
+      <h1 class="section-title">Impressum</h1>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        Ibish Selmani<br>
+        BishiSystems<br>
+        <!-- TODO: Ladungsfähige Anschrift eintragen (kein Postfach) -->
+        <span class="legal-todo">[Straße Hausnummer]</span><br>
+        <span class="legal-todo">[PLZ Ort]</span><br>
+        Deutschland
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        Telefon / WhatsApp: <a href="tel:+4917662916572">+49 176 6291 6572</a><br>
+        E-Mail: <a href="mailto:contact@bishisystems.com">contact@bishisystems.com</a>
+      </p>
+
+      <h2>Umsatzsteuer</h2>
+      <p>
+        <!-- TODO: Eine Variante wählen und die andere löschen -->
+        <span class="legal-todo">Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [DE…]</span><br>
+        <span class="legal-todo">— oder — Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</span>
+      </p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>Ibish Selmani, Anschrift wie oben</p>
+
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>
+        Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+        Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+
+      <h2>Haftung für Inhalte und Links</h2>
+      <p>
+        Die Inhalte dieser Seite wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
+        und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Für Inhalte externer Websites,
+        auf die verlinkt wird, ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Bei
+        Bekanntwerden von Rechtsverletzungen werden derartige Links umgehend entfernt.
+      </p>
+
+      <h2>Urheberrecht</h2>
+      <p>
+        Die auf dieser Website veröffentlichten Inhalte, Screenshots und Grafiken unterliegen dem deutschen
+        Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts
+        bedürfen der schriftlichen Zustimmung von BishiSystems.
+      </p>
+
+      <p class="legal-meta"><a href="/datenschutz">Datenschutzerklärung</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <span>© 2026 BishiSystems · Ibish Selmani</span>
+      <div class="footer-inline-links">
+        <a href="/impressum" aria-current="page">Impressum</a>
+        <a href="/datenschutz">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

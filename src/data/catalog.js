@@ -5,7 +5,25 @@ export const BRAND = {
   email: 'contact@bishisystems.com',
   whatsappNumber: '4917662916572',
   whatsappDisplay: '+49 176 6291 6572',
+
+  // Contact form delivery. Leave `endpoint` empty to keep only the WhatsApp / email-app flow.
+  //   Web3Forms: endpoint 'https://api.web3forms.com/submit' + accessKey from web3forms.com
+  //   Formspree: endpoint 'https://formspree.io/f/<form-id>' and no accessKey
+  // When enabling, name the provider in the privacy policy (datenschutz.html, section 5).
+  form: {
+    endpoint: '',
+    accessKey: '',
+  },
+
+  // Cookieless analytics (Plausible, or a self-hosted compatible script). Empty = off.
+  // When enabling, add it to the privacy policy (datenschutz.html, section 6).
+  analytics: {
+    plausibleDomain: '',
+    scriptSrc: '',
+  },
 };
+
+// Optional per item: add `priceFrom: '€499'` to show "From €499" on its card and in its details.
 
 export const BUILT_APPS = [
   {
@@ -30,25 +48,25 @@ export const BUILT_APPS = [
       'Direct Windows & Linux installer with a 30-day free trial included',
     ],
     techStack: ['PySide6', 'SQLite', 'Windows & Linux', 'Offline-First'],
-    lightImage: '/assets/apps/storepos-dashboard-light.png',
-    darkImage: '/assets/apps/storepos-dashboard-dark.png',
+    lightImage: '/assets/apps/storepos-dashboard-light.webp',
+    darkImage: '/assets/apps/storepos-dashboard-dark.webp',
     cardPortrait: false,
     screenshots: [
       {
-        lightSrc: '/assets/apps/storepos-dashboard-light.png',
-        darkSrc: '/assets/apps/storepos-dashboard-dark.png',
+        lightSrc: '/assets/apps/storepos-dashboard-light.webp',
+        darkSrc: '/assets/apps/storepos-dashboard-dark.webp',
         caption: 'StorePOS Dashboard — live daily sales, inventory alerts, and quick actions',
         portrait: false,
       },
       {
-        lightSrc: '/assets/apps/storepos-till-light.png',
-        darkSrc: '/assets/apps/storepos-till-dark.png',
+        lightSrc: '/assets/apps/storepos-till-light.webp',
+        darkSrc: '/assets/apps/storepos-till-dark.webp',
         caption: 'Fast Checkout Till — instant barcode scanning, cart totals, and receipt printing',
         portrait: false,
       },
       {
-        lightSrc: '/assets/apps/storepos-products-light.png',
-        darkSrc: '/assets/apps/storepos-products-dark.png',
+        lightSrc: '/assets/apps/storepos-products-light.webp',
+        darkSrc: '/assets/apps/storepos-products-dark.webp',
         caption: 'Inventory & Products — stock levels, pricing, suppliers, and low-stock flags',
         portrait: false,
       },
@@ -76,30 +94,30 @@ export const BUILT_APPS = [
       'Private direct Android APK delivery ready to install across team phones',
     ],
     techStack: ['Android / Kotlin', 'XRechnung 3.0 XML', 'Web Manager', 'Cloud Sync'],
-    lightImage: '/assets/apps/scleaning-web-light.png',
-    darkImage: '/assets/apps/scleaning-web-dark.png',
+    lightImage: '/assets/apps/scleaning-web-light.webp',
+    darkImage: '/assets/apps/scleaning-web-dark.webp',
     cardPortrait: false,
     screenshots: [
       {
-        lightSrc: '/assets/apps/scleaning-web-light.png',
-        darkSrc: '/assets/apps/scleaning-web-dark.png',
+        lightSrc: '/assets/apps/scleaning-web-light.webp',
+        darkSrc: '/assets/apps/scleaning-web-dark.webp',
         caption: 'SCleaning Web Manager — live overview of buildings, workers, and reports',
         portrait: false,
       },
       {
-        lightSrc: '/assets/apps/scleaning-web-invoices-light.png',
-        darkSrc: '/assets/apps/scleaning-web-invoices-dark.png',
+        lightSrc: '/assets/apps/scleaning-web-invoices-light.webp',
+        darkSrc: '/assets/apps/scleaning-web-invoices-dark.webp',
         caption: 'Monthly Invoices — automated PDF & XRechnung 3.0 XML billing book',
         portrait: false,
       },
       {
-        lightSrc: '/assets/apps/scleaning-real-team.jpg',
+        lightSrc: '/assets/apps/scleaning-real-team.webp',
         darkSrc: null,
         caption: 'Real Phone Screen — Worker QR Team Setup & Short Worker Codes',
         portrait: true,
       },
       {
-        lightSrc: '/assets/apps/scleaning-real-sync.jpg',
+        lightSrc: '/assets/apps/scleaning-real-sync.webp',
         darkSrc: null,
         caption: 'Real Phone Screen — Eco-Photo Compression, Delta-Sync & Backups',
         portrait: true,
@@ -128,19 +146,19 @@ export const BUILT_APPS = [
       'Full English, Deutsch & Shqip interface protected by PIN or fingerprint lock',
     ],
     techStack: ['Android / Kotlin', 'On-Device OCR', 'PDF Pack Builder', 'EN · DE · SQ'],
-    lightImage: '/assets/apps/familydoc-docs-light.png',
-    darkImage: '/assets/apps/familydoc-docs-dark.png',
+    lightImage: '/assets/apps/familydoc-docs-light.webp',
+    darkImage: '/assets/apps/familydoc-docs-dark.webp',
     cardPortrait: true,
     screenshots: [
       {
-        lightSrc: '/assets/apps/familydoc-docs-light.png',
-        darkSrc: '/assets/apps/familydoc-docs-dark.png',
+        lightSrc: '/assets/apps/familydoc-docs-light.webp',
+        darkSrc: '/assets/apps/familydoc-docs-dark.webp',
         caption: 'Documents & Categories — IDs, housing, health, and official letters organized locally',
         portrait: true,
       },
       {
-        lightSrc: '/assets/apps/familydoc-tasks-light.png',
-        darkSrc: '/assets/apps/familydoc-tasks-dark.png',
+        lightSrc: '/assets/apps/familydoc-tasks-light.webp',
+        darkSrc: '/assets/apps/familydoc-tasks-dark.webp',
         caption: 'Today & Tasks — quick actions, family deadlines, and checklists offline',
         portrait: true,
       },
@@ -168,19 +186,19 @@ export const BUILT_APPS = [
       'Offline Room SQLite storage with Light & Dark Material 3 themes',
     ],
     techStack: ['Android / Kotlin', 'Jetpack Compose', 'Barcode Scanner', 'Room SQLite'],
-    lightImage: '/assets/apps/pantryorder-inventory-light.png',
-    darkImage: '/assets/apps/pantryorder-inventory-dark.png',
+    lightImage: '/assets/apps/pantryorder-inventory-light.webp',
+    darkImage: '/assets/apps/pantryorder-inventory-dark.webp',
     cardPortrait: true,
     screenshots: [
       {
-        lightSrc: '/assets/apps/pantryorder-inventory-light.png',
-        darkSrc: '/assets/apps/pantryorder-inventory-dark.png',
+        lightSrc: '/assets/apps/pantryorder-inventory-light.webp',
+        darkSrc: '/assets/apps/pantryorder-inventory-dark.webp',
         caption: 'Kitchen Inventory & Stocktake — quick counts, par levels, and barcode scanning',
         portrait: true,
       },
       {
-        lightSrc: '/assets/apps/pantryorder-orders-light.png',
-        darkSrc: '/assets/apps/pantryorder-orders-dark.png',
+        lightSrc: '/assets/apps/pantryorder-orders-light.webp',
+        darkSrc: '/assets/apps/pantryorder-orders-dark.webp',
         caption: 'Supplier Restock Orders — automatic supplier grouping and delivery check-in',
         portrait: true,
       },

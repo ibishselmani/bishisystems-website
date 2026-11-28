@@ -6,7 +6,9 @@ import {
 } from '../data/catalog.js';
 import {
   UI_STRINGS,
-  getSavedLang,
+  detectInitialLang,
+  getPathLang,
+  langPath,
   saveLang,
   localizeItem,
 } from '../data/i18n.js';
@@ -14,7 +16,7 @@ import {
 // ============================================================================
 // 0. Multi-Language Support (EN · DE · SQ)
 // ============================================================================
-let currentLang = getSavedLang();
+let currentLang = detectInitialLang();
 
 function t(key, vars = {}) {
   const parts = key.split('.');
@@ -28,11 +30,39 @@ function t(key, vars = {}) {
   return val.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 }
 
-function applyLanguage(lang) {
+// ============================================================================
+// Analytics (optional, cookieless — enabled only when BRAND.analytics is set)
+// ============================================================================
+function initAnalytics() {
+  const domain = BRAND.analytics?.plausibleDomain;
+  if (!domain) return;
+  window.plausible =
+    window.plausible ||
+    function (...args) {
+      (window.plausible.q = window.plausible.q || []).push(args);
+    };
+  const script = document.createElement('script');
+  script.defer = true;
+  script.dataset.domain = domain;
+  script.src = BRAND.analytics.scriptSrc || 'https://plausible.io/js/script.js';
+  document.head.append(script);
+}
+
+function track(event, props) {
+  if (typeof window.plausible === 'function') window.plausible(event, props ? { props } : undefined);
+}
+
+function applyLanguage(lang, { persist = false } = {}) {
   currentLang = UI_STRINGS[lang] ? lang : 'en';
-  saveLang(currentLang);
+  if (persist) saveLang(currentLang);
   document.documentElement.lang = currentLang;
   document.title = t('meta.title');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
+
+  // Keep the address bar on the language's own page (/, /de/, /sq/) so links can be shared.
+  if ((getPathLang() || 'en') !== currentLang) {
+    history.replaceState(history.state, '', langPath(currentLang) + location.search + location.hash);
+  }
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.getAttribute('data-i18n'));
@@ -56,7 +86,7 @@ function applyLanguage(lang) {
 function initLanguageSwitcher() {
   document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyLanguage(btn.getAttribute('data-lang'));
+      applyLanguage(btn.getAttribute('data-lang'), { persist: true });
     });
   });
 }
@@ -316,6 +346,7 @@ function createStorefront() {
   function selectForOrder(id) {
     const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
     if (!item) return;
+    track('Order Click', { item: item.title });
     selectedItemId = id;
     syncSelectedUI();
 
@@ -371,6 +402,7 @@ function createStorefront() {
     const rawItem = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
     if (!rawItem || !productDialog) return;
     const item = localizeItem(rawItem, currentLang);
+    if (!productDialog.open) track('Preview', { item: rawItem.title });
     activeModalItemId = id;
     galleryStepFn = null;
 
@@ -428,6 +460,7 @@ function createStorefront() {
       stage.className = 'gallery-stage';
 
       const mainImg = document.createElement('img');
+      mainImg.decoding = 'async';
       mainImg.src = resolveScreenSrc(screens[0], previewTheme);
       mainImg.alt = screens[0].caption || item.title;
       stage.append(mainImg);
@@ -516,6 +549,8 @@ function createStorefront() {
           tBtn.className = `gallery-thumb${screen.portrait ? ' is-portrait' : ''}`;
           tBtn.setAttribute('aria-label', `${t('catalog.previewBtn')} ${idx + 1}`);
           const tImg = document.createElement('img');
+          tImg.loading = 'lazy';
+          tImg.decoding = 'async';
           tImg.src = resolveScreenSrc(screen, previewTheme);
           tImg.alt = '';
           tBtn.append(tImg);
@@ -540,6 +575,12 @@ function createStorefront() {
     badge.className = `badge badge-${item.badgeTone}`;
     badge.textContent = item.availability;
     metaRow.append(cat, badge);
+    if (item.priceFrom) {
+      const price = document.createElement('span');
+      price.className = 'price-tag';
+      price.textContent = t('order.priceFrom', { price: item.priceFrom });
+      metaRow.append(price);
+    }
 
     productDialogBody.append(metaRow);
 
@@ -551,9 +592,8 @@ function createStorefront() {
     }
 
     const summary = document.createElement('p');
+    summary.className = 'product-details-text';
     summary.textContent = item.detailsText || item.summary;
-    summary.style.margin = '0';
-    summary.style.color = 'var(--ink-2)';
 
     const highlights = document.createElement('ul');
     highlights.className = 'product-list';
@@ -610,6 +650,7 @@ function createStorefront() {
         thumb.className = 'product-thumb';
         thumb.dataset.itemId = item.id;
         thumb.loading = 'lazy';
+        thumb.decoding = 'async';
         thumbBtn.append(thumb);
         const count = Array.isArray(item.screenshots) ? item.screenshots.length : 1;
         const hasDual = Array.isArray(item.screenshots) && item.screenshots.some((s) => s.lightSrc && s.darkSrc);
@@ -628,7 +669,7 @@ function createStorefront() {
 
       const meta = document.createElement('div');
       meta.className = 'product-meta';
-      if (coverSrc) meta.style.marginTop = '10px';
+      if (coverSrc) meta.classList.add('mt-10');
       const cat = document.createElement('span');
       cat.className = 'cat-tag';
       cat.textContent = item.categoryLabel;
@@ -646,6 +687,13 @@ function createStorefront() {
       summary.textContent = item.summary;
 
       top.append(meta, title, summary);
+
+      if (item.priceFrom) {
+        const price = document.createElement('p');
+        price.className = 'price-tag';
+        price.textContent = t('order.priceFrom', { price: item.priceFrom });
+        top.append(price);
+      }
 
       const actions = document.createElement('div');
       actions.className = 'product-actions';
@@ -875,8 +923,40 @@ function initContactForm(storefront) {
   );
 
   let lastMessageText = '';
+  const submitBtn = document.getElementById('quote-submit');
+  const confirmTitle = document.getElementById('confirm-title');
+  const confirmLead = document.getElementById('confirm-lead');
 
-  form.addEventListener('submit', (event) => {
+  const setConfirmState = (state) => {
+    const keys = {
+      ready: ['form.readyTitle', 'form.readyLead'],
+      sent: ['order.sentTitle', 'order.sentLead'],
+      error: ['form.readyTitle', 'order.sendError'],
+    }[state];
+    // data-i18n keeps the text right when the language is switched afterwards.
+    if (confirmTitle) {
+      confirmTitle.dataset.i18n = keys[0];
+      confirmTitle.textContent = t(keys[0]);
+    }
+    if (confirmLead) {
+      confirmLead.dataset.i18n = keys[1];
+      confirmLead.textContent = t(keys[1]);
+    }
+  };
+
+  /** POSTs the request to BRAND.form.endpoint (Web3Forms, Formspree, ...). Returns true on success. */
+  async function sendToEndpoint(payload) {
+    const { endpoint, accessKey } = BRAND.form || {};
+    const body = accessKey ? { access_key: accessKey, ...payload } : payload;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+    });
+    return res.ok;
+  }
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     if (!form.checkValidity()) {
@@ -912,11 +992,48 @@ function initContactForm(storefront) {
       const subject = `${t('form.emailSubjectPrefix')} — ${projectType} (${name})`;
       mailBtn.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastMessageText)}`;
     }
+    track('Form Submit', { type: projectType });
+
+    let state = 'ready';
+    // Bots fill the hidden "botcheck" field; their requests are silently not sent.
+    if (BRAND.form?.endpoint && !data.get('botcheck')) {
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('order.sending');
+      }
+      try {
+        const ok = await sendToEndpoint({
+          subject: `${t('form.emailSubjectPrefix')} — ${projectType} (${name})`,
+          from_name: 'BishiSystems.com',
+          name,
+          email,
+          replyto: email,
+          projectType,
+          selected: selectedLabel || '',
+          message: details,
+          language: currentLang,
+        });
+        state = ok ? 'sent' : 'error';
+      } catch {
+        state = 'error';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t('form.submitBtn');
+        }
+      }
+      if (state === 'sent') form.reset();
+    }
+
+    setConfirmState(state);
     if (confirmBox) {
       confirmBox.hidden = false;
       confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   });
+
+  waBtn?.addEventListener('click', () => track('WhatsApp Click', { from: 'form' }));
+  mailBtn?.addEventListener('click', () => track('Email Click', { from: 'form' }));
 
   copySummaryBtn?.addEventListener('click', async () => {
     if (!lastMessageText) return;
@@ -973,6 +1090,7 @@ function initScrollRevealFallback() {
 }
 
 // Boot
+initAnalytics();
 initLanguageSwitcher();
 initThemeToggle();
 initNavigationDrawer();

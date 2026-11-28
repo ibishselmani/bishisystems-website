@@ -1,3 +1,14 @@
+/* Self-hosted fonts (no requests to Google servers — GDPR friendly) */
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
 /* ==========================================================================
    BishiSystems.com — Compact, Unified Design System
    Uses light-dark() + :root:has(> head > meta[name="color-scheme"])
@@ -1434,4 +1445,116 @@ dialog.modal::backdrop {
       animation-range: entry 0% entry 25%;
     }
   }
+}
+
+/* ==========================================================================
+   Legal Pages (Impressum / Datenschutz)
+   ========================================================================== */
+.legal {
+  max-width: 760px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.legal h2 {
+  margin: 28px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.legal a {
+  color: var(--brand-ink);
+}
+
+.legal-meta {
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.legal-todo {
+  background: light-dark(#fef3c7, rgba(245, 158, 11, 0.22));
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+/* ==========================================================================
+   Utilities (replace former inline styles)
+   ========================================================================== */
+.mt-0 { margin-top: 0; }
+.mt-6 { margin-top: 6px; }
+.mt-10 { margin-top: 10px; }
+.mb-20 { margin-bottom: 20px; }
+
+.confirm-lead {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.product-details-text {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.price-tag {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--emerald-ink);
+}
+
+/* Spam honeypot field — invisible to people, filled only by bots */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ==========================================================================
+   How Ordering Works
+   ========================================================================== */
+.process-steps {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.process-step {
+  position: relative;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.process-step h3 {
+  margin-top: 10px;
+  font-size: 1.05rem;
+}
+
+.process-step p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.process-num {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
 }

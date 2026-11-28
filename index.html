@@ -10,17 +10,16 @@
     } catch {}
   </script>
   <title>BishiSystems — Desktop Apps, Android Apps &amp; Web Software</title>
-  <meta name="description" content="BishiSystems.com showcases 4 built Desktop and Android apps plus custom Websites, Web Applications, and Apps you can order.">
+  <meta name="description" content="Ready-made Desktop &amp; Android apps (StorePOS, SCleaning, Family Doc, PantryOrder) plus custom Websites, Web Apps and mobile apps built to order by BishiSystems.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BishiSystems — Desktop Apps, Android Apps &amp; Web Software">
   <meta property="og:description" content="Explore our 4 built apps with real screenshots or order a custom Website, Web Application, Desktop App, or Android App.">
   <meta property="og:url" content="https://bishisystems.com/">
   <meta property="og:image" content="https://bishisystems.com/assets/hero-showcase.jpg">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <!--seo-head--><!--/seo-head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
@@ -38,6 +37,7 @@
       <nav class="desktop-nav" aria-label="Primary navigation" data-i18n-aria="a11y.primaryNav">
         <a href="#catalog" data-switch-tab="apps" data-i18n="nav.readyApps">Ready Apps</a>
         <a href="#catalog" data-switch-tab="templates" data-i18n="nav.customOrders">Custom Orders</a>
+        <a href="#process" data-i18n="process.eyebrow">How It Works</a>
       </nav>
 
       <div class="header-actions">
@@ -135,12 +135,13 @@
 
         <div class="hero-frame">
           <img
-            src="/assets/hero-showcase.jpg"
+            src="/assets/hero-showcase.webp"
             alt="BishiSystems software showcase featuring desktop, Android, and web applications"
             data-i18n-alt="hero.imgAlt"
-            width="1280"
-            height="800"
+            width="1376"
+            height="768"
             fetchpriority="high"
+            decoding="async"
           >
         </div>
       </div>
@@ -151,8 +152,8 @@
       <div class="container">
         <div class="catalog-topbar reveal">
           <div>
-            <h2 class="section-title" style="margin-top:0;" data-i18n="catalog.title">Apps &amp; Custom Orders</h2>
-            <p class="section-lead" style="margin-top:6px;" data-i18n="catalog.lead">
+            <h2 class="section-title mt-0" data-i18n="catalog.title">Apps &amp; Custom Orders</h2>
+            <p class="section-lead mt-6" data-i18n="catalog.lead">
               Switch tabs to inspect real Light &amp; Dark app screenshots or custom order templates.
             </p>
           </div>
@@ -167,7 +168,37 @@
           </div>
         </div>
 
-        <div id="catalog-grid" class="cards-4col"></div>
+        <div id="catalog-grid" class="cards-4col"><!--seo-catalog--><!--/seo-catalog--></div>
+      </div>
+    </section>
+
+    <!-- How Ordering Works -->
+    <section id="process" class="section section-tight" aria-labelledby="process-title">
+      <div class="container">
+        <span class="eyebrow" data-i18n="process.eyebrow">How It Works</span>
+        <h2 id="process-title" class="section-title" data-i18n="process.title">From idea to delivery in 4 steps.</h2>
+        <ol class="process-steps">
+          <li class="process-step">
+            <span class="process-num" aria-hidden="true">1</span>
+            <h3 data-i18n="process.s1t">Choose</h3>
+            <p data-i18n="process.s1d">Pick one of the ready apps or the type of custom build you need.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-num" aria-hidden="true">2</span>
+            <h3 data-i18n="process.s2t">Send your request</h3>
+            <p data-i18n="process.s2d">Use the form, WhatsApp, or email — in English, German, or Albanian.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-num" aria-hidden="true">3</span>
+            <h3 data-i18n="process.s3t">Get a quote</h3>
+            <p data-i18n="process.s3d">You receive a clear scope, price, and timeline before any work starts.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-num" aria-hidden="true">4</span>
+            <h3 data-i18n="process.s4t">Delivery</h3>
+            <p data-i18n="process.s4d">Desktop installer, signed Android APK, or a live website — plus support after launch.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -177,7 +208,7 @@
         <div>
           <span class="eyebrow" data-i18n="contact.eyebrow">Order &amp; Contact</span>
           <h2 class="section-title" data-i18n="contact.title">Start your order.</h2>
-          <p class="section-lead" style="margin-bottom:20px;" data-i18n="contact.lead">
+          <p class="section-lead mb-20" data-i18n="contact.lead">
             Message directly via WhatsApp, Email, or the quick form.
           </p>
 
@@ -312,13 +343,16 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" data-i18n="form.submitBtn">Send Order</button>
+            <!-- Spam honeypot: real visitors never see or fill this -->
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <button type="submit" id="quote-submit" class="btn btn-primary" data-i18n="form.submitBtn">Send Order</button>
           </form>
 
-          <div id="form-confirmation" class="form-confirmation" hidden>
+          <div id="form-confirmation" class="form-confirmation" role="status" hidden>
             <div>
-              <strong data-i18n="form.readyTitle">Your message is ready!</strong>
-              <p style="margin:4px 0 0; font-size:0.9rem; color:var(--ink-2);" data-i18n="form.readyLead">
+              <strong id="confirm-title" data-i18n="form.readyTitle">Your message is ready!</strong>
+              <p id="confirm-lead" class="confirm-lead" data-i18n="form.readyLead">
                 Send your order directly to BishiSystems:
               </p>
             </div>
@@ -347,6 +381,8 @@
       <div class="footer-inline-links">
         <a href="https://wa.me/4917662916572" target="_blank" rel="noopener" data-i18n="footer.whatsapp">WhatsApp</a>
         <a href="mailto:contact@bishisystems.com">contact@bishisystems.com</a>
+        <a href="/impressum" data-i18n="footer.imprint">Legal Notice</a>
+        <a href="/datenschutz" data-i18n="footer.privacy">Privacy</a>
       </div>
     </div>
   </footer>
@@ -361,7 +397,7 @@
     </div>
     <div id="product-dialog-body" class="modal-body"></div>
     <div class="modal-footer">
-      <button type="button" id="product-dialog-order" class="btn btn-primary btn-sm">Order This</button>
+      <button type="button" id="product-dialog-order" class="btn btn-primary btn-sm" data-i18n="catalog.orderAppBtn">Order App</button>
       <form method="dialog">
         <button type="submit" class="btn btn-ghost btn-sm" data-i18n="catalog.closeBtn">Close</button>
       </form>
