@@ -1,0 +1,380 @@
+/* Printable & Shareable A4 1-Page Advertising Flyer */
+.flyer-page {
+  min-height: 100svh;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.flyer-controls {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+}
+
+.flyer-controls-inner {
+  max-width: 980px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.flyer-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flyer-picker-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.flyer-picker select {
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.flyer-controls-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.flyer-canvas {
+  padding: clamp(14px, 3vw, 28px) 14px 42px;
+}
+
+/* White luxury A4 sheet (print-accurate contrast even when site UI is dark) */
+.flyer-sheet {
+  width: min(210mm, 100%);
+  min-height: 280mm;
+  margin-inline: auto;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.35);
+  padding: clamp(18px, 3.2vw, 15mm) clamp(18px, 3.2vw, 15mm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flyer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eef2f8;
+}
+
+.flyer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.flyer-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+.flyer-cat-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(91, 79, 233, 0.11);
+  color: #4338ca;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flyer-hero {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+}
+
+@media (min-width: 700px) {
+  .flyer-hero {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.flyer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.flyer-sub {
+  margin: 8px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #334155;
+  font-weight: 500;
+}
+
+.flyer-detail {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.flyer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.flyer-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.flyer-visual {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: stretch;
+  background: linear-gradient(145deg, #f8fafc, #eef2ff);
+  border: 1px solid #dbe4f0;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.flyer-shot {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 210px;
+}
+
+.flyer-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flyer-shot.is-portrait img {
+  width: auto;
+  max-height: 206px;
+  object-fit: contain;
+}
+
+.flyer-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  min-width: 112px;
+}
+
+.flyer-qr-svg svg {
+  width: 92px;
+  height: 92px;
+  display: block;
+}
+
+.flyer-qr-cap {
+  margin-top: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #334155;
+  max-width: 100px;
+  line-height: 1.25;
+}
+
+.flyer-columns {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 660px) {
+  .flyer-columns {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.flyer-panel {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 13px 15px;
+}
+
+.flyer-panel h2 {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4338ca;
+  font-family: var(--font-mono);
+}
+
+.flyer-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: #1e293b;
+}
+
+.flyer-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.38;
+}
+
+.flyer-bullets li::before {
+  content: '✓';
+  color: #059669;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.flyer-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  counter-reset: step;
+  font-size: 0.83rem;
+  color: #1e293b;
+}
+
+.flyer-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.flyer-steps li::before {
+  content: counter(step);
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #5b4fe9;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  display: grid;
+  place-items: center;
+}
+
+.flyer-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.flyer-foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 2px solid #eef2f8;
+  font-size: 0.84rem;
+  color: #334155;
+}
+
+.flyer-foot strong {
+  color: #0f172a;
+}
+
+@page {
+  size: A4;
+  margin: 8mm;
+}
+
+@media print {
+  .flyer-controls {
+    display: none !important;
+  }
+
+  .flyer-page {
+    background: #ffffff !important;
+  }
+
+  .flyer-canvas {
+    padding: 0 !important;
+  }
+
+  .flyer-sheet {
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 4mm;
+    border-radius: 0;
+  }
+
+  .flyer-hero {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .flyer-columns {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}

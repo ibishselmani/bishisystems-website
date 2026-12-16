@@ -38,7 +38,8 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation" data-i18n-aria="a11y.primaryNav">
-        <a href="#catalog" data-switch-tab="apps" data-i18n="nav.readyApps">Ready Apps</a>
+        <a href="#catalog" data-switch-tab="business" data-i18n="nav.businessApps">Business &amp; Web</a>
+        <a href="#catalog" data-switch-tab="personal" data-i18n="nav.personalApps">Family &amp; Study</a>
         <a href="#catalog" data-switch-tab="templates" data-i18n="nav.customOrders">Custom Orders</a>
         <a href="#process" data-i18n="process.eyebrow">How It Works</a>
       </nav>
@@ -108,9 +109,10 @@
         </div>
 
         <ul class="Drawer-links">
-          <li><a href="#catalog" data-switch-tab="apps"><span data-i18n="nav.readyAppsCount">Ready Apps (4)</span> <span>→</span></a></li>
+          <li><a href="#catalog" data-switch-tab="business"><span data-i18n="nav.businessCount">Business &amp; Web (7)</span> <span>→</span></a></li>
+          <li><a href="#catalog" data-switch-tab="personal"><span data-i18n="nav.personalCount">Family &amp; Study (5)</span> <span>→</span></a></li>
           <li><a href="#catalog" data-switch-tab="templates"><span data-i18n="nav.customOrdersCount">Custom Orders (4)</span> <span>→</span></a></li>
-          <li><a href="#contact"><span data-i18n="nav.contactOrder">Contact &amp; Order</span> <span>→</span></a></li>
+          <li><a href="#contact"><span data-i18n="nav.contactOrder">Contact</span> <span>→</span></a></li>
         </ul>
 
         <div class="Drawer-footer">
@@ -137,7 +139,7 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#catalog" class="btn btn-primary" data-switch-tab="apps" data-i18n="hero.ctaApps">Ready Apps</a>
+            <a href="#catalog" class="btn btn-primary" data-switch-tab="business" data-i18n="hero.ctaApps">Explore Apps (12)</a>
             <a href="#catalog" class="btn btn-secondary" data-switch-tab="templates" data-i18n="hero.ctaOrders">Custom Orders</a>
           </div>
         </div>
@@ -170,13 +172,23 @@
           </div>
 
           <div class="segmented-tabs" role="tablist" aria-label="Catalog view">
-            <button type="button" id="tab-apps" class="seg-tab" role="tab" aria-selected="true" data-tab="apps" data-i18n="catalog.tabApps">
-              Ready Apps (4)
+            <button type="button" id="tab-business" class="seg-tab" role="tab" aria-selected="true" data-tab="business" data-i18n="catalog.tabBusiness">
+              Business &amp; Web (7)
+            </button>
+            <button type="button" id="tab-personal" class="seg-tab" role="tab" aria-selected="false" data-tab="personal" data-i18n="catalog.tabPersonal">
+              Family &amp; Study (5)
             </button>
             <button type="button" id="tab-templates" class="seg-tab" role="tab" aria-selected="false" data-tab="templates" data-i18n="catalog.tabTemplates">
               Custom Orders (4)
             </button>
           </div>
+        </div>
+
+        <div class="platform-filters" role="group" aria-label="Filter by platform" data-i18n-aria="a11y.platformFilter">
+          <button type="button" class="filter-pill" data-platform="all" aria-pressed="true" data-i18n="catalog.filterAll">All</button>
+          <button type="button" class="filter-pill" data-platform="desktop" aria-pressed="false" data-i18n="catalog.filterDesktop">Desktop</button>
+          <button type="button" class="filter-pill" data-platform="android" aria-pressed="false" data-i18n="catalog.filterAndroid">Android</button>
+          <button type="button" class="filter-pill" data-platform="web" aria-pressed="false" data-i18n="catalog.filterWeb">Web / PWA</button>
         </div>
 
         <div id="catalog-grid" class="cards-4col"><!--seo-catalog--><!--/seo-catalog--></div>
@@ -334,9 +346,10 @@
                 data-error="type-error"
               >
                 <option value="" data-i18n="form.typeSelect">Select an option...</option>
-                <option value="built-app" data-i18n="form.typeOptBuilt">Built App (StorePOS / SCleaning / Family Doc / PantryOrder)</option>
+                <option value="business-app" data-i18n="form.typeOptBusiness">Business Desktop / Android App (StorePOS / SCleaning / Belegwerk / PantryOrder)</option>
+                <option value="web-pwa" data-i18n="form.typeOptWebPwa">Web Portal or PWA (QR Menu / Booking / Offer Maker)</option>
+                <option value="personal-app" data-i18n="form.typeOptPersonal">Family &amp; Study App (Family Doc / SnapStudy / QuranFlow / Savor / QuickCapture)</option>
                 <option value="business-website" data-i18n="form.typeOptWeb">Business Website</option>
-                <option value="web-app" data-i18n="form.typeOptWebApp">Web Application</option>
                 <option value="custom-app" data-i18n="form.typeOptCustom">Custom Desktop or Android App</option>
               </select>
               <div id="type-error" class="error-msg">
@@ -417,7 +430,9 @@
     </div>
     <div id="product-dialog-body" class="modal-body"></div>
     <div class="modal-footer">
-      <button type="button" id="product-dialog-order" class="btn btn-primary btn-sm" data-i18n="catalog.orderAppBtn">Order App</button>
+      <a id="product-dialog-flyer" href="/flyer" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="catalog.flyerBtn" hidden>Promo Flyer</a>
+      <a id="product-dialog-demo" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="catalog.demoBtn" hidden>Live Demo ↗</a>
+      <button type="button" id="product-dialog-order" class="btn btn-primary btn-sm" data-i18n="catalog.orderAppBtn">I'm Interested</button>
       <form method="dialog">
         <button type="submit" class="btn btn-ghost btn-sm" data-i18n="catalog.closeBtn">Close</button>
       </form>

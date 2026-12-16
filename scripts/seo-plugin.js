@@ -61,7 +61,12 @@ function headTags(lang) {
         name: app.title,
         description: app.summary,
         applicationCategory: 'BusinessApplication',
-        operatingSystem: app.category === 'desktop' ? 'Windows, Linux' : 'Android',
+        operatingSystem:
+          app.category === 'desktop'
+            ? 'Windows, Linux'
+            : app.category === 'web'
+              ? 'Web, Android, iOS, Windows'
+              : 'Android',
         image: ORIGIN + (app.lightImage || app.darkImage),
         publisher: { '@id': `${ORIGIN}/#org` },
       })),
@@ -148,7 +153,9 @@ export function seoPages() {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
-        return /(^|[\\/])index\.html$/.test(ctx.filename) ? renderLang(applySiteMode(html), 'en') : html;
+        if (/(^|[\\/])index\.html$/.test(ctx.filename)) return renderLang(applySiteMode(html), 'en');
+        if (/(^|[\\/])flyer\.html$/.test(ctx.filename)) return applySiteMode(html);
+        return html;
       },
     },
     async closeBundle() {

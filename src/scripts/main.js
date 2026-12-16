@@ -283,11 +283,14 @@ function initDialogEnhancements() {
 // 4. Unified 4-Column Tabbed Storefront & Screenshot Viewer Modal
 // ============================================================================
 function createStorefront() {
-  let activeTab = 'apps';
+  let activeTab = 'business';
+  let activePlatform = 'all';
   let selectedItemId = null;
 
-  const tabAppsBtn = document.getElementById('tab-apps');
+  const tabBusinessBtn = document.getElementById('tab-business');
+  const tabPersonalBtn = document.getElementById('tab-personal');
   const tabTemplatesBtn = document.getElementById('tab-templates');
+  const filterBtns = document.querySelectorAll('.filter-pill[data-platform]');
   const catalogGrid = document.getElementById('catalog-grid');
   const navSwitchLinks = document.querySelectorAll('.desktop-nav [data-switch-tab]');
 
@@ -298,6 +301,8 @@ function createStorefront() {
   const productDialog = document.getElementById('product-dialog');
   const productDialogTitle = document.getElementById('product-dialog-title');
   const productDialogBody = document.getElementById('product-dialog-body');
+  const productDialogFlyer = document.getElementById('product-dialog-flyer');
+  const productDialogDemo = document.getElementById('product-dialog-demo');
   const productDialogOrderBtn = document.getElementById('product-dialog-order');
 
   let activeModalItemId = null;
@@ -332,8 +337,9 @@ function createStorefront() {
   window.addEventListener('site-theme-change', syncCardThumbThemes);
 
   function setActiveTab(tab) {
-    activeTab = tab === 'templates' ? 'templates' : 'apps';
-    tabAppsBtn?.setAttribute('aria-selected', String(activeTab === 'apps'));
+    activeTab = ['business', 'personal', 'templates'].includes(tab) ? tab : 'business';
+    tabBusinessBtn?.setAttribute('aria-selected', String(activeTab === 'business'));
+    tabPersonalBtn?.setAttribute('aria-selected', String(activeTab === 'personal'));
     tabTemplatesBtn?.setAttribute('aria-selected', String(activeTab === 'templates'));
 
     navSwitchLinks.forEach((link) => {
@@ -347,6 +353,14 @@ function createStorefront() {
     renderGrid();
   }
 
+  function setPlatformFilter(platform) {
+    activePlatform = ['all', 'desktop', 'android', 'web'].includes(platform) ? platform : 'all';
+    filterBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-platform') === activePlatform));
+    });
+    renderGrid();
+  }
+
   function selectForOrder(id) {
     const item = ALL_CATALOG_ITEMS.find((entry) => entry.id === id);
     if (!item) return;
@@ -355,12 +369,14 @@ function createStorefront() {
     syncSelectedUI();
 
     if (quoteScopeSelect) {
-      if (BUILT_APPS.some((b) => b.id === item.id)) {
-        quoteScopeSelect.value = 'built-app';
+      if (item.category === 'web' || item.category === 'web-app') {
+        quoteScopeSelect.value = 'web-pwa';
+      } else if (item.group === 'personal') {
+        quoteScopeSelect.value = 'personal-app';
+      } else if (item.group === 'business') {
+        quoteScopeSelect.value = 'business-app';
       } else if (item.category === 'web-page') {
         quoteScopeSelect.value = 'business-website';
-      } else if (item.category === 'web-app') {
-        quoteScopeSelect.value = 'web-app';
       } else {
         quoteScopeSelect.value = 'custom-app';
       }
@@ -618,8 +634,27 @@ function createStorefront() {
 
     productDialogBody.append(summary, highlights, pills);
 
+    const isTpl = ORDER_TEMPLATES.some((tpl) => tpl.id === item.id);
+
+    if (productDialogFlyer) {
+      if (isTpl) {
+        productDialogFlyer.hidden = true;
+      } else {
+        productDialogFlyer.href = `/flyer?app=${encodeURIComponent(item.id)}&lang=${currentLang}`;
+        productDialogFlyer.hidden = false;
+      }
+    }
+
+    if (productDialogDemo) {
+      if (item.demoUrl) {
+        productDialogDemo.href = item.demoUrl;
+        productDialogDemo.hidden = false;
+      } else {
+        productDialogDemo.hidden = true;
+      }
+    }
+
     if (productDialogOrderBtn) {
-      const isTpl = ORDER_TEMPLATES.some((tpl) => tpl.id === item.id);
       productDialogOrderBtn.textContent = isTpl ? t('catalog.orderCustomBtn') : t('catalog.orderAppBtn');
     }
 
@@ -632,11 +667,23 @@ function createStorefront() {
   function renderGrid() {
     if (!catalogGrid) return;
     catalogGrid.innerHTML = '';
-    const isTemplate = activeTab === 'templates';
-    const rawItems = isTemplate ? ORDER_TEMPLATES : BUILT_APPS;
+    const sourceItems = activeTab === 'templates' ? ORDER_TEMPLATES : BUILT_APPS.filter((entry) => entry.group === activeTab);
+    const filtered =
+      activePlatform === 'all'
+        ? sourceItems
+        : sourceItems.filter((entry) => (entry.platformTags || [entry.category]).includes(activePlatform));
 
-    for (const rawItem of rawItems) {
+    if (filtered.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'catalog-empty';
+      empty.textContent = t('catalog.emptyFilter');
+      catalogGrid.append(empty);
+      return;
+    }
+
+    for (const rawItem of filtered) {
       const item = localizeItem(rawItem, currentLang);
+      const isTpl = ORDER_TEMPLATES.some((tpl) => tpl.id === item.id);
       const card = document.createElement('article');
       card.className = 'product-card';
 
@@ -666,7 +713,6 @@ function createStorefront() {
               : t('catalog.screensBadge', { n: count })
             : t('catalog.previewBadge');
         thumbBtn.append(badgeCount);
-        // The accessible name starts with the visible badge text (WCAG "label in name").
         thumbBtn.setAttribute('aria-label', `${badgeCount.textContent} – ${t('catalog.previewBtn')} ${item.title}`);
         thumbBtn.addEventListener('click', () => openProductModal(item.id));
         top.append(thumbBtn);
@@ -700,6 +746,34 @@ function createStorefront() {
         top.append(price);
       }
 
+      const footer = document.createElement('div');
+      footer.className = 'product-card-foot';
+
+      if (!isTpl) {
+        const quickRow = document.createElement('div');
+        quickRow.className = 'card-quick-links';
+
+        const flyerLink = document.createElement('a');
+        flyerLink.href = `/flyer?app=${encodeURIComponent(item.id)}&lang=${currentLang}`;
+        flyerLink.target = '_blank';
+        flyerLink.rel = 'noopener';
+        flyerLink.className = 'card-mini-link';
+        flyerLink.textContent = t('catalog.flyerBtn');
+        quickRow.append(flyerLink);
+
+        if (item.demoUrl) {
+          const demoLink = document.createElement('a');
+          demoLink.href = item.demoUrl;
+          demoLink.target = '_blank';
+          demoLink.rel = 'noopener';
+          demoLink.className = 'card-mini-link is-demo';
+          demoLink.textContent = t('catalog.demoBtn');
+          quickRow.append(demoLink);
+        }
+
+        footer.append(quickRow);
+      }
+
       const actions = document.createElement('div');
       actions.className = 'product-actions';
 
@@ -716,13 +790,21 @@ function createStorefront() {
       orderBtn.addEventListener('click', () => selectForOrder(item.id));
 
       actions.append(detailsBtn, orderBtn);
-      card.append(top, actions);
+      footer.append(actions);
+      card.append(top, footer);
       catalogGrid.append(card);
     }
   }
 
-  tabAppsBtn?.addEventListener('click', () => setActiveTab('apps'));
+  tabBusinessBtn?.addEventListener('click', () => setActiveTab('business'));
+  tabPersonalBtn?.addEventListener('click', () => setActiveTab('personal'));
   tabTemplatesBtn?.addEventListener('click', () => setActiveTab('templates'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setPlatformFilter(btn.getAttribute('data-platform'));
+    });
+  });
 
   document.querySelectorAll('[data-switch-tab]').forEach((el) => {
     el.addEventListener('click', () => {
@@ -749,8 +831,21 @@ function createStorefront() {
     }
   });
 
-  setActiveTab('apps');
+  function openFromHash() {
+    const m = location.hash.match(/^#app=([a-z0-9-]+)$/i);
+    if (!m) return;
+    const target = ALL_CATALOG_ITEMS.find((entry) => entry.id === m[1]);
+    if (!target) return;
+    setPlatformFilter('all');
+    setActiveTab(target.group || 'business');
+    openProductModal(target.id);
+  }
+
+  window.addEventListener('hashchange', openFromHash);
+
+  setActiveTab('business');
   syncSelectedUI();
+  openFromHash();
 
   return {
     getSelectedItemLabel: () => {

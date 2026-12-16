@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <!--preview-only--><meta name="robots" content="noindex, nofollow"><!--/preview-only-->
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>Promo Flyer — BishiSystems</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/src/styles/flyer.css">
+</head>
+<body class="flyer-page">
+  <div class="flyer-controls" role="region" aria-label="Flyer controls">
+    <div class="flyer-controls-inner">
+      <a id="flyer-back" href="/" class="btn btn-secondary btn-sm">← Back to BishiSystems</a>
+
+      <label class="flyer-picker">
+        <span id="flyer-select-label" class="flyer-picker-label">Choose App</span>
+        <select id="flyer-app-select" aria-labelledby="flyer-select-label"></select>
+      </label>
+
+      <div class="flyer-controls-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-btn" data-lang="sq" aria-pressed="false">SQ</button>
+        </div>
+
+        <button type="button" id="flyer-print-btn" class="btn btn-primary btn-sm">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="flyer-canvas">
+    <article id="flyer-sheet" class="flyer-sheet" aria-live="polite"></article>
+  </main>
+
+  <script type="module" src="/src/scripts/flyer.js"></script>
+</body>
+</html>

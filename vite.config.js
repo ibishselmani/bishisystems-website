@@ -25,6 +25,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: page('index.html'),
+        flyer: page('flyer.html'),
         // Legal pages go live only together with the official launch (see src/data/site.js).
         ...(SITE.previewMode
           ? {}

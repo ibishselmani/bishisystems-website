@@ -7,28 +7,27 @@ export const BRAND = {
   whatsappDisplay: '+49 176 6291 6572',
 
   // Contact form delivery. Leave `endpoint` empty to keep only the WhatsApp / email-app flow.
-  //   Web3Forms: endpoint 'https://api.web3forms.com/submit' + accessKey from web3forms.com
-  //   Formspree: endpoint 'https://formspree.io/f/<form-id>' and no accessKey
-  // When enabling, name the provider in the privacy policy (datenschutz.html, section 5).
   form: {
     endpoint: '',
     accessKey: '',
   },
 
   // Cookieless analytics (Plausible, or a self-hosted compatible script). Empty = off.
-  // When enabling, add it to the privacy policy (datenschutz.html, section 6).
   analytics: {
     plausibleDomain: '',
     scriptSrc: '',
   },
 };
 
-// Optional per item: add `priceFrom: '€499'` to show "From €499" on its card and in its details.
-
 export const BUILT_APPS = [
+  // ========================================================================
+  // Group A: Business & Web Apps (7)
+  // ========================================================================
   {
     id: 'storepos',
+    group: 'business',
     category: 'desktop',
+    platformTags: ['desktop'],
     categoryLabel: 'Desktop App',
     badge: 'In Testing',
     badgeTone: 'brand',
@@ -74,7 +73,9 @@ export const BUILT_APPS = [
   },
   {
     id: 'scleaning-suite',
+    group: 'business',
     category: 'android',
+    platformTags: ['android', 'web'],
     categoryLabel: 'Android + Web',
     badge: 'In Testing',
     badgeTone: 'brand',
@@ -125,48 +126,169 @@ export const BUILT_APPS = [
     ],
   },
   {
-    id: 'family-doc-assistant',
-    category: 'android',
-    categoryLabel: 'Android App',
-    badge: 'In Testing',
-    badgeTone: 'cyan',
-    title: 'Family Doc Assistant',
-    availability: 'In Development · Testing',
-    delivery: 'Direct Android APK',
-    deliveryNote: 'Direct Android APK · 100% On-Device Storage, No Account Required',
+    id: 'qr-menu',
+    group: 'business',
+    category: 'web',
+    platformTags: ['web'],
+    categoryLabel: 'Web + QR System',
+    badge: 'Live Demo',
+    badgeTone: 'emerald',
+    title: 'QR Menu',
+    availability: 'In Testing · Live Demo',
+    delivery: 'Hosted Digital Menu + QR Cards',
+    deliveryNote: 'Mobile menu with PIN owner editor, printable A4 QR table cards, zero cookies & zero tracking',
+    demoUrl: 'https://menu.bishisystems.com/',
     summary:
-      'Private offline Android organizer for family paperwork, official letters, deadlines, and checklists in English, German & Albanian. Scan multi-page documents and build one-tap PDF packs with zero cloud accounts.',
+      'Instant multilingual digital menu for cafés and restaurants — no app download, no cookies, no tracking. Guests scan a table QR code while owners update items and prices from their phone with a PIN.',
     detailsText:
-      'Keep passports, contracts, health records, school forms, and official letters organized completely offline on your own phone. Scan paper letters with automatic edge detection, track upcoming renewals and tasks, and bundle required papers into one compressed "Send Pack" PDF — protected with PIN/fingerprint lock in Light & Dark modes.',
+      'Built for cafés, bakeries, and restaurants across Germany and the Balkans. Supports German, Albanian, Macedonian, and English with EUR/MKD currency formatting, full allergen & German Zusatzstoffe legends, halal/vegan dietary filters, optional WhatsApp table orders, a mobile owner PIN editor with undo, and printable QR table cards.',
     highlights: [
-      '100% on-device private storage with no cloud account or tracking required',
-      'Clean Today/Tasks, Scan & Documents workflow with full Light & Dark modes',
-      'Multi-page edge-detection camera scanner & on-device letter reading',
-      'One-tap compressed "Send Pack" PDF export with cover page and attachments',
-      'Full English, Deutsch & Shqip interface protected by PIN or fingerprint lock',
+      'Instant phone menu in 4 languages (DE · SQ · MK · EN) with EUR & MKD currencies',
+      'Full EU allergens, German Zusatzstoffe legend & Halal/Vegan/Gluten-Free filter pills',
+      'Live owner editor with 8-digit PIN, one-tap sold-out toggle & undo button',
+      'Built-in QR code & printable A4 table card generator (?table parameter support)',
+      '100% cookie-free & GDPR-safe — no analytics trackers or outside ad scripts',
     ],
-    techStack: ['Android / Kotlin', 'On-Device OCR', 'PDF Pack Builder', 'EN · DE · SQ'],
-    lightImage: '/img/apps/familydoc-docs-light.webp',
-    darkImage: '/img/apps/familydoc-docs-dark.webp',
+    techStack: ['Static Web', 'DE · SQ · MK · EN', 'QR Studio', 'Zero Cookies'],
+    lightImage: '/img/apps/qrmenu-guest.webp',
+    darkImage: '/img/apps/qrmenu-guest.webp',
     cardPortrait: true,
     screenshots: [
       {
-        lightSrc: '/img/apps/familydoc-docs-light.webp',
-        darkSrc: '/img/apps/familydoc-docs-dark.webp',
-        caption: 'Documents & Categories — IDs, housing, health, and official letters organized locally',
+        src: '/img/apps/qrmenu-guest.webp',
+        caption: 'Guest Mobile Menu — categories, dietary filters, allergen codes & instant search',
         portrait: true,
       },
       {
-        lightSrc: '/img/apps/familydoc-tasks-light.webp',
-        darkSrc: '/img/apps/familydoc-tasks-dark.webp',
-        caption: 'Today & Tasks — quick actions, family deadlines, and checklists offline',
+        src: '/img/apps/qrmenu-cards.webp',
+        caption: 'QR Studio — generate custom SVG/PNG QR codes & printable A4 table tent cards',
+        portrait: false,
+      },
+    ],
+  },
+  {
+    id: 'booking',
+    group: 'business',
+    category: 'web',
+    platformTags: ['web'],
+    categoryLabel: 'Web + Owner PWA',
+    badge: 'Live Demo',
+    badgeTone: 'emerald',
+    title: 'BishiSystems Booking',
+    availability: 'In Testing · Live Demo',
+    delivery: 'Multi-Language Booking Portal + Owner PWA',
+    deliveryNote: 'Fast web booking portal with installable Owner Calendar PWA & WhatsApp confirmations',
+    demoUrl: 'https://book.bishisystems.com/',
+    summary:
+      'Online appointment booking portal for barbershops, salons, clinics, and service studios. Includes instant time-slot picking, WhatsApp booking confirmations, and an installable Owner PWA.',
+    detailsText:
+      'Designed so local service businesses never lose bookings to missed phone calls. Customers pick a service, date, and free time slot in seconds — in German, Albanian, Macedonian, or English with EUR, MKD, or ALL currencies — while owners manage staff calendars, vacation blocks, and instant WhatsApp confirmations from an installable PWA.',
+    highlights: [
+      'Clean 3-step customer flow: choose service, pick date/time & confirm without accounts',
+      'Supports 4 languages (DE · SQ · MK · EN) & 3 currencies (EUR · MKD · ALL Lek)',
+      'Installable Owner PWA to view daily schedule, add walk-ins & manage holidays',
+      'One-tap WhatsApp confirmation templates for clients and staff',
+      'Zero cookies & zero ad trackers — built strictly privacy-first for Germany & Balkans',
+    ],
+    techStack: ['React / TypeScript', 'Owner PWA', 'DE · SQ · MK · EN', 'GDPR-First'],
+    lightImage: '/img/apps/booking-hub.webp',
+    darkImage: '/img/apps/booking-hub.webp',
+    cardPortrait: false,
+    screenshots: [
+      {
+        src: '/img/apps/booking-hub.webp',
+        caption: 'Demo Hub — Germany, North Macedonia & Albania presets with custom branding',
+        portrait: false,
+      },
+      {
+        src: '/img/apps/booking-salon.webp',
+        caption: 'Mobile Booking Flow — service selection, live durations & instant date picking',
         portrait: true,
       },
     ],
   },
   {
+    id: 'offer-maker',
+    group: 'business',
+    category: 'web',
+    platformTags: ['web'],
+    categoryLabel: 'Offline Web PWA',
+    badge: 'Live Demo',
+    badgeTone: 'emerald',
+    title: 'Offer Maker',
+    availability: 'In Testing · Live Demo',
+    delivery: 'Installable Offline PWA + License Key',
+    deliveryNote: 'Works offline in any browser with IndexedDB storage, 3 PDF themes & Ed25519 license key',
+    demoUrl: 'https://offer.bishisystems.com/#/demo/de',
+    summary:
+      'Offline-first quote & estimate PDF maker built for tradespeople and small businesses. Create professional multi-currency PDFs with automatic tax rules, 3 clean templates, and instant WhatsApp sharing.',
+    detailsText:
+      'Made for electricians, painters, cleaners, and tradespeople who want crisp quotes on the job without internet or monthly cloud subscriptions. All customer data stays on your device inside IndexedDB, calculates § 19 UStG, 19%, or 18% VAT accurately in cents, renders crisp A4 PDFs across 3 themes, and exports JSON backups anytime.',
+    highlights: [
+      '100% offline-first PWA — works even on job sites with zero mobile reception',
+      'DE, SQ, MK & EN languages with § 19 UStG (Kleinunternehmer), 19%, 18% or custom VAT',
+      '3 signature A4 PDF layouts with live preview, quote status tracking & item catalog',
+      'Share quotes directly via WhatsApp text, system Share sheet, or clean PDF download',
+      'Private on-device IndexedDB storage + encrypted-style offline Ed25519 activation key',
+    ],
+    techStack: ['Offline PWA', 'React PDF', 'IndexedDB', 'DE · SQ · MK · EN'],
+    lightImage: '/img/apps/offermaker-main-light.webp',
+    darkImage: '/img/apps/offermaker-main-light.webp',
+    cardPortrait: false,
+    screenshots: [
+      {
+        src: '/img/apps/offermaker-main-light.webp',
+        caption: 'Quotes Overview — acceptance rate, open totals, status filters & one-click backup',
+        portrait: false,
+      },
+      {
+        src: '/img/apps/offermaker-editor-light.webp',
+        caption: 'Live Quote & PDF Builder — tax calculation, discounts & instant A4 PDF preview',
+        portrait: false,
+      },
+    ],
+  },
+  {
+    id: 'belegwerk',
+    group: 'business',
+    category: 'desktop',
+    platformTags: ['desktop'],
+    categoryLabel: 'Desktop App',
+    badge: 'In Testing',
+    badgeTone: 'brand',
+    title: 'Belegwerk',
+    availability: 'In Development · Testing',
+    delivery: 'Direct Desktop Installer',
+    deliveryNote: 'Offline German E-Rechnung Desktop Software (Windows & Linux · KoSIT Built-In)',
+    summary:
+      'Offline German e-invoicing desktop app for XRechnung 3.0.2 and ZUGFeRD 2.4. Validate incoming invoices against official KoSIT rules, visualize XML as readable documents, create compliant invoices, and archive per GoBD.',
+    detailsText:
+      'Built specifically for German businesses meeting the 2025–2028 E-Rechnung mandate without sending sensitive financial data to cloud servers. Belegwerk runs a local Java KoSIT validation engine inside a fast Tauri desktop app — supporting inbox validation, GoBD-hashed archiving, customer/article books, quotes, dunning, recurring invoices, and DATEV export.',
+    highlights: [
+      'Receive, inspect & validate XRechnung 3.0.2 and ZUGFeRD 2.4 offline via official KoSIT rules',
+      'Create compliant B2B & B2G invoices (Leitweg-ID, § 19 UStG, down-payments & credits)',
+      'Hash-chained GoBD 10-year archive verification & encrypted full-company backups',
+      'Pro tools included: quotes, recurring billing, payment dunning & DATEV CSV export',
+      'All company, bank & customer data stays strictly offline on your own computer',
+    ],
+    techStack: ['Tauri 2 + Rust', 'KoSIT Engine', 'XRechnung 3.0.2', 'ZUGFeRD 2.4'],
+    lightImage: '/img/apps/belegwerk-inbox-light.webp',
+    darkImage: '/img/apps/belegwerk-inbox-dark.webp',
+    cardPortrait: false,
+    screenshots: [
+      {
+        lightSrc: '/img/apps/belegwerk-inbox-light.webp',
+        darkSrc: '/img/apps/belegwerk-inbox-dark.webp',
+        caption: 'Belegwerk E-Invoice Inbox — instant KoSIT validation, readable previews & status tracking',
+        portrait: false,
+      },
+    ],
+  },
+  {
     id: 'pantry-order',
+    group: 'business',
     category: 'android',
+    platformTags: ['android'],
     categoryLabel: 'Android App',
     badge: 'In Testing',
     badgeTone: 'cyan',
@@ -204,17 +326,229 @@ export const BUILT_APPS = [
       },
     ],
   },
+
+  // ========================================================================
+  // Group B: Family, Study & Personal Apps (5)
+  // ========================================================================
+  {
+    id: 'family-doc-assistant',
+    group: 'personal',
+    category: 'android',
+    platformTags: ['android'],
+    categoryLabel: 'Android App',
+    badge: 'In Testing',
+    badgeTone: 'cyan',
+    title: 'Family Doc Assistant',
+    availability: 'In Development · Testing',
+    delivery: 'Direct Android APK',
+    deliveryNote: 'Direct Android APK · 100% On-Device Storage, Privacy-First (v0.67)',
+    summary:
+      'Private offline Android organizer for family paperwork, official letters, deadlines, and checklists in English, German & Albanian. Scan multi-page documents and build one-tap PDF packs with zero cloud accounts.',
+    detailsText:
+      'Keep passports, contracts, health records, school forms, and official letters organized completely offline on your own phone. Scan paper letters with edge detection, organize tasks by family member, export compressed "Send Pack" PDFs, and protect personal data behind strict tap-gated privacy & PIN/biometric locks.',
+    highlights: [
+      '100% on-device private storage — nothing leaves your phone without an explicit tap',
+      'Clean Today/Tasks, Scan & Documents workflow with full Light & Dark modes',
+      'Multi-page edge-detection camera scanner & on-device letter reading',
+      'One-tap compressed "Send Pack" PDF export with cover page and attachments',
+      'Full English, Deutsch & Shqip interface protected by PIN or fingerprint lock',
+    ],
+    techStack: ['Android / Kotlin', 'On-Device OCR', 'PDF Pack Builder', 'EN · DE · SQ'],
+    lightImage: '/img/apps/familydoc-docs-light.webp',
+    darkImage: '/img/apps/familydoc-docs-dark.webp',
+    cardPortrait: true,
+    screenshots: [
+      {
+        lightSrc: '/img/apps/familydoc-docs-light.webp',
+        darkSrc: '/img/apps/familydoc-docs-dark.webp',
+        caption: 'Documents & Categories — IDs, housing, health, and official letters organized locally',
+        portrait: true,
+      },
+      {
+        lightSrc: '/img/apps/familydoc-tasks-light.webp',
+        darkSrc: '/img/apps/familydoc-tasks-dark.webp',
+        caption: 'Today & Tasks — quick actions, family deadlines, and checklists offline',
+        portrait: true,
+      },
+    ],
+  },
+  {
+    id: 'snapstudy',
+    group: 'personal',
+    category: 'android',
+    platformTags: ['android'],
+    categoryLabel: 'Android App',
+    badge: 'In Testing',
+    badgeTone: 'brand',
+    title: 'SnapStudy',
+    availability: 'In Development · Testing',
+    delivery: 'Direct Android APK',
+    deliveryNote: 'Direct Android APK · Frosted-Glass Material 3 Study Companion',
+    summary:
+      'Turn textbook pages into clear summaries, flashcards, and quizzes right on your phone. Features Leitner spaced repetition, exam countdowns, study streaks, and offline Text-to-Speech read-aloud.',
+    detailsText:
+      'Photograph 1–3 book pages and turn them into concise bullet summaries and 5–10 flashcards organized cleanly by school subject. Practice cards with Leitner boxes (1–5), generate offline 4-choice quizzes, export lessons as PDF, listen hands-free via offline Text-to-Speech in English, German, or Albanian, and track daily streaks up to exam day.',
+    highlights: [
+      'Frosted-glass Material 3 design with Light & Dark themes tuned per subject',
+      'Photograph book pages into structured lesson summaries & Leitner flashcards',
+      'Offline 4-answer quizzes, Full Exam mode & readiness progress bar',
+      'Exam countdown alerts, daily study streaks & offline Text-to-Speech read-aloud',
+      'Export any lesson to PDF + full local ZIP backup & restore with zero accounts',
+    ],
+    techStack: ['Android / Kotlin', 'Material 3 Glass', 'Leitner System', 'Offline TTS'],
+    lightImage: '/img/apps/snapstudy-home-light.webp',
+    darkImage: '/img/apps/snapstudy-home-dark.webp',
+    cardPortrait: true,
+    screenshots: [
+      {
+        lightSrc: '/img/apps/snapstudy-home-light.webp',
+        darkSrc: '/img/apps/snapstudy-home-dark.webp',
+        caption: 'SnapStudy Home — subject tiles, daily study streak & upcoming exam countdowns',
+        portrait: true,
+      },
+      {
+        lightSrc: '/img/apps/snapstudy-subject-light.webp',
+        darkSrc: '/img/apps/snapstudy-subject-dark.webp',
+        caption: 'Subject Workspace — Readiness meter, Practice, Quiz, Full Exam & saved lessons',
+        portrait: true,
+      },
+      {
+        lightSrc: '/img/apps/snapstudy-lesson-light.webp',
+        darkSrc: '/img/apps/snapstudy-lesson-dark.webp',
+        caption: 'Lesson View — crisp bullet summaries, "Explain More" & offline voice read-aloud',
+        portrait: true,
+      },
+    ],
+  },
+  {
+    id: 'quranflow',
+    group: 'personal',
+    category: 'android',
+    platformTags: ['android', 'web'],
+    categoryLabel: 'Android + Web',
+    badge: 'In Testing',
+    badgeTone: 'emerald',
+    title: 'QuranFlow',
+    availability: 'In Development · Testing',
+    delivery: 'Direct Android APK + Web',
+    deliveryNote: 'Direct Android APK & Browser App · 100% Ad-Free Learning',
+    summary:
+      'Clean, ad-free Quran learning app for word-by-word meanings, Arabic letters, and color-coded Tajweed rules. Built for calm daily reading, prayer surahs, and beginner practice in Light & Dark modes.',
+    detailsText:
+      'Designed for learners and families wanting a distraction-free way to read and understand the Quran. Combines the 25 essential prayer surahs and full 114-surah navigation with audio recitation, adjustable speed, word-by-word meanings, Arabic alphabet letter forms, and clear Tajweed color explanations.',
+    highlights: [
+      'Word-by-word meanings & full translations with clean, readable Arabic script',
+      'Color-coded Tajweed rules with practical mistake warnings for learners',
+      'Interactive Arabic alphabet & letter shapes lesson modules for beginners',
+      'Audio recitation playback with speed control & automatic verse repeat',
+      '100% ad-free & calm Light + Dark reading experience on Android and Web',
+    ],
+    techStack: ['React + Capacitor', 'Android APK', 'Word-by-Word', 'Tajweed Rules'],
+    lightImage: '/img/apps/quranflow-home-light.webp',
+    darkImage: '/img/apps/quranflow-home-dark.webp',
+    cardPortrait: true,
+    screenshots: [
+      {
+        lightSrc: '/img/apps/quranflow-home-light.webp',
+        darkSrc: '/img/apps/quranflow-home-dark.webp',
+        caption: 'QuranFlow Home — prayer surahs, recitation speed controls & Tajweed guide',
+        portrait: true,
+      },
+    ],
+  },
+  {
+    id: 'savor',
+    group: 'personal',
+    category: 'android',
+    platformTags: ['android'],
+    categoryLabel: 'Android App',
+    badge: 'In Testing',
+    badgeTone: 'brand',
+    title: 'Savor Recipes',
+    availability: 'In Development · Testing',
+    delivery: 'Direct Android APK',
+    deliveryNote: 'Direct Android APK · Dark-Gold Culinary Book (EN · SQ)',
+    summary:
+      'Luxury offline Android recipe book for families and home cooks. Scan printed recipes with on-device OCR, import from web links, scale servings dynamically, and cook hands-free in English & Albanian.',
+    detailsText:
+      'Keep your favorite traditional and everyday dishes in one private offline kitchen book. Snap a photo of a handwritten recipe card with Google ML Kit on-device OCR, paste a recipe URL, scale ingredient quantities with a tap, follow step-by-step Cooking Mode, export PDFs, and back up everything in one ZIP file.',
+    highlights: [
+      'Scan printed or handwritten recipes via offline Google ML Kit OCR (no cloud needed)',
+      'Instant recipe web import + automatic clean PDF recipe card export',
+      'One-tap serving scaler & distraction-free step-by-step Cooking Mode',
+      'Bilingual English & Albanian (SQ) interface with full local ZIP backup',
+      'Refined dark-gold interface designed for comfortable reading in the kitchen',
+    ],
+    techStack: ['Android / Kotlin', 'ML Kit OCR', 'Room SQLite', 'EN · SQ'],
+    lightImage: '/img/apps/savor-home.webp',
+    darkImage: '/img/apps/savor-home.webp',
+    cardPortrait: true,
+    screenshots: [
+      {
+        src: '/img/apps/savor-home.webp',
+        caption: 'Savor Kitchen Home — featured dishes, category filters & personal recipe library',
+        portrait: true,
+      },
+      {
+        src: '/img/apps/savor-detail.webp',
+        caption: 'Recipe View — serving scaler, ingredient checklist & one-tap Cooking Mode',
+        portrait: true,
+      },
+    ],
+  },
+  {
+    id: 'quickcapture',
+    group: 'personal',
+    category: 'android',
+    platformTags: ['android'],
+    categoryLabel: 'Android App',
+    badge: 'In Testing',
+    badgeTone: 'cyan',
+    title: 'QuickCapture',
+    availability: 'In Development · Testing',
+    delivery: 'Direct Android APK',
+    deliveryNote: 'Direct Android APK · Sub-2-Second Capture (EN · DE · SQ)',
+    summary:
+      'Save any thought, shopping list, or exact-time reminder in under 2 seconds. Automatically sorts notes offline in English, German & Albanian with zero cloud tracking.',
+    detailsText:
+      'Say or type what is on your mind and let QuickCapture put it in the right place — Shopping lists, To-Dos, Notes, or exact-time Reminders. Built with a tactile dark dial hub, instant offline auto-sorting, and full Albanian diacritic normalization (ë → e, ç → c) so searching always finds what you saved.',
+    highlights: [
+      'Capture any note, shopping item, task, or reminder in under 2 seconds',
+      'Automatic offline categorization right into Shopping, To-Do, Notes, or Reminders',
+      'Exact-time alarm reminders so important tasks never slip silently',
+      'Works in English, German & Albanian with smart Albanian search normalization',
+      '100% private offline storage with fast dark UI built for one-handed use',
+    ],
+    techStack: ['Android / Kotlin', 'Offline Sorting', 'Exact Alarms', 'EN · DE · SQ'],
+    lightImage: '/img/apps/quickcapture-home.webp',
+    darkImage: '/img/apps/quickcapture-home.webp',
+    cardPortrait: true,
+    screenshots: [
+      {
+        src: '/img/apps/quickcapture-home.webp',
+        caption: 'QuickCapture Hub — upcoming reminder dial, pinned notes & quick inbox stats',
+        portrait: true,
+      },
+      {
+        src: '/img/apps/quickcapture-capture.webp',
+        caption: '2-Second Capture — auto-detects shopping items, tasks, and exact reminders',
+        portrait: true,
+      },
+    ],
+  },
 ];
 
 export const ORDER_TEMPLATES = [
   {
     id: 'tpl-web-business',
+    group: 'templates',
     category: 'web-page',
+    platformTags: ['web'],
     categoryLabel: 'Web Page',
     badge: 'Concept',
     badgeTone: 'emerald',
     title: 'Business Website',
-    availability: 'Concept · Not offered yet',
+    availability: 'Concept · Custom Build',
     delivery: 'Responsive Web Page',
     deliveryNote: 'Built custom with your brand, services, photos, and WhatsApp/Email contact',
     summary: 'Fast, mobile-first company site with service cards and direct WhatsApp leads.',
@@ -235,12 +569,14 @@ export const ORDER_TEMPLATES = [
   },
   {
     id: 'tpl-webapp-dashboard',
+    group: 'templates',
     category: 'web-app',
+    platformTags: ['web'],
     categoryLabel: 'Web Application',
     badge: 'Concept',
     badgeTone: 'brand',
     title: 'Web Application',
-    availability: 'Concept · Not offered yet',
+    availability: 'Concept · Custom Build',
     delivery: 'Custom Web Application',
     deliveryNote: 'Browser portal for bookings, order tracking, dashboards, and PDF exports',
     summary: 'Interactive browser portal for bookings, dashboards, client orders & PDF reports.',
@@ -261,12 +597,14 @@ export const ORDER_TEMPLATES = [
   },
   {
     id: 'tpl-app-desktop',
+    group: 'templates',
     category: 'custom-app',
+    platformTags: ['desktop'],
     categoryLabel: 'Desktop App',
     badge: 'Concept',
     badgeTone: 'neutral',
     title: 'Custom Desktop App',
-    availability: 'Concept · Not offered yet',
+    availability: 'Concept · Custom Build',
     delivery: 'Direct Desktop Installer',
     deliveryNote: 'Offline-first Windows, macOS & Linux app with hardware support',
     summary: 'Offline desktop software with barcode scanners, thermal printers & local backups.',
@@ -275,7 +613,7 @@ export const ORDER_TEMPLATES = [
       'Thermal/label printers, barcode scanners & hardware links',
       'Standalone Windows, macOS, or Linux installer',
     ],
-    techStack: ['PySide6 / Electron', 'SQLite', 'Hardware Links'],
+    techStack: ['PySide6 / Tauri', 'SQLite', 'Hardware Links'],
     image: '/img/templates/app-desktop.svg',
     screenshots: [
       {
@@ -287,12 +625,14 @@ export const ORDER_TEMPLATES = [
   },
   {
     id: 'tpl-app-android',
+    group: 'templates',
     category: 'custom-app',
+    platformTags: ['android'],
     categoryLabel: 'Android App',
     badge: 'Concept',
     badgeTone: 'cyan',
     title: 'Custom Android App',
-    availability: 'Concept · Not offered yet',
+    availability: 'Concept · Custom Build',
     delivery: 'Direct Signed APK',
     deliveryNote: 'Private Kotlin Material 3 Android app delivered directly as a signed APK',
     summary: 'Tailored Material 3 Android app for field teams, checklists & camera scanning.',
@@ -316,11 +656,4 @@ export const ORDER_TEMPLATES = [
 export const ALL_CATALOG_ITEMS = [...BUILT_APPS, ...ORDER_TEMPLATES];
 
 // Real feedback from testers or customers. The section stays hidden while this list is empty.
-// Only add quotes people actually gave you, with their permission.
-// Example:
-//   {
-//     name: 'Arben K.',
-//     role: { en: 'Shop owner, Munich', de: 'Ladeninhaber, München', sq: 'Pronar dyqani, Mynih' },
-//     quote: { en: '…', de: '…', sq: '…' },
-//   },
 export const TESTIMONIALS = [];
