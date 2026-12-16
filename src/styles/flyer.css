@@ -1,7 +1,10 @@
 /* Printable & Shareable A4 1-Page Advertising Flyer */
 .flyer-page {
   min-height: 100svh;
-  background: var(--surface-2);
+  background:
+    radial-gradient(920px 460px at 12% 0%, light-dark(rgba(91, 80, 240, 0.14), rgba(91, 80, 240, 0.2)), transparent 65%),
+    radial-gradient(760px 420px at 90% 10%, light-dark(rgba(14, 165, 233, 0.12), rgba(14, 165, 233, 0.16)), transparent 62%),
+    var(--bg);
   color: var(--ink);
 }
 

@@ -425,6 +425,7 @@ function createStorefront() {
     if (!productDialog.open) track('Preview', { item: rawItem.title });
     activeModalItemId = id;
     galleryStepFn = null;
+    productDialog.dataset.accent = rawItem.accent || 'indigo';
 
     productDialogTitle.textContent = item.title;
     productDialogBody.innerHTML = '';
@@ -686,6 +687,7 @@ function createStorefront() {
       const isTpl = ORDER_TEMPLATES.some((tpl) => tpl.id === item.id);
       const card = document.createElement('article');
       card.className = 'product-card';
+      card.dataset.accent = rawItem.accent || 'indigo';
 
       const top = document.createElement('div');
 
