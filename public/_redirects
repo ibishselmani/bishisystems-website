@@ -1,0 +1,5 @@
+# Cloudflare copy of the redirects in firebase.json (keep both the same).
+/assets/apps/:file /img/apps/:file 301
+/assets/templates/:file /img/templates/:file 301
+/assets/hero-showcase.webp /img/hero-showcase.webp 301
+/assets/hero-showcase.jpg /img/hero-showcase.jpg 301

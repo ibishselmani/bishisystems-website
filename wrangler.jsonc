@@ -1,0 +1,23 @@
+// bishisystems.com on Cloudflare (Workers static assets, free plan). Firebase stays as backup.
+// Deploy: npm run build && npx --yes wrangler@4 deploy
+{
+  "name": "bishisystems-site",
+  "compatibility_date": "2026-12-16",
+  "routes": [
+    { "pattern": "bishisystems.com", "custom_domain": true },
+    { "pattern": "www.bishisystems.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  // TEMPORARY test lock (see site-lock.js). Remove these 3 lines + site-lock.js to open the site.
+  "main": "site-lock.js",
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // DSGVO: no request logging
+  "observability": { "enabled": false },
+  "send_metrics": false
+}

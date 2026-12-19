@@ -1,17 +1,17 @@
 // TEMPORARY test lock (HTTP Basic Auth) while the site is still being tested.
 // The password lives ONLY in the Cloudflare secret SITE_PASSWORD, never in code.
 // Any username works. If the secret is missing, the site stays locked.
-// To remove the lock: in Cloudflare DNS switch bishisystems.com + www back to grey cloud
-// (DNS only), then run "npx --yes wrangler@4 delete" in this folder and delete it.
+// To remove the lock: delete this file and the "main", "binding" and
+// "run_worker_first" lines in wrangler.jsonc, then deploy.
 
-// Open without password: only the certificate check path (Firebase SSL renewal).
+// Open without password: only the certificate check path.
 const OPEN = [/^\/\.well-known\//];
 
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (OPEN.some((r) => r.test(path)) || (await allowed(request, env.SITE_PASSWORD))) {
-      return fetch(request); // pass through to Firebase
+      return env.ASSETS.fetch(request);
     }
     return new Response('Password needed. This site is still being tested.', {
       status: 401,
