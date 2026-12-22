@@ -4,3 +4,7 @@ dist/
 firebase-debug*.log
 .env*
 .DS_Store
+
+# Local-only cache and brand logo pack
+.wrangler/
+brand/
